@@ -1,6 +1,6 @@
 # CongoFlow — Page d'attente (waitlist)
 
-Page d'attente CongoFlow : un formulaire d'inscription (nom, e-mail, téléphone, WhatsApp, ville) + une zone d'administration protégée. Projet **séparé** du site principal, déployé sur **Vercel**, avec base **Neon Postgres**.
+Page d'attente CongoFlow : un formulaire d'inscription (nom, e-mail, téléphone, WhatsApp, ville) + une zone d'administration protégée. Projet **séparé** du site principal, déployé sur **Vercel**. Chaque inscription est directement visible dans l'administration — aucune base de données, rien à configurer.
 
 Pensé pour : trafic mobile depuis la bio Instagram, pics soudains, connexions lentes.
 
@@ -11,7 +11,7 @@ Pensé pour : trafic mobile depuis la bio Instagram, pics soudains, connexions l
 1. [Ce que fait la page](#1-ce-que-fait-la-page)
 2. [Installation locale](#2-installation-locale)
 3. [Créer le dépôt GitHub (pas à pas)](#3-créer-le-dépôt-github-pas-à-pas)
-4. [Créer la base Neon (pas à pas)](#4-créer-la-base-neon-pas-à-pas)
+4. [Rien à installer](#4-rien-à-installer)
 5. [Connecter Vercel (pas à pas)](#5-connecter-vercel-pas-à-pas)
 6. [Variables d'environnement](#6-variables-denvironnement)
 7. [Changer le code d'administration](#7-changer-le-code-dadministration)
@@ -76,16 +76,9 @@ Sans Vercel CLI, les fichiers statiques s'ouvrent tels quels (`public/index.html
 
 ---
 
-## 4. Créer la base Neon (pas à pas)
+## 4. Rien à installer
 
-> Optionnel — utile seulement pour **conserver durablement** les inscriptions (voir « Conserver les inscriptions »). Sans base, le site marche tel quel en stockage temporaire.
-
-1. Va sur **neon.com** → **Sign up** (gratuit, sans carte bancaire).
-2. **Create project** → nom : `congoflow-waitlist` → région : **Europe (Francfort)** ou la plus proche du Congo → **Create**.
-3. Dans l'onglet **Dashboard**, copie la **Connection string** (elle commence par `postgresql://...`). C'est ta `DATABASE_URL`.
-4. Garde-la pour la section 6. Le schéma de tables se crée tout seul au premier envoi du formulaire (rien à installer).
-
-Note : la base gratuite « s'endort » après 5 min sans activité — la première requête prend ~0,5 s de plus, c'est normal.
+Aucune base de données, aucun compte externe. Dès que quelqu'un envoie le formulaire, ses données apparaissent dans la page d'administration (section 9). Le bouton **CSV** de l'admin permet de tout télécharger à tout moment.
 
 ---
 
@@ -113,25 +106,15 @@ Vérifie aussi **Settings → Git → Production Branch = `main`** : sans ça, t
 
 ## 6. Variables d'environnement
 
-Dans Vercel : **Settings → Environment Variables**. Jamais dans le code (le `.gitignore` exclut `.env`).
+Toutes **optionnelles** — le site fonctionne sans rien configurer. Dans Vercel : **Settings → Environment Variables** (jamais dans le code ; le `.gitignore` exclut `.env`).
 
 | Variable | Obligatoire | Description |
 |---|---|---|
-| `DATABASE_URL` | ⬜ optionnel | Sans elle : **stockage mémoire** (zéro config, temporaire — bandeau orange dans l'admin). Avec : inscriptions conservées durablement (Neon, section 4) |
 | `ADMIN_ACCESS_CODE` | ⚪ optionnel | Code d'accès admin. **Par défaut : 1010** (utilisé si la variable n'est pas configurée). Mets ta propre valeur dans Vercel pour le changer. Hash scrypt possible (section 7) |
 | `TURNSTILE_SITE_KEY` | ⬜ | Cloudflare Turnstile (anti-robot). Optionnel mais recommandé |
 | `TURNSTILE_SECRET_KEY` | ⬜ | idem |
 
 Le fichier `.env.example` documente tout cela.
-
-### Conserver les inscriptions
-
-Sans `DATABASE_URL`, le site fonctionne tel quel : chaque inscription est acceptée (elle ne peut pas échouer) et apparaît dans l'administration. Mais le stockage est **en mémoire** — au redémarrage du serveur, la liste repart à vide (un bandeau orange dans l'admin te le rappelle). Pense à exporter le CSV régulièrement.
-
-Pour les conserver durablement (recommandé) :
-1. Crée une base gratuite sur **neon.com** (section 4).
-2. Ajoute `DATABASE_URL` dans Vercel (**Settings → Environment Variables**).
-3. Redéploie. C'est tout — les tables se créent toutes seules, et le bandeau disparaît.
 
 ---
 
@@ -206,12 +189,11 @@ Puis **Redeploy** dans Vercel pour que la nouvelle valeur soit prise en compte.
 
 ## 11. Offres gratuites : limites et quand payer
 
-Vérifié en novembre 2026 (pages officielles Vercel, Neon, Cloudflare, Upstash) :
+Vérifié en novembre 2026 (pages officielles Vercel, Cloudflare, Upstash) :
 
 | Service | Gratuit inclus | Quand payer |
 |---|---|---|
 | **Vercel Hobby** | 1 M d'appels de fonctions/mois, 100 Go de bande passante, 12 fonctions | **Clause CGU : usage personnel/non commercial uniquement.** Dès que CongoFlow devient commercial → **Pro 20 $/mois**. Sinon : suspension possible du service en cas de pic (jamais de facture surprise). |
-| **Neon Free** | 1 Go (≈ 2 M d'inscrits), 100 CU-h/mois (~400 h de compute actif), scale-to-zero après 5 min | Quasi impossible à atteindre pour une waitlist. Launch ≈ 15 $/mois si besoin. |
 | **Turnstile** | Illimité, sans carte | — |
 | **(option) Upstash** | 500 K commandes/mois | ≈ 150 000 inscriptions/mois — pas nécessaire ici (rate-limit en mémoire). |
 
@@ -235,7 +217,7 @@ congoflow-waitlist/
 │       ├── signups.js     GET/POST                (liste, filtres, contacté, suppression)
 │       └── export.js      GET /api/admin/export   (CSV)
 ├── lib/
-│   ├── db.js              connexion Neon/Postgres + schéma
+│   ├── store.js           inscriptions gardées en mémoire (visibles dans l'admin)
 │   ├── validate.js        validation serveur stricte
 │   ├── security.js        sessions, rate-limit, en-têtes, blocage
 │   ├── hash.js            génère le hash scrypt du code admin

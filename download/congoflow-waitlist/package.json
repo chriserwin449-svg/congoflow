@@ -5,9 +5,5 @@
   "description": "Page d'attente CongoFlow — formulaire + administration",
   "engines": {
     "node": ">=18"
-  },
-  "dependencies": {
-    "@neondatabase/serverless": "1.0.1",
-    "postgres": "3.4.7"
   }
 }

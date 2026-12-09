@@ -56,7 +56,6 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({
       ok: true, page, perPage: 50, total, grandTotal,
       rows, byLang, byDay,
-      storage: store.mode(), // 'postgres' (persistant) | 'memory' (temporaire, zéro config)
     });
   } catch (e) {
     console.error('[admin/signups]', e && e.message);

@@ -1,6 +1,6 @@
 // CongoFlow Waitlist — POST /api/subscribe
 // Une seule écriture, idempotente (doublon e-mail OU téléphone → même réponse succès).
-// Stockage : Postgres si DATABASE_URL, sinon mémoire — l'inscription ne peut pas échouer.
+// Stockage mémoire : les données sont directement visibles dans l'administration.
 const store = require('../lib/store');
 const { validateSignup } = require('../lib/validate');
 const { securityHeaders, rateLimit, clientIp } = require('../lib/security');

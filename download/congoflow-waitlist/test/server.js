@@ -1,9 +1,6 @@
 #!/usr/bin/env node
 // Serveur de test local : les handlers Vercel SANS aucune configuration.
-// Aucune base de données n'est fournie → lib/store.js utilise son stockage
-// mémoire, exactement comme sur Vercel sans DATABASE_URL.
-// (Pour tester le mode Postgres : DATABASE_URL=... node test/server.js)
-process.env.DATABASE_URL = process.env.DATABASE_URL || '';
+// lib/store.js garde les inscriptions en mémoire — comme sur Vercel.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');

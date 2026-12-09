@@ -123,11 +123,6 @@ dialog .danger { background: #C43B3B; }
     <button class="btn ghost" id="logout">Se déconnecter</button>
   </div>
 
-  <div id="storageWarn" style="display:none;background:#fff7e6;border:1px solid #f0c36d;border-radius:10px;padding:12px 14px;margin:14px 0;color:#7a5b12;font-size:.9rem;line-height:1.45">
-    <b>⚠️ Stockage temporaire</b> — les inscriptions sont gardées tant que le serveur tourne ; au redémarrage, la liste repart à vide.
-    Pour les conserver durablement : ajoute la variable <b>DATABASE_URL</b> (base Neon gratuite, 2 minutes — voir le README, section « Conserver les inscriptions »).
-  </div>
-
   <div class="stats">
     <div class="stat"><b id="stTotal">–</b><span>Total inscrits</span></div>
     <div class="stat"><b id="stToday">–</b><span>Aujourd'hui</span></div>
@@ -251,8 +246,6 @@ dialog .danger { background: #C43B3B; }
     if (r.status === 401) { showLogin('Code à saisir à nouveau.'); return; }
     var d = await r.json();
     if (!d.ok) return;
-    // mode stockage : avertir si temporaire (aucune base DATABASE_URL configurée)
-    $('storageWarn').style.display = d.storage === 'memory' ? '' : 'none';
     state = Object.assign(state, d);
     render();
   }
@@ -419,6 +412,11 @@ dialog .danger { background: #C43B3B; }
       else if (r.status === 401) showLogin();
     } catch (e) {}
   })();
+
+  // ——— Affichage automatique : les nouvelles inscriptions apparaissent seules ———
+  setInterval(function () {
+    if ($('dash').classList.contains('show')) load();
+  }, 15000);
 })();
 </script>
 </body>
