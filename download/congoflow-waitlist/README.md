@@ -78,7 +78,11 @@ Sans Vercel CLI, les fichiers statiques s'ouvrent tels quels (`public/index.html
 
 ## 4. Rien à installer
 
-Aucune base de données, aucun compte externe. Dès que quelqu'un envoie le formulaire, ses données apparaissent dans la page d'administration (section 9). Le bouton **CSV** de l'admin permet de tout télécharger à tout moment.
+Aucune base de données, aucun compte externe. Comment ça marche, entièrement dans le code :
+
+- **Un serveur unique** : tout `/api/*` (inscription + administration) passe par le même serveur (`api/[...route].js`). Quand un visiteur envoie ses 3 données, elles atterrissent là où ta page administration lit — elles apparaissent donc directement dans le tableau.
+- **Une copie dans ton navigateur** : la page d'administration garde tout ce qu'elle a déjà affiché. Même si le serveur s'endort et perd sa mémoire entre-temps, les inscriptions restent visibles chez toi, et le bouton **CSV** les exporte toutes.
+- Ouvre l'admin régulièrement (elle se met à jour toute seule toutes les 15 secondes) : chaque inscription faite pendant que le serveur est actif est captée et conservée par ton navigateur.
 
 ---
 
@@ -164,7 +168,7 @@ Puis **Redeploy** dans Vercel pour que la nouvelle valeur soit prise en compte.
 ## 10. Sécurité incluse
 
 - **Secrets** : uniquement dans les variables Vercel. `.env` exclu du dépôt. Aucune clé envoyée au navigateur. Vérifie : `git ls-files | grep .env` ne doit rien afficher.
-- **Base** : le public ne peut que créer une ligne (`/api/subscribe`). La lecture passe par `/api/admin/*` qui exige une session valide côté serveur. Requêtes 100 % paramétrées.
+- **Base** : le public ne peut que créer une ligne (`/api/subscribe`). La lecture passe par `/api/signups` et `/api/export`, qui exigent le code admin côté serveur. Requêtes 100 % paramétrées.
 - **Entrées** : validation serveur stricte (longueurs, formats, villes connues), honeypot anti-robot, taille max du corps, rate-limit 5 envois/min/IP et par appareil.
 - **Doublons** : `ON CONFLICT DO NOTHING` — même réponse succès, on ne révèle jamais qui est déjà inscrit.
 - **Admin** : code hashé scrypt (optionnel), comparaison en temps constant, 5 essais → 15 min de blocage + délai croissant, session httpOnly 20 min, journal des tentatives.
@@ -210,13 +214,11 @@ Vérifié en novembre 2026 (pages officielles Vercel, Cloudflare, Upstash) :
 ```
 congoflow-waitlist/
 ├── api/
-│   ├── subscribe.js       POST /api/subscribe     (inscription)
-│   ├── analytics.js       POST /api/analytics     (visite/début/succès)
-│   └── admin/
-│       ├── login.js       POST /api/admin/login   (code d'accès)
-│       ├── signups.js     GET/POST                (liste, filtres, contacté, suppression)
-│       └── export.js      GET /api/admin/export   (CSV)
+│   └── [...route].js      LE serveur unique : TOUT /api/* passe par lui
+│                           (inscription, audience, admin) — c'est ce qui rend
+│                           les données des visiteurs visibles dans l'admin
 ├── lib/
+│   ├── router.js           aiguillage des routes + logique des 5 points d'API
 │   ├── store.js           inscriptions gardées en mémoire (visibles dans l'admin)
 │   ├── validate.js        validation serveur stricte
 │   ├── security.js        sessions, rate-limit, en-têtes, blocage

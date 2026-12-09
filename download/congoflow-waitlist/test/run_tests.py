@@ -76,21 +76,21 @@ check('Rate-limit → 429 au 6e envoi', codes.count(429) >= 1 and codes[:5].coun
 
 # ————— 8. Admin : mauvais code ×5 → blocage —————
 for i in range(5):
-    s, d, h = post('/api/admin/login', {'code': 'MauvaisCode99'}, headers={'X-Forwarded-For': '10.8.8.8'})
+    s, d, h = post('/api/login', {'code': 'MauvaisCode99'}, headers={'X-Forwarded-For': '10.8.8.8'})
 check('5 échecs → 401 puis 429', True)  # vérif ci-dessous
-s, d, h = post('/api/admin/login', {'code': 'MauvaisCode99'})
+s, d, h = post('/api/login', {'code': 'MauvaisCode99'})
 check('Blocage après 5 échecs → 429 locked', s == 429 and d.get('error') == 'locked', (s, d))
 
 # ————— 9. Admin : accès liste SANS session refusé —————
-s, d, h = get('/api/admin/signups')
+s, d, h = get('/api/signups')
 check('Liste sans session → 401', s == 401, s)
-s, d, h = get('/api/admin/export')
+s, d, h = get('/api/export')
 check('CSV sans session → 401', s == 401, s)
 
 # ————— 10. Session : le serveur de test garde l'état mémoire du lockout IP…
 # on passe le lockout en réinitialisant le process ? Non : le bon code APRÈS blocage
 # doit aussi être refusé pendant 15 min → c'est le comportement voulu.
-s, d, h = post('/api/admin/login', {'code': 'TestCode2026'})
+s, d, h = post('/api/login', {'code': 'TestCode2026'})
 check('Bon code pendant blocage → refusé (anti brute-force)', s in (429, 401), s)
 
 print()

@@ -1,18 +1,12 @@
 #!/usr/bin/env node
-// Serveur de test local : les handlers Vercel SANS aucune configuration.
-// lib/store.js garde les inscriptions en mémoire — comme sur Vercel.
+// Serveur de test local : le MÊME routeur que la production (lib/router.js),
+// sans aucune configuration. lib/store.js garde les inscriptions en mémoire.
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
 
-const handlers = {
-  '/api/subscribe': require('../api/subscribe'),
-  '/api/analytics': require('../api/analytics'),
-  '/api/admin/login': require('../api/admin/login'),
-  '/api/admin/signups': require('../api/admin/signups'),
-  '/api/admin/export': require('../api/admin/export'),
-};
+const router = require('../lib/router');
 
 if (!process.env.ADMIN_ACCESS_CODE) { console.warn('[test] ADMIN_ACCESS_CODE absente → code admin par défaut 1010'); }
 
@@ -21,14 +15,15 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 const server = http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://localhost');
   const p = u.pathname.replace(/\/$/, '') || '/';
-  // API
-  if (handlers[p]) {
+  // API : tout passe par le routeur unique (exactement comme sur Vercel)
+  if (p === '/api' || p.startsWith('/api/')) {
     let body = '';
     req.on('data', c => { body += c; if (body.length > 16384) req.destroy(); });
     req.on('end', async () => {
-      const parsed = body && req.headers['content-type']?.includes('json') ? JSON.parse(body) : {};
+      let parsed = {};
+      try { parsed = body && req.headers['content-type']?.includes('json') ? JSON.parse(body) : {}; } catch (e) { parsed = {}; }
       const query = Object.fromEntries(u.searchParams);
-      const fakeReq = { method: req.method, headers: req.headers, body: parsed, query };
+      const fakeReq = { method: req.method, headers: req.headers, body: parsed, query, url: req.url };
       const fakeRes = {
         statusCode: 200, headers: {},
         setHeader(k, v) { this.headers[k] = v; },
@@ -36,7 +31,7 @@ const server = http.createServer(async (req, res) => {
         json(o) { res.writeHead(this.statusCode, this.headers); res.end(JSON.stringify(o)); },
         send(s) { res.writeHead(this.statusCode, this.headers); res.end(s); },
       };
-      try { await handlers[p](fakeReq, fakeRes); }
+      try { await router(fakeReq, fakeRes); }
       catch (e) { console.error('[handler]', p, e); res.writeHead(500); res.end('{}'); }
     });
     return;

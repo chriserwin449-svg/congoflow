@@ -1,15 +1,21 @@
 // CongoFlow Waitlist — stockage des inscriptions (mémoire, zéro configuration)
 // Quand quelqu'un envoie le formulaire, ses données sont directement visibles
 // dans la page d'administration. Aucune base de données, rien à configurer.
-const state = { signups: [], nextId: 1 };
+const state = { signups: [] };
 const counters = {}; // audience anonyme (visit / start / success)
+
+// id unique même après un redémarrage du serveur (l'heure en ms) : la copie
+// gardée par le navigateur de l'admin ne confond jamais deux personnes.
+let lastId = 0;
 
 // ——— inscription (doublon e-mail OU téléphone → même réponse succès) ———
 function insertSignup(d) {
   const dup = state.signups.some(s => s.email === d.email || s.phone === d.phone);
   if (dup) return { duplicate: true };
+  const id = Math.max(Date.now(), lastId + 1); // unique même après redémarrage
+  lastId = id;
   state.signups.push({
-    id: state.nextId++, name: d.name, email: d.email, phone: d.phone, whatsapp: d.whatsapp,
+    id, name: d.name, email: d.email, phone: d.phone, whatsapp: d.whatsapp,
     city: d.city, lang: d.lang, source: d.source, contacted: false,
     created_at: new Date().toISOString(),
   });
