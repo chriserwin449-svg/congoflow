@@ -78,6 +78,8 @@ Sans Vercel CLI, les fichiers statiques s'ouvrent tels quels (`public/index.html
 
 ## 4. Créer la base Neon (pas à pas)
 
+> Optionnel — utile seulement pour **conserver durablement** les inscriptions (voir « Conserver les inscriptions »). Sans base, le site marche tel quel en stockage temporaire.
+
 1. Va sur **neon.com** → **Sign up** (gratuit, sans carte bancaire).
 2. **Create project** → nom : `congoflow-waitlist` → région : **Europe (Francfort)** ou la plus proche du Congo → **Create**.
 3. Dans l'onglet **Dashboard**, copie la **Connection string** (elle commence par `postgresql://...`). C'est ta `DATABASE_URL`.
@@ -99,6 +101,14 @@ Note : la base gratuite « s'endort » après 5 min sans activité — la premi�
 
 ⚠️ **Important — CGU Vercel** : le plan **Hobby (gratuit) est réservé à un usage personnel/non commercial**. Une waitlist pour un produit qui sera monétisé = usage commercial. Tant que CongoFlow n'encaisse rien, tu peux rester en Hobby sans problème ; dès le lancement commercial, passe au plan **Pro (20 $/mois)** pour être en règle (voir section 11).
 
+### ⚠️ Tes visiteurs voient une page de connexion Vercel ?
+
+Si un visiteur tombe sur « Vercel Authentication / Log in to continue » au lieu de la page d'attente, le projet est protégé. Correction (2 clics) :
+1. Vercel → ton projet → **Settings → Deployment Protection**.
+2. Choisis **Standard Protection** (les aperçus de branches restent protégés, le site public est ouvert) ou **Disabled**.
+
+Vérifie aussi **Settings → Git → Production Branch = `main`** : sans ça, tes push créent des aperçus protégés au lieu de remplacer le site public.
+
 ---
 
 ## 6. Variables d'environnement
@@ -107,12 +117,21 @@ Dans Vercel : **Settings → Environment Variables**. Jamais dans le code (le `.
 
 | Variable | Obligatoire | Description |
 |---|---|---|
-| `DATABASE_URL` | ✅ | Connection string Neon (section 4) |
+| `DATABASE_URL` | ⬜ optionnel | Sans elle : **stockage mémoire** (zéro config, temporaire — bandeau orange dans l'admin). Avec : inscriptions conservées durablement (Neon, section 4) |
 | `ADMIN_ACCESS_CODE` | ⚪ optionnel | Code d'accès admin. **Par défaut : 1010** (utilisé si la variable n'est pas configurée). Mets ta propre valeur dans Vercel pour le changer. Hash scrypt possible (section 7) |
 | `TURNSTILE_SITE_KEY` | ⬜ | Cloudflare Turnstile (anti-robot). Optionnel mais recommandé |
 | `TURNSTILE_SECRET_KEY` | ⬜ | idem |
 
 Le fichier `.env.example` documente tout cela.
+
+### Conserver les inscriptions
+
+Sans `DATABASE_URL`, le site fonctionne tel quel : chaque inscription est acceptée (elle ne peut pas échouer) et apparaît dans l'administration. Mais le stockage est **en mémoire** — au redémarrage du serveur, la liste repart à vide (un bandeau orange dans l'admin te le rappelle). Pense à exporter le CSV régulièrement.
+
+Pour les conserver durablement (recommandé) :
+1. Crée une base gratuite sur **neon.com** (section 4).
+2. Ajoute `DATABASE_URL` dans Vercel (**Settings → Environment Variables**).
+3. Redéploie. C'est tout — les tables se créent toutes seules, et le bandeau disparaît.
 
 ---
 

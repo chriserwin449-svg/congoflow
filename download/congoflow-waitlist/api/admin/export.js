@@ -1,6 +1,6 @@
 // CongoFlow Waitlist — GET /api/admin/export  (CSV)
 // Le code admin (header X-Admin-Code) est requis. Neutralise les formules (=, +, -, @) contre l'injection CSV.
-const { init, ensureSchema } = require('../../lib/db');
+const store = require('../../lib/store');
 const { adminCodeOk, securityHeaders } = require('../../lib/security');
 
 function csvCell(v) {
@@ -25,9 +25,7 @@ module.exports = async function handler(req, res) {
   if (req.method !== 'GET') { res.setHeader('Allow', 'GET'); return res.status(405).json({ ok: false }); }
 
   try {
-    await ensureSchema();
-    const db = init();
-    const rows = await db`SELECT id, name, email, phone, whatsapp, city, lang, source, contacted, created_at FROM signups ORDER BY created_at DESC`;
+    const rows = await store.allSignups();
     const head = ['id', 'nom', 'email', 'telephone', 'whatsapp', 'ville', 'langue', 'source', 'contacte', 'date'];
     const lines = [head.join(',')];
     for (const r of rows) {

@@ -1,7 +1,7 @@
 // CongoFlow Waitlist — POST /api/analytics
 // Mesure d'audience SANS cookies : 3 événements anonymes (visit / start / success).
 // Aucune IP stockée, aucun identifiant publicitaire, aucun profilage.
-const { init, ensureSchema } = require('../lib/db');
+const store = require('../lib/store');
 const { securityHeaders, rateLimit, clientIp } = require('../lib/security');
 
 const KINDS = ['visit', 'start', 'success'];
@@ -19,9 +19,7 @@ module.exports = async function handler(req, res) {
   if (!KINDS.includes(kind)) return res.status(200).json({ ok: true });
 
   try {
-    await ensureSchema();
-    const db = init();
-    await db`INSERT INTO analytics_events (kind, lang) VALUES (${kind}, ${lang})`;
+    await store.insertAnalytics(kind, lang);
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error('[analytics]', e && e.message);

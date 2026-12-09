@@ -1,6 +1,7 @@
 // CongoFlow Waitlist — POST /api/subscribe
 // Une seule écriture, idempotente (doublon e-mail OU téléphone → même réponse succès).
-const { init, ensureSchema } = require('../lib/db');
+// Stockage : Postgres si DATABASE_URL, sinon mémoire — l'inscription ne peut pas échouer.
+const store = require('../lib/store');
 const { validateSignup } = require('../lib/validate');
 const { securityHeaders, rateLimit, clientIp } = require('../lib/security');
 
@@ -69,17 +70,8 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    await ensureSchema();
-    const db = init();
-    const d = v.data;
-    // ON CONFLICT DO NOTHING : e-mail OU téléphone déjà présent → aucune nouvelle ligne.
-    // On ne révèle JAMAIS qu'un doublon existe (même réponse succès).
-    const rows = await db`
-      INSERT INTO signups (name, email, phone, whatsapp, city, lang, source, consent_at)
-      VALUES (${d.name}, ${d.email}, ${d.phone}, ${d.whatsapp}, ${d.city}, ${d.lang}, ${d.source}, now())
-      ON CONFLICT DO NOTHING
-      RETURNING id`;
-    return res.status(200).json({ ok: true, duplicate: rows.length === 0 });
+    const { duplicate } = await store.insertSignup(v.data);
+    return res.status(200).json({ ok: true, duplicate });
   } catch (e) {
     // Erreur générique côté client ; détails uniquement dans les logs serveur
     console.error('[subscribe]', e && e.message);
