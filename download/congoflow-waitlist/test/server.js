@@ -36,9 +36,12 @@ const server = http.createServer(async (req, res) => {
     });
     return;
   }
-  // statiques
+  // statiques (avec URLs propres : /decouvrir → decouvrir.html, comme Vercel)
   let file = path.join(__dirname, '..', 'public', p === '/' ? 'index.html' : p);
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+  if ((!fs.existsSync(file) || !fs.statSync(file).isFile()) && !path.extname(p)) {
+    file = path.join(__dirname, '..', 'public', p + '.html');
+  }
   if (!fs.existsSync(file) || !fs.statSync(file).isFile()) { res.writeHead(404); res.end('404'); return; }
   const ext = path.extname(file);
   res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });

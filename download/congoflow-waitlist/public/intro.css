@@ -1,0 +1,175 @@
+/* ============================================================
+   CongoFlow — pages de présentation (bienvenue → découvrir → pour qui).
+   Même identité que la page d'attente : crème, rouge sombre,
+   serif italique, grain, halos, points interactifs.
+   ============================================================ */
+:root {
+  --bg: #F7F4EF;
+  --ink: #0E0E10;
+  --red: #9B1C28;
+  --red-hover: #7A1520;
+  --rose: #F2DDD6;
+  --gray: #5A5A62;
+  --card: #FFFFFF;
+  --r-lg: 28px;
+  --sh-2: 0 14px 38px rgba(14,14,16,.12);
+  --ease: cubic-bezier(.22,1,.36,1);
+  --font-sans: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg); color: var(--ink);
+  min-height: 100dvh; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+/* texture de grain très discrète (identique à la page d'attente) */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.halo-a, .halo-b { position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; }
+.halo-a { width: 44vmax; height: 44vmax; top: -14vmax; left: -10vmax; background: rgba(155,28,40,.14); }
+.halo-b { width: 40vmax; height: 40vmax; bottom: -12vmax; right: -10vmax; background: rgba(242,221,214,.6); }
+
+/* grille de points interactive (identique à la page d'attente) */
+#dots { position: fixed; inset: 0; z-index: 0; }
+@media (hover: none) { #dots { pointer-events: none; } }
+
+main {
+  position: relative; z-index: 1;
+  max-width: 620px; margin: 0 auto;
+  padding: clamp(28px, 6vh, 64px) 20px 30px;
+}
+main > * { animation: fadein .6s ease both; }
+main > *:nth-child(2) { animation-delay: .06s; }
+main > *:nth-child(3) { animation-delay: .12s; }
+main > *:nth-child(4) { animation-delay: .18s; }
+main > *:nth-child(5) { animation-delay: .24s; }
+main > *:nth-child(6) { animation-delay: .3s; }
+@keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.eta {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: .8rem; font-weight: 700; letter-spacing: .04em;
+  color: var(--red); text-transform: uppercase;
+}
+.eta::before { content: ''; width: 22px; height: 2px; background: var(--red); border-radius: 2px; }
+h1 {
+  font-size: clamp(2.1rem, 7.5vw, 3rem);
+  line-height: 1.06; letter-spacing: -.02em; font-weight: 800;
+  margin: 16px 0 14px;
+}
+h1 .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
+.sub { font-size: clamp(.98rem, 2.6vw, 1.08rem); color: var(--gray); line-height: 1.6; }
+
+/* ——— progression (3 points, un par page) ——— */
+.steps { display: flex; gap: 7px; margin: 14px 0 0; }
+.steps span { width: 9px; height: 9px; border-radius: 50%; background: rgba(14,14,16,.14); transition: background .3s; }
+.steps span.on { background: var(--red); }
+.steps span.done { background: rgba(155,28,40,.35); }
+
+/* ——— cartes ——— */
+.cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+.mini {
+  background: var(--card); border: 1px solid rgba(14,14,16,.07);
+  border-radius: 20px; padding: 16px 14px; box-shadow: var(--sh-2);
+}
+.mini .mi { font-size: 1.5rem; line-height: 1; display: block; margin-bottom: 8px; }
+.mini h3 { font-size: .95rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: 5px; }
+.mini p { font-size: .8rem; color: var(--gray); line-height: 1.5; }
+
+.para { margin-top: 20px; font-size: 1rem; line-height: 1.7; color: var(--ink); max-width: 34em; }
+
+.feat { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.fcard {
+  background: var(--card); border: 1px solid rgba(14,14,16,.07);
+  border-radius: 20px; padding: 18px 16px; box-shadow: var(--sh-2);
+}
+.fcard .fi { font-size: 1.6rem; line-height: 1; display: block; margin-bottom: 10px; }
+.fcard h3 { font-size: 1rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: 6px; }
+.fcard p { font-size: .84rem; color: var(--gray); line-height: 1.55; }
+
+/* page 3 : les deux publics */
+.aud {
+  background: var(--card); border: 1px solid rgba(14,14,16,.07);
+  border-radius: var(--r-lg); padding: 20px 18px; box-shadow: var(--sh-2);
+  margin-top: 14px;
+}
+.aud .who { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.aud .who .ai { font-size: 1.6rem; line-height: 1; }
+.aud h3 { font-size: 1.05rem; font-weight: 800; letter-spacing: -.01em; }
+.aud > p { font-size: .9rem; color: var(--gray); line-height: 1.6; margin-bottom: 10px; }
+.aud ul { list-style: none; }
+.aud li {
+  font-size: .88rem; line-height: 1.45; padding: 4px 0 4px 26px; position: relative;
+}
+.aud li::before {
+  content: '✓'; position: absolute; left: 2px; top: 4px;
+  color: var(--red); font-weight: 800; font-size: .85rem;
+}
+
+.close-line {
+  margin-top: 22px; padding: 14px 18px; border-radius: 18px;
+  background: var(--rose); font-size: .92rem; line-height: 1.55; color: var(--ink);
+}
+
+/* ——— boutons ——— */
+.btnrow { display: flex; gap: 10px; margin-top: 26px; align-items: stretch; }
+.cta {
+  flex: 1; border: 0; cursor: pointer; font: inherit;
+  background: var(--red); color: #fff; font-weight: 700; font-size: 1.02rem;
+  border-radius: 999px; padding: 16px 22px;
+  box-shadow: 0 10px 26px rgba(155,28,40,.32);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  transition: background .2s, transform .15s var(--ease);
+}
+a.cta { text-decoration: none; }
+.cta:hover { background: var(--red-hover); }
+.cta:active { transform: scale(.975); }
+.btnrow .back {
+  flex: 0 0 54px; border-radius: 999px; border: 1.5px solid rgba(14,14,16,.14);
+  background: var(--card); color: var(--ink); font: inherit; font-size: 1.1rem;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none; transition: border-color .2s;
+}
+.btnrow .back:hover { border-color: rgba(14,14,16,.35); }
+
+.skip { text-align: center; margin-top: 14px; font-size: .8rem; color: var(--gray); }
+.skip a { color: var(--red); font-weight: 600; text-decoration: none; }
+.skip a:hover { text-decoration: underline; }
+
+/* ——— pied de page ——— */
+footer {
+  position: relative; z-index: 1; text-align: center;
+  padding: 10px 16px calc(26px + env(safe-area-inset-bottom));
+  font-size: .74rem; color: var(--gray);
+}
+footer a { color: var(--red); font-weight: 600; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer .admin-link { color: rgba(90,90,98,.55); font-weight: 400; }
+footer .admin-link:hover { color: var(--gray); }
+
+/* sélecteur de langue discret (identique à la page d'attente) */
+.langs {
+  position: fixed; top: 14px; right: 16px; z-index: 10;
+  display: inline-flex; background: rgba(255,255,255,.8); backdrop-filter: blur(8px);
+  border: 1px solid rgba(14,14,16,.08); border-radius: 999px; padding: 3px;
+}
+.langs button {
+  border: 0; background: none; font: inherit; font-size: .72rem; font-weight: 700;
+  color: var(--gray); padding: 6px 11px; border-radius: 999px; cursor: pointer;
+}
+.langs button.on { background: var(--ink); color: var(--bg); }
+.langs .warn { font-size: .58rem; color: #A3640F; margin-left: 2px; }
+
+/* mobile : une seule colonne */
+@media (max-width: 640px) {
+  .cards3 { grid-template-columns: 1fr; gap: 10px; }
+  .feat { grid-template-columns: 1fr; }
+  .btnrow .back { flex: 0 0 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main > * { animation: none; }
+}

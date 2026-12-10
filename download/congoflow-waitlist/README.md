@@ -223,18 +223,24 @@ congoflow-waitlist/
 │   ├── validate.js        validation serveur stricte
 │   ├── security.js        sessions, rate-limit, en-têtes, blocage
 │   ├── hash.js            génère le hash scrypt du code admin
-│   └── i18n.js            traductions fr/en/ln
+│   └── i18n.js            traductions fr/en/ln du formulaire
 ├── public/
-│   ├── index.html         page publique
-│   ├── app.js             logique (i18n, points, formulaire, reprises)
-│   ├── phone.css          téléphone desktop
-│   ├── i18n.js            traductions (copie navigateur)
+│   ├── index.html         1/3 — Bienvenue (entrée du site)
+│   ├── decouvrir.html     2/3 — C'est quoi CongoFlow ?
+│   ├── pour-qui.html      3/3 — Le but, pour qui, les bénéfices
+│   ├── attente.html       le formulaire d'inscription (nom, e-mail, WhatsApp)
+│   ├── intro.css          style commun des 3 pages de présentation
+│   ├── intro.js · i18n-intro.js   logique + traductions des pages 1-2-3
+│   ├── app.js · i18n.js   logique + traductions du formulaire
 │   ├── admin/index.html   administration
 │   ├── privacy.html       confidentialité
 │   ├── robots.txt · sitemap.xml · favicon.svg · icon-192.png
-│   ├── og-1200x630.png    image de partage
-│   └── poster-[1-3].webp  affiches du téléphone
+│   └── og-1200x630.png    image de partage
 ├── vercel.json            en-têtes de sécurité + cache
 ├── .env.example           variables documentées (sans valeurs)
 └── .gitignore             exclut .env, node_modules…
 ```
+
+### Le parcours des visiteurs
+
+L'entrée du site (`/`) est une présentation en trois pages : **Bienvenue** → **C'est quoi CongoFlow ?** → **Le but, pour qui** — puis le formulaire d'inscription (`/attente`). Chaque page a un bouton « Suivant » et un lien discret pour passer directement au formulaire. La langue choisie (fr/en/ln), la source du lien (`?utm_source=…`) et la mesure d'audience sont conservées à travers tout le parcours : dans l'administration, chaque inscription garde sa source d'origine.

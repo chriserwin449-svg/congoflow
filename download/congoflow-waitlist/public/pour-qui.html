@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CongoFlow : c'est pour toi</title>
+<meta name="description" content="Le but de CongoFlow : que les bons plans de ta ville ne t'échappent plus. Pour ceux qui cherchent quoi faire, comme pour les créateurs d'événements.">
+<meta name="robots" content="noindex, follow">
+
+<meta name="theme-color" content="#9B1C28">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<script>
+  // langue : URL ?lang= → mémorisée en localStorage (préférence, pas un traceur)
+  (function(){
+    try {
+      var u = new URLSearchParams(location.search);
+      var l = u.get('lang') || localStorage.getItem('cfwl_lang');
+      if (l && ['fr','en','ln'].indexOf(l) > -1 && l !== 'fr') {
+        document.documentElement.lang = l;
+      }
+    } catch(e) {}
+  })();
+</script>
+<link rel="stylesheet" href="/intro.css">
+</head>
+<body data-page="3">
+<div class="halo-a" aria-hidden="true"></div>
+<div class="halo-b" aria-hidden="true"></div>
+<canvas id="dots" aria-hidden="true"></canvas>
+
+<div class="langs" id="langs" role="group" aria-label="Langue"></div>
+
+<main>
+  <p class="eta" id="eta"></p>
+  <div class="steps" aria-hidden="true"><span></span><span></span><span></span></div>
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+
+  <div class="aud">
+    <div class="who">
+      <span class="ai" aria-hidden="true">👀</span>
+      <h3 id="a1t"></h3>
+    </div>
+    <p id="a1d"></p>
+    <ul>
+      <li id="a1b1"></li>
+      <li id="a1b2"></li>
+      <li id="a1b3"></li>
+    </ul>
+  </div>
+
+  <div class="aud">
+    <div class="who">
+      <span class="ai" aria-hidden="true">🎤</span>
+      <h3 id="a2t"></h3>
+    </div>
+    <p id="a2d"></p>
+    <ul>
+      <li id="a2b1"></li>
+      <li id="a2b2"></li>
+      <li id="a2b3"></li>
+    </ul>
+  </div>
+
+  <p class="close-line" id="close"></p>
+
+  <div class="btnrow">
+    <a class="back" href="/decouvrir" data-carry id="back" aria-label="Retour">←</a>
+    <a class="cta" id="nextLink" href="/attente" data-carry><span id="next"></span></a>
+  </div>
+</main>
+
+<footer>
+  <span>CongoFlow © 2026</span> · <a href="/privacy.html" id="privacyLink"></a> · <a class="admin-link" href="/admin" id="adminLink"></a>
+</footer>
+
+<script src="/i18n.js"></script>
+<script src="/i18n-intro.js"></script>
+<script src="/intro.js"></script>
+<script>
+  // liens du pied de page (mêmes textes que la page d'attente)
+  (function () {
+    var T = (typeof I18N !== 'undefined' && I18N[document.documentElement.lang]) || I18N.fr;
+    document.getElementById('privacyLink').textContent = T.privacy;
+    document.getElementById('adminLink').textContent = T.admin;
+  })();
+</script>
+</body>
+</html>

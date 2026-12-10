@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>CongoFlow arrive — sois le premier à le savoir</title>
-<meta name="description" content="Les événements de ta ville, au même endroit. Laisse ton nom, ton e-mail et ton numéro WhatsApp : on te prévient dès l'ouverture.">
+<title>Bienvenue sur CongoFlow — la page d'attente</title>
+<meta name="description" content="Bienvenue sur CongoFlow, l'appli qui réunit tous les événements de ta ville. 30 secondes de présentation, puis réserve ta place parmi les tout premiers.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="">
 
 <!-- Open Graph / partage (Instagram, WhatsApp, Facebook) -->
 <meta property="og:type" content="website">
@@ -37,174 +36,9 @@
     } catch(e) {}
   })();
 </script>
-<style>
-/* ============================================================
-   CongoFlow Waitlist — page simple : un bon texte + un formulaire.
-   Seule animation d'ambiance : les points de l'arrière-plan.
-   ============================================================ */
-:root {
-  --bg: #F7F4EF;
-  --ink: #0E0E10;
-  --red: #9B1C28;
-  --red-hover: #7A1520;
-  --rose: #F2DDD6;
-  --gray: #5A5A62;
-  --card: #FFFFFF;
-  --r-lg: 28px;
-  --sh-2: 0 14px 38px rgba(14,14,16,.12);
-  --ease: cubic-bezier(.22,1,.36,1);
-  --font-sans: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-body {
-  font-family: var(--font-sans);
-  background: var(--bg); color: var(--ink);
-  min-height: 100dvh; overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-/* texture de grain très discrète */
-body::before {
-  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .35;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-/* halos flous : rouge sombre haut-gauche, rose poudré bas-droite */
-.halo-a, .halo-b { position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; }
-.halo-a { width: 44vmax; height: 44vmax; top: -14vmax; left: -10vmax; background: rgba(155,28,40,.14); }
-.halo-b { width: 40vmax; height: 40vmax; bottom: -12vmax; right: -10vmax; background: rgba(242,221,214,.6); }
-
-/* grille de points interactive (seule animation d'ambiance) */
-#dots { position: fixed; inset: 0; z-index: 0; }
-@media (hover: none) { #dots { pointer-events: none; } }
-
-main {
-  position: relative; z-index: 1;
-  max-width: 560px; margin: 0 auto;
-  padding: clamp(28px, 6vh, 64px) 20px 30px;
-}
-/* arrivée en douceur (fondu simple, pas de spectacle) */
-main > * { animation: fadein .6s ease both; }
-main > *:nth-child(2) { animation-delay: .08s; }
-main > *:nth-child(3) { animation-delay: .16s; }
-main > *:nth-child(4) { animation-delay: .24s; }
-@keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-.eta {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: .8rem; font-weight: 700; letter-spacing: .04em;
-  color: var(--red); text-transform: uppercase;
-}
-.eta::before { content: ''; width: 22px; height: 2px; background: var(--red); border-radius: 2px; }
-h1 {
-  font-size: clamp(2.1rem, 7.5vw, 3rem);
-  line-height: 1.06; letter-spacing: -.02em; font-weight: 800;
-  margin: 16px 0 14px;
-}
-h1 .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: 0; }
-.sub { font-size: clamp(.98rem, 2.6vw, 1.08rem); color: var(--gray); line-height: 1.6; }
-
-/* ——— formulaire ——— */
-.form-card {
-  background: var(--card); border: 1px solid rgba(14,14,16,.07);
-  border-radius: var(--r-lg); padding: clamp(20px, 3vw, 28px);
-  box-shadow: var(--sh-2); margin-top: 26px;
-}
-.field { margin-bottom: 16px; }
-.field label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: 6px; }
-.field input {
-  width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
-  background: var(--bg); border: 1.5px solid rgba(14,14,16,.14);
-  border-radius: 14px; padding: 14px; outline: none;
-  transition: border-color .2s, box-shadow .2s, background .2s;
-}
-.field input:focus {
-  border-color: var(--red); background: #fff;
-  box-shadow: 0 0 0 4px rgba(155,28,40,.12);
-}
-.field input.invalid { border-color: #C43B3B; animation: shake .4s; }
-@keyframes shake { 20% { transform: translateX(-5px); } 40% { transform: translateX(5px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(3px); } }
-.form-err { font-size: .74rem; color: #C43B3B; margin-top: 5px; min-height: 1em; }
-
-.cta {
-  width: 100%; border: 0; cursor: pointer; font: inherit;
-  background: var(--red); color: #fff; font-weight: 700; font-size: 1.02rem;
-  border-radius: 999px; padding: 16px 22px; margin-top: 4px;
-  box-shadow: 0 10px 26px rgba(155,28,40,.32);
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  transition: background .2s, transform .15s var(--ease);
-}
-.cta:hover { background: var(--red-hover); }
-.cta:active { transform: scale(.975); }
-.cta:disabled { opacity: .75; cursor: wait; }
-/* Barre de progression dans le bouton (animation 0 → 100 % pour l'utilisateur) */
-.cta.progressing {
-  background: #fff; border: 1.5px solid rgba(14,14,16,.12);
-  box-shadow: none; display: flex; align-items: center; gap: 12px; padding: 13px 20px;
-}
-.pb-track { flex: 1; height: 10px; border-radius: 999px; background: rgba(14,14,16,.08); overflow: hidden; }
-.pb-fill { display: block; height: 100%; width: 0%; background: var(--red); border-radius: 999px; }
-.pb-pct { font-weight: 800; color: var(--red); font-size: .92rem; min-width: 3.4em; text-align: right; font-variant-numeric: tabular-nums; }
-.cta .spin {
-  width: 20px; height: 20px; border-radius: 50%;
-  border: 2.5px solid rgba(255,255,255,.35); border-top-color: #fff;
-  animation: rot .7s linear infinite;
-}
-@keyframes rot { to { transform: rotate(360deg); } }
-.cta .checkmark path { stroke: #fff; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw .5s .1s var(--ease) forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-.slow-note { font-size: .74rem; color: #A3640F; text-align: center; margin-top: 8px; opacity: 0; transition: opacity .3s; }
-.slow-note.show { opacity: 1; }
-.privacy-note { font-size: .72rem; color: var(--gray); text-align: center; margin-top: 12px; }
-.privacy-note a { color: var(--red); font-weight: 600; text-decoration: none; }
-.privacy-note a:hover { text-decoration: underline; }
-
-/* honeypot anti-robot : invisible pour l'humain */
-.hp { position: absolute; left: -4000px; top: -4000px; opacity: 0; height: 1px; width: 1px; }
-
-/* ——— remerciement ——— */
-.thanks { display: none; text-align: center; padding: clamp(20px, 4vw, 34px) 8px; }
-.thanks.show { display: block; animation: fadein .5s var(--ease); }
-.thanks .big-check {
-  width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%;
-  background: var(--red); display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 12px 30px rgba(155,28,40,.35);
-}
-.thanks .big-check svg { width: 33px; height: 33px; }
-.thanks .big-check path { stroke: #fff; stroke-width: 3.4; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .6s .15s var(--ease) forwards; }
-.thanks h2 { font-size: clamp(1.6rem, 5vw, 2.1rem); letter-spacing: -.01em; margin-bottom: 12px; }
-.thanks h2 .name { font-family: var(--font-serif); font-style: italic; color: var(--red); letter-spacing: 0; }
-.thanks p { color: var(--gray); line-height: 1.6; max-width: 30em; margin: 0 auto 6px; }
-
-/* ——— pied de page ——— */
-footer {
-  position: relative; z-index: 1; text-align: center;
-  padding: 10px 16px calc(26px + env(safe-area-inset-bottom));
-  font-size: .74rem; color: var(--gray);
-}
-footer a { color: var(--red); font-weight: 600; text-decoration: none; }
-footer a:hover { text-decoration: underline; }
-footer .admin-link { color: rgba(90,90,98,.55); font-weight: 400; }
-footer .admin-link:hover { color: var(--gray); }
-
-/* sélecteur de langue discret */
-.langs {
-  position: fixed; top: 14px; right: 16px; z-index: 10;
-  display: inline-flex; background: rgba(255,255,255,.8); backdrop-filter: blur(8px);
-  border: 1px solid rgba(14,14,16,.08); border-radius: 999px; padding: 3px;
-}
-.langs button {
-  border: 0; background: none; font: inherit; font-size: .72rem; font-weight: 700;
-  color: var(--gray); padding: 6px 11px; border-radius: 999px; cursor: pointer;
-}
-.langs button.on { background: var(--ink); color: var(--bg); }
-.langs .warn { font-size: .58rem; color: #A3640F; margin-left: 2px; }
-@media (prefers-reduced-motion: reduce) {
-  main > * { animation: none; }
-  .cta .spin { animation-duration: 1.2s; }
-}
-</style>
+<link rel="stylesheet" href="/intro.css">
 </head>
-<body>
+<body data-page="1">
 <div class="halo-a" aria-hidden="true"></div>
 <div class="halo-b" aria-hidden="true"></div>
 <canvas id="dots" aria-hidden="true"></canvas>
@@ -213,40 +47,32 @@ footer .admin-link:hover { color: var(--gray); }
 
 <main>
   <p class="eta" id="eta"></p>
+  <div class="steps" aria-hidden="true"><span></span><span></span><span></span></div>
   <h1 id="title"></h1>
-  <p class="sub" id="subtitle"></p>
+  <p class="sub" id="sub"></p>
 
-  <!-- Formulaire : nom, e-mail, WhatsApp. Rien d'autre. -->
-  <form class="form-card" id="form" novalidate>
-    <div class="field">
-      <label for="name" id="nameLabel"></label>
-      <input id="name" name="name" type="text" maxlength="80" autocomplete="name" required>
-      <p class="form-err" id="err-name"></p>
+  <div class="cards3">
+    <div class="mini">
+      <span class="mi" aria-hidden="true">📍</span>
+      <h3 id="c1t"></h3>
+      <p id="c1d"></p>
     </div>
-    <div class="field">
-      <label for="email" id="emailLabel"></label>
-      <input id="email" name="email" type="email" maxlength="254" inputmode="email" autocomplete="email" required>
-      <p class="form-err" id="err-email"></p>
+    <div class="mini">
+      <span class="mi" aria-hidden="true">🎉</span>
+      <h3 id="c2t"></h3>
+      <p id="c2d"></p>
     </div>
-    <div class="field">
-      <label for="whatsapp" id="whatsappLabel"></label>
-      <input id="whatsapp" name="whatsapp" type="tel" maxlength="20" inputmode="tel" autocomplete="tel" required>
-      <p class="form-err" id="err-whatsapp"></p>
+    <div class="mini">
+      <span class="mi" aria-hidden="true">⚡</span>
+      <h3 id="c3t"></h3>
+      <p id="c3d"></p>
     </div>
-    <!-- Champ piège anti-robot : ne jamais remplir -->
-    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button class="cta" type="submit" id="cta"><span id="ctaLabel"></span></button>
-    <p class="slow-note" id="slowNote"></p>
-    <p class="privacy-note" id="privacyNote"></p>
-  </form>
-
-  <!-- Remerciement -->
-  <div class="thanks" id="thanks" role="status">
-    <div class="big-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h2 id="thanksTitle"></h2>
-    <p id="thanksText"></p>
-    <p id="thanksLine2"></p>
   </div>
+
+  <div class="btnrow">
+    <a class="cta" id="nextLink" href="/decouvrir" data-carry><span id="next"></span>&nbsp;→</a>
+  </div>
+  <p class="skip"><a href="/attente" data-carry id="skip"></a></p>
 </main>
 
 <footer>
@@ -254,6 +80,15 @@ footer .admin-link:hover { color: var(--gray); }
 </footer>
 
 <script src="/i18n.js"></script>
-<script src="/app.js"></script>
+<script src="/i18n-intro.js"></script>
+<script src="/intro.js"></script>
+<script>
+  // liens du pied de page (mêmes textes que la page d'attente)
+  (function () {
+    var T = (typeof I18N !== 'undefined' && I18N[document.documentElement.lang]) || I18N.fr;
+    document.getElementById('privacyLink').textContent = T.privacy;
+    document.getElementById('adminLink').textContent = T.admin;
+  })();
+</script>
 </body>
 </html>

@@ -237,7 +237,11 @@
       fetch('/api/analytics', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: kind, lang: lang }) }).catch(function () {});
     } catch (e) {}
   }
-  track('visit');
+  // visite comptée une seule fois : les pages de présentation l'ont déjà
+  // enregistrée quand le visiteur vient de faire le parcours d'accueil.
+  var seenIntro = false;
+  try { seenIntro = !!sessionStorage.getItem('cfwl_intro'); } catch (e) {}
+  if (!seenIntro) track('visit');
   var trackedStart = false;
   $('form').addEventListener('input', function () {
     if (!trackedStart) { trackedStart = true; track('start'); }
