@@ -32,8 +32,11 @@ const PILLAR_ICONS = { 'Découvre': 'search', 'Publie': 'sparkle', 'Partage': 's
 export function renderLanding(root, opts = {}) {
   const s = state();
   const words = t('landing.heroWords');
-  const posters = ['rumba', 'club', 'gospel', 'goma', 'wax', 'foot', 'gastro', 'lubi'];
+  // Affiches du téléphone : chacune garde sa vraie catégorie (l'étiquette
+  // correspond toujours à l'image affichée — rumba=concert, gospel=église…)
+  const posterCats = { rumba: 'concert', club: 'party', gospel: 'church', goma: 'sport', wax: 'fair', foot: 'sport', gastro: 'gastronomy', lubi: 'concert' };
   const faqs = t('landing.faqs');
+  const posters = Object.keys(posterCats);
   const benefits = t('landing.benefits');
   const pillars = t('landing.pillars');
 
@@ -123,7 +126,7 @@ export function renderLanding(root, opts = {}) {
                         <div class="ph-card-date"><b>28</b><span>NOV</span></div>
                         <div class="ph-card-cap">
                           <span class="badge-hype ph-bh">${icon('flame', 12)} ${t('common.hype')}</span>
-                          <strong>${t('landing.heroWords')[i % words.length]}</strong>
+                          <strong>${t('feed.categories.' + posterCats[p])}</strong>
                           <span class="ph-cap-sub">@congoflow.cd · ${t('landing.heroCaption')}</span>
                         </div>
                       </div>`).join('')}
@@ -134,13 +137,8 @@ export function renderLanding(root, opts = {}) {
                       <button class="pha pha-flame" tabindex="-1">${icon('flame', 17)}</button>
                       <button class="pha pha-heart" tabindex="-1">${icon('heart', 19)}</button>
                     </div>
-                    <div class="kp-nav">
-                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5z"/></svg>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .8 3.2 2.5 3.5 5.2"/></svg>
-                      <span class="kp-plus">+</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg>
-                    </div>
+                    <!-- Espace libre blanc cassé : CongoFlow n'a pas de barre de nav noire TikTok.
+                         Le home indicator du téléphone suffit. -->
                     <div class="kp-homebar"></div>
                   </div>
                 </div>

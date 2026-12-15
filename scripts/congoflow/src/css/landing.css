@@ -155,7 +155,7 @@
 .kp-sig svg { height: .68em; width: auto; display: block; }
 
 /* contenu de l'app dans le téléphone */
-.ph-app { position: absolute; inset: 0; padding: 11% 5.2% 4.6%; display: flex; flex-direction: column; }
+.ph-app { position: absolute; inset: 0; padding: 11% 5.2% 6.4%; display: flex; flex-direction: column; }
 .ph-head { display: flex; justify-content: space-between; align-items: center; font-size: .56rem; font-weight: 700; color: var(--gray2); padding: 2px 4px 6px; }
 .ph-city { display: inline-flex; align-items: center; gap: 3px; color: var(--red); }
 /* Barre d'onglets du téléphone : NOTRE composant .tabs CongoFlow (pastilles,
@@ -194,7 +194,9 @@
 .ph-card-cap { position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
 .ph-bh { font-size: .52rem; padding: 3px 8px; background: rgba(247,244,239,.92); color: #7A4A0E; border-color: rgba(217,138,43,.45); gap: 3px; }
 .ph-card-cap strong { color: #fff; font-size: .78rem; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
-.ph-actions { display: flex; justify-content: center; gap: 9px; padding-top: 10px; }
+/* barre noire TikTok retirée : espace libre blanc cassé sous les boutons,
+   marge propre jusqu'au home indicator (positionné en absolu à 2,2 %) */
+.ph-actions { display: flex; justify-content: center; gap: 9px; padding-top: 10px; padding-bottom: 9%; }
 .pha {
   width: 36px; height: 36px; border-radius: 50%; background: rgba(14,14,16,.82); color: var(--bg);
   display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px);
@@ -203,24 +205,7 @@
 .pha-heart { color: #FF5D6C; }
 .pha-flame { color: #D98A2B; }
 .pha.beat { animation: heart-pop .6s var(--cf-ease); }
-/* barre de navigation façon klapads : accueil / recherche / + / messages / profil */
-.kp-nav {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 7px 12px 4px; margin-top: 8px;
-  background: #000; color: #fff;
-  border-radius: 10px 10px 0 0;
-}
-.kp-nav svg { width: 15px; height: 15px; display: block; opacity: .92; }
-.kp-nav svg:nth-child(2) { opacity: .55; }
-.kp-nav svg:nth-child(4) { opacity: .55; }
-.kp-nav svg:nth-child(5) { opacity: .55; }
-.kp-plus {
-  display: flex; align-items: center; justify-content: center;
-  width: 26px; height: 17px; border-radius: 6px;
-  background: linear-gradient(135deg, var(--red), var(--bordeaux));
-  font-size: .85rem; font-weight: 700; line-height: 1;
-}
-/* home indicator */
+/* home indicator : petit trait d'accueil du téléphone sur fond blanc cassé */
 .kp-homebar {
   position: absolute; bottom: 2.2%; left: 50%; transform: translateX(-50%);
   width: 28%; height: .55%; border-radius: 3px; background: rgba(14,14,16,.4);

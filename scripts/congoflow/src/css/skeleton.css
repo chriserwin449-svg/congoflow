@@ -1,0 +1,67 @@
+/* ============================================================
+   CongoFlow — skeletons (à la place des spinners de chargement
+   de page/section). Dimensions = celles du contenu final (aucun
+   décalage de mise en page). Reflet doux crème ; arrêt si
+   prefers-reduced-motion.
+   ============================================================ */
+.skel { position: relative; overflow: hidden; background: #EDE8E0; border-radius: 12px; }
+.skel::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(247,244,239,.75) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: skel-shine 1.6s ease-in-out infinite;
+}
+@keyframes skel-shine { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .skel::after { animation: none; display: none; } }
+
+/* ——— variantes (dimensions exactes du contenu final) ——— */
+/* carte-affiche du fil : image 4:5 + blocs titre, pastilles, boutons ronds */
+.skel-card { width: 100%; aspect-ratio: 4/5; border-radius: 24px; }
+.skel-card .sk-img { position: absolute; inset: 0; border-radius: inherit; background: #EDE8E0; }
+.skel-card .sk-cap {
+  position: absolute; left: 14px; right: 14px; bottom: 14px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.skel-card .sk-line { height: 13px; border-radius: 7px; background: #E0DAD0; }
+.skel-card .sk-line.w60 { width: 60%; } .skel-card .sk-line.w40 { width: 40%; height: 10px; }
+.skel-card .sk-chips { display: flex; gap: 6px; }
+.skel-card .sk-chip { height: 22px; border-radius: 999px; background: #E0DAD0; }
+.skel-card .sk-chip:nth-child(1) { width: 68px; } .skel-card .sk-chip:nth-child(2) { width: 46px; }
+.skel-actions { display: flex; justify-content: center; gap: 9px; padding-top: 12px; }
+.skel-actions .sk-btn { width: 36px; height: 36px; border-radius: 50%; }
+
+/* cellules / carrousels Explorer */
+.skel-cell { height: 132px; border-radius: 18px; }
+.skel-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.skel-cards .skel-cell { height: 190px; }
+
+/* lignes (activité, messages) : avatar rond + deux traits de texte */
+.skel-line { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.skel-line .sk-av { width: 44px; height: 44px; border-radius: 50%; flex: 0 0 44px; }
+.skel-line .sk-txt { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.skel-line .sk-bar { height: 12px; border-radius: 6px; }
+.skel-line .sk-bar:nth-child(1) { width: 70%; } .skel-line .sk-bar:nth-child(2) { width: 45%; }
+
+/* profil : couverture, avatar, statistiques, grille d'affiches */
+.skel-profile .sk-cover { height: 96px; border-radius: 18px; }
+.skel-profile .sk-row { display: flex; gap: 12px; align-items: flex-end; padding: 12px 0 16px; }
+.skel-profile .sk-avatar { width: 72px; height: 72px; border-radius: 50%; }
+.skel-profile .sk-stats { flex: 1; display: flex; gap: 14px; }
+.skel-profile .sk-stat { flex: 1; height: 40px; border-radius: 12px; }
+.skel-profile .sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.skel-profile .sk-grid .skel { aspect-ratio: 4/5; border-radius: 14px; }
+
+/* fiche événement */
+.skel-detail .sk-hero { aspect-ratio: 4/5; border-radius: 24px; }
+.skel-detail .sk-line-t { height: 18px; width: 75%; border-radius: 9px; margin: 14px 0 8px; }
+.skel-detail .sk-line-s { height: 12px; width: 50%; border-radius: 6px; margin-bottom: 16px; }
+
+/* administration */
+.skel-admin .skel-line { padding: 14px 0; }
+
+/* texte discret de secours après 10 s (garde-fou) : ajouté en JS */
+
+/* apparition du contenu : flou → net */
+.skel-reveal { animation: skel-in .3s ease-out both; filter: blur(4px); }
+@keyframes skel-in { to { filter: blur(0); } }
+@media (prefers-reduced-motion: reduce) { .skel-reveal { filter: none; animation: none; } }

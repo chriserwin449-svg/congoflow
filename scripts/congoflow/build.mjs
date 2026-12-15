@@ -12,7 +12,11 @@ const FONTS = '/home/z/my-project/scripts/congoflow/fonts';
 const OUT = '/home/z/my-project/download/congoflow.html';
 
 // ————— 1. Bundle JS —————
-const files = ['core.js', 'landing.js', 'auth.js', 'feed.js', 'publish.js', 'pages.js', 'search.js', 'app.js'];
+const files = ['core.js', 'landing.js', 'auth.js', 'feed.js', 'publish.js', 'pages.js', 'nearby.js', 'search-config.js', 'search.js', 'app.js'];
+// intro : démarre AVANT le reste (léger, inline, aucune dépendance)
+const introCss = fs.readFileSync(path.join(SRC, '..', 'src/css/intro.css'), 'utf8');
+const introJs = fs.readFileSync(path.join(SRC, '..', 'src/intro.js'), 'utf8');
+const skeletonJs = fs.readFileSync(path.join(SRC, '..', 'src/skeleton.js'), 'utf8');
 
 // dictionnaires i18n : « export default » doit garder un nom de variable
 const i18nRenames = { 'i18n/fr.js': 'const I18N =', 'i18n/en.js': 'const I18N_EN =', 'i18n/ln.js': 'const I18N_LN =' };
@@ -38,7 +42,7 @@ js = js.replace(/import\('\.\/feed\.js'\)\.then\(m\s*=>\s*m\.([^)]+)\)/g, '$1');
 js = js.replace(/import\('\.\/core\.js'\)\.then\(m\s*=>\s*m\.([^)]+)\)/g, '$1');
 
 // ————— 2. CSS —————
-const cssFiles = ['theme.css', 'landing.css', 'auth.css', 'feed.css', 'publish.css', 'pages.css', 'app.css'];
+const cssFiles = ['theme.css', 'landing.css', 'auth.css', 'feed.css', 'publish.css', 'pages.css', 'app.css', 'nearby.css', 'skeleton.css'];
 let css = cssFiles.map(f => fs.readFileSync(path.join(SRC, 'css', f), 'utf8')).join('\n');
 const b64 = f => fs.readFileSync(f).toString('base64');
 
@@ -67,10 +71,16 @@ let imgs = '';
 for (const id of webpIds) {
   imgs += `CF_IMG['${id}']='data:image/webp;base64,${b64(path.join(IMG, id + '.webp'))}';\n`;
 }
-// logos officiels (PNG transparents : ink / cream / red)
+// logos officiels (SVG vectorisés : ink / cream / red — nets à toute taille)
+const LOGO_DIR = path.join(SRC, '..', 'logo');
 for (const lg of ['logo-ink', 'logo-cream', 'logo-red']) {
-  const p = path.join(IMG, lg + '.png');
-  if (fs.existsSync(p)) imgs += `CF_IMG['${lg}']='data:image/png;base64,${b64(p)}';\n`;
+  const psvg = path.join(LOGO_DIR, lg + '.svg');
+  if (fs.existsSync(psvg)) {
+    imgs += `CF_IMG['${lg}']='data:image/svg+xml;base64,${b64(psvg)}';\n`;
+  } else {
+    const p = path.join(IMG, lg + '.png');
+    if (fs.existsSync(p)) imgs += `CF_IMG['${lg}']='data:image/png;base64,${b64(p)}';\n`;
+  }
 }
 
 // ————— 4. Icônes PWA (PNG base64, générées via canvas headless -> utilise un PNG simple du disque) —————
@@ -104,10 +114,19 @@ const html = `<!DOCTYPE html>
 <style>
 ${fontCss}
 ${css}
+${introCss}
 </style>
 </head>
 <body>
 <div id="app"></div>
+<script>
+// Intro « tourbillon » : avant tout le reste, ne retarde pas la page
+${introJs}
+</script>
+<script>
+// composant skeleton (chargements de page/section)
+${skeletonJs}
+</script>
 <script>
 // Images inline (WebP + icônes PNG, base64)
 const CF_IMG = {};

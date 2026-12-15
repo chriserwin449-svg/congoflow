@@ -30,7 +30,7 @@ export function demoEvents() {
   const d = (off, h, m = 0) => { const t = new Date(); t.setDate(t.getDate() + off); t.setHours(h, m, 0, 0); return t.toISOString(); };
   return [
     {
-      id: 'e1', img: 'rumba', city: 'Kinshasa', category: 'concert', price: { on: true, amount: 15, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e1', img: 'rumba', lat: -4.4386, lng: 15.282, city: 'Kinshasa', category: 'concert', price: { on: true, amount: 15, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Rumba Nights — Grand concert en plein air', en: 'Rumba Nights — Big open-air concert', ln: 'Rumba Nights — Grand concert na libanda' },
       sub: { fr: 'Édition spéciale : hommage aux grands orchestres', en: 'Special edition: tribute to the great orchestras', ln: 'Édition spéciale : hommage aux grands orchestres' },
       desc: { fr: 'Une soirée dédiée à la rumba congolaise, avec deux orchestres sur scène et des invités surprises. Viens danser sous les étoiles au bord du fleuve. Buvette et grillades sur place.', en: 'An evening dedicated to Congolese rumba, with two orchestras on stage and surprise guests. Come dance under the stars by the river. Drinks and grills on site.', ln: 'Soirée moko ya rumba ya Congo, na orchestres mibale na scène mpe bopesi mpia ya nsango. Ya kwea na kala ya minzoto pembeni ya mai. Buvette mpe grillades ezali.' },
@@ -41,7 +41,7 @@ export function demoEvents() {
       stats: { views: 3200, likes: 410, comments: 87, shares: 64, saves: 130, boosts: 52 }, ts: d(-6, 12),
     },
     {
-      id: 'e2', img: 'club', city: 'Kinshasa', category: 'party', price: { on: true, amount: 10, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: false,
+      id: 'e2', img: 'club', lat: -4.441, lng: 15.268, city: 'Kinshasa', category: 'party', price: { on: true, amount: 10, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: false,
       title: { fr: 'Afro Vibes — Soirée dansante', en: 'Afro Vibes — Dance night', ln: 'Afro Vibes — Soirée ya kala' },
       sub: { fr: 'DJs residents + invité de Brazzaville', en: 'Resident DJs + guest from Brazzaville', ln: 'DJs residents + mopya ya Brazzaville' },
       desc: { fr: 'La piste la plus chaude de la Gombe ce vendredi. Afrobeat, amapiano et un peu de ndombolo jusqu\u2019au petit matin.', en: 'The hottest floor in Gombe this Friday. Afrobeat, amapiano and a bit of ndombolo until the early morning.', ln: 'Piste ya moto mingi na Gombe vendredi oyo. Afrobeat, amapiano mpe ndombolo moke tika na tongo.' },
@@ -52,7 +52,7 @@ export function demoEvents() {
       stats: { views: 5100, likes: 620, comments: 103, shares: 140, saves: 98, boosts: 61 }, ts: d(-4, 10),
     },
     {
-      id: 'e3', img: 'conf', city: 'Kinshasa', category: 'conference', price: { on: false, amount: 0, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e3', img: 'conf', lat: -4.433, lng: 15.296, city: 'Kinshasa', category: 'conference', price: { on: false, amount: 0, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Kinshasa Tech Meetup — Jeunes entrepreneurs', en: 'Kinshasa Tech Meetup — Young entrepreneurs', ln: 'Kinshasa Tech Meetup — Baya ya mikolo' },
       sub: { fr: 'Comment lancer son activité avec peu de moyens', en: 'How to launch your business with little money', ln: 'Ndenge ya kobanda business na mbongo ya moke' },
       desc: { fr: 'Trois entrepreneurs kinois racontent leur parcours : premiers clients, erreurs à éviter, financement. Session de questions-réponses ouverte à tous.', en: 'Three Kinshasa entrepreneurs share their journey: first clients, mistakes to avoid, funding. Open Q&A session for everyone.', ln: 'Bayamotoro misato ya Kin balobaka nzela na bango : bakliya ya liboso, mabe ya kopekisa, mbongo. Mituna-na-bamakomi ya bobuki epai ya bato nyonso.' },
@@ -63,7 +63,7 @@ export function demoEvents() {
       stats: { views: 1800, likes: 210, comments: 45, shares: 52, saves: 160, boosts: 18 }, ts: d(-3, 9),
     },
     {
-      id: 'e4', img: 'foot', city: 'Kinshasa', category: 'sport', price: { on: true, amount: 3, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: false,
+      id: 'e4', img: 'foot', lat: -4.452, lng: 15.305, city: 'Kinshasa', category: 'sport', price: { on: true, amount: 3, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: false,
       title: { fr: 'Tournoi de football des quartiers — Demi-finales', en: 'Neighborhood football tournament — Semi-finals', ln: 'Tournoi ya football ya quartier — Demi-finales' },
       sub: { fr: 'Bandal vs Kalamu, la revanche', en: 'Bandal vs Kalamu, the rematch', ln: 'Bandal na Kalamu, limpingi' },
       desc: { fr: 'Le tournoi qui chauffe les fins de semaine de Bandalungwa. Ambiance garantie, buvette et maboke pour tout le monde.', en: 'The tournament that heats up Bandalungwa weekends. Guaranteed atmosphere, drinks and grilled skewers for everyone.', ln: 'Tournoi oyo esalisaka moto ya weekend na Bandalungwa. Ambiance ya solo, buvette mpe maboke epai ya bato nyonso.' },
@@ -74,7 +74,7 @@ export function demoEvents() {
       stats: { views: 4400, likes: 380, comments: 120, shares: 85, saves: 210, boosts: 44 }, ts: d(-8, 16),
     },
     {
-      id: 'e5', img: 'wax', city: 'Kinshasa', category: 'fair', price: { on: true, amount: 5, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e5', img: 'wax', lat: -4.439, lng: 15.311, city: 'Kinshasa', category: 'fair', price: { on: true, amount: 5, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Foire du Pagne & de la Mode — Édition 4', en: 'Wax & Fashion Fair — 4th edition', ln: 'Foire ya Pagne & Mode — Édition 4' },
       sub: { fr: '30 créateurs, défilés et ateliers couture', en: '30 designers, runway shows and sewing workshops', ln: 'Bakrei 30, défilés mpe atelier ya couture' },
       desc: { fr: 'Le rendez-vous des créateurs de mode kinois. Pagne contemporain, accessoires, défilés chaque heure et ateliers pour apprendre à coudre.', en: 'The meeting point for Kinshasa fashion designers. Contemporary wax, accessories, hourly runway shows and sewing workshops.', ln: 'Esika ya bokutani ya bakrei ya mode ya Kin. Pagne ya sikoyo, accessoires, défilés na ngonga nyonso mpe atelier ya kosolola.' },
@@ -85,7 +85,7 @@ export function demoEvents() {
       stats: { views: 2900, likes: 470, comments: 66, shares: 74, saves: 190, boosts: 37 }, ts: d(-5, 11),
     },
     {
-      id: 'e6', img: 'gospel', city: 'Kinshasa', category: 'church', price: { on: false, amount: 0, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: false,
+      id: 'e6', img: 'gospel', lat: -4.446, lng: 15.264, city: 'Kinshasa', category: 'church', price: { on: false, amount: 0, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: false,
       title: { fr: 'Nuit de Louange — Chorale Unie de Kinshasa', en: 'Night of Praise — United Choir of Kinshasa', ln: 'Nuit ya Louange — Chorale Unie ya Kinshasa' },
       sub: { fr: 'Chorales de 12 communes réunies', en: 'Choirs from 12 communes together', ln: 'Bachorale ya commune 12 esangisami' },
       desc: { fr: 'Une nuit de chants et de louange avec les chorales de douze communes. Entrée libre, offrande libre.', en: 'A night of songs and praise with choirs from twelve communes. Free entry, free offering.', ln: 'Nuit moko ya nzembo na louange na bachorale ya commune zomi na mibale. Kokota ya boboto, offrande ya boboto.' },
@@ -96,7 +96,7 @@ export function demoEvents() {
       stats: { views: 2600, likes: 520, comments: 38, shares: 96, saves: 150, boosts: 29 }, ts: d(-2, 14),
     },
     {
-      id: 'e7', img: 'gastro', city: 'Kinshasa', category: 'gastronomy', price: { on: true, amount: 7, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e7', img: 'gastro', lat: -4.437, lng: 15.2985, city: 'Kinshasa', category: 'gastronomy', price: { on: true, amount: 7, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Kin Food Fest — Festival gastronomique', en: 'Kin Food Fest — Food festival', ln: 'Kin Food Fest — Festival ya bilei' },
       sub: { fr: 'Les saveurs des 26 provinces sur une terrasse', en: 'Flavors of the 26 provinces on one terrace', ln: 'Bilei ya province 26 na terrasse moko' },
       desc: { fr: 'Chope, pondu, mbenga, misangu… Vingt cuisiniers kinois se disputent le prix du meilleur plat. Dégustations à petits prix.', en: 'Chope, pondu, mbenga, misangu… Twenty Kinshasa cooks compete for the best dish award. Tastings at small prices.', ln: 'Chope, pondu, mbenga, misangu… Baklisti 20 ya Kin balinganaka na prix ya bilei ya malamu. Kolia na mbongo ya moke.' },
@@ -107,7 +107,7 @@ export function demoEvents() {
       stats: { views: 3900, likes: 530, comments: 92, shares: 118, saves: 240, boosts: 48 }, ts: d(-7, 12),
     },
     {
-      id: 'e8', img: 'roof', city: 'Kinshasa', category: 'party', price: { on: true, amount: 20, cur: 'USD' }, allowComments: true, showLikes: false, allowMessages: true,
+      id: 'e8', img: 'roof', lat: -4.43, lng: 15.287, city: 'Kinshasa', category: 'party', price: { on: true, amount: 20, cur: 'USD' }, allowComments: true, showLikes: false, allowMessages: true,
       title: { fr: 'Sunset Rooftop — Anniversaire Kinshasa', en: 'Sunset Rooftop — Kinshasa Anniversary', ln: 'Sunset Rooftop — Anniversaire ya Kinshasa' },
       sub: { fr: 'Cocktail, vue sur le fleuve et DJ set', en: 'Cocktail, river view and DJ set', ln: 'Cocktail, vue ya mai mpe DJ set' },
       desc: { fr: 'Un anniversaire privé ouvert aux amis du flow : cocktails signature, coucher de soleil sur le fleuve et DJ set chill.', en: 'A private birthday opened to friends of the flow: signature cocktails, sunset over the river and a chill DJ set.', ln: 'Anniversaire ya mbala oyo efungwami epai ya baninga ya flow : cocktails, kokwea ya moi na mai mpe DJ set ya chill.' },
@@ -118,7 +118,7 @@ export function demoEvents() {
       stats: { views: 2100, likes: 290, comments: 41, shares: 48, saves: 87, boosts: 22 }, ts: d(-1, 15),
     },
     {
-      id: 'e9', img: 'club', city: 'Kinshasa', category: 'concert', price: { on: true, amount: 12, cur: 'USD' }, allowComments: false, showLikes: true, allowMessages: false,
+      id: 'e9', img: 'club', lat: -4.436, lng: 15.2715, city: 'Kinshasa', category: 'concert', price: { on: true, amount: 12, cur: 'USD' }, allowComments: false, showLikes: true, allowMessages: false,
       title: { fr: 'Live Jazz au Sous-Sol', en: 'Live Jazz at the Sous-Sol', ln: 'Live Jazz na Sous-Sol' },
       sub: { fr: 'Trio piano-contrebasse-batterie, session acoustique', en: 'Piano-bass-drums trio, acoustic session', ln: 'Trio piano-contrebasse-batterie, session ya acoustique' },
       desc: { fr: 'Le club le plus intime de la Gombe ouvre ses portes pour une session jazz acoustique. Capacité limitée, réservation conseillée.', en: 'The most intimate club in Gombe opens for an acoustic jazz session. Limited capacity, booking recommended.', ln: 'Club ya kitoko na Gombe efungwami mpo na session ya jazz. Esika ya moke, reservation ya ntina.' },
@@ -129,7 +129,7 @@ export function demoEvents() {
       stats: { views: 1400, likes: 190, comments: 0, shares: 31, saves: 74, boosts: 12 }, ts: d(-9, 18),
     },
     {
-      id: 'e10', img: 'conf', city: 'Kinshasa', category: 'culture', price: { on: false, amount: 0, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e10', img: 'conf', lat: -4.434, lng: 15.302, city: 'Kinshasa', category: 'culture', price: { on: false, amount: 0, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Atelier Photographie de Rue — Kin la Belle', en: 'Street Photography Workshop — Kin la Belle', ln: 'Atelier ya Photo ya Rue — Kin la Belle' },
       sub: { fr: 'Balade photo guidée dans le centre', en: 'Guided photo walk downtown', ln: 'Lilota ya photo na centre' },
       desc: { fr: 'Trois heures de balade photo dans le centre-ville avec un photographe kinois : cadrage, lumière, portraits de rue. Tous niveaux.', en: 'Three hours of photo walk downtown with a Kinshasa photographer: framing, light, street portraits. All levels.', ln: 'Ntuku misato ya lilota ya photo na centre-ville na mopaya-foto ya Kin : cadrage, lumière, portraits ya rue. Niveau nyonso.' },
@@ -140,7 +140,7 @@ export function demoEvents() {
       stats: { views: 950, likes: 130, comments: 22, shares: 26, saves: 66, boosts: 9 }, ts: d(-10, 10),
     },
     {
-      id: 'e11', img: 'gospel', city: 'Kinshasa', category: 'culture', price: { on: true, amount: 2, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e11', img: 'gospel', lat: -4.448, lng: 15.297, city: 'Kinshasa', category: 'culture', price: { on: true, amount: 2, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Soirée Contes & Poésie au Kasa', en: 'Tales & Poetry Night at Kasa', ln: 'Soirée ya Makomi & Poesie na Kasa' },
       sub: { fr: 'Conteurs et slameurs de la scène kinoise', en: 'Storytellers and slammers of the Kinshasa scene', ln: 'Baklisti ya makomi mpe slameurs ya Kin' },
       desc: { fr: 'Une soirée de contes traditionnels et de slam en français et lingala. Ouverture par les enfants de l\u2019école du quartier.', en: 'An evening of traditional tales and slam in French and Lingala. Opening by the neighborhood school children.', ln: 'Soirée moko ya makomi ya kala mpe slam na français mpe lingala. Ebandeli na bana ya école ya quartier.' },
@@ -151,7 +151,7 @@ export function demoEvents() {
       stats: { views: 1200, likes: 160, comments: 34, shares: 28, saves: 51, boosts: 11 }, ts: d(-11, 13),
     },
     {
-      id: 'e12', img: 'matadi', city: 'Matadi', category: 'sport', price: { on: false, amount: 0, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: false,
+      id: 'e12', img: 'matadi', lat: -5.8215, lng: 13.463, city: 'Matadi', category: 'sport', price: { on: false, amount: 0, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: false,
       title: { fr: 'Course solidaire « Matadi Court » — 5 km', en: 'Charity run “Matadi Runs” — 5 km', ln: 'Course ya boboto « Matadi Court » — 5 km' },
       sub: { fr: 'Traversée du pont à l\u2019aube, au profit des écoles', en: 'Bridge crossing at dawn, for schools', ln: 'Kwata ya pont na tongo, mpo na ba-école' },
       desc: { fr: 'Cinq kilomètres au lever du soleil, départ du pont de Matadi, au profit des écoles primaires de Nzanza. Chrono officiel, t-shirts pour les 100 premiers inscrits.', en: 'Five kilometers at sunrise, starting from the Matadi bridge, for the primary schools of Nzanza. Official timing, t-shirts for the first 100 registered.', ln: 'Kilomètre 5 na kokwea ya moi, ebandi na pont ya Matadi, mpo na ba-école primaire ya Nzanza. Chrono officiel, t-shirts mpo na liboso 100.' },
@@ -162,7 +162,7 @@ export function demoEvents() {
       stats: { views: 1700, likes: 240, comments: 40, shares: 58, saves: 130, boosts: 19 }, ts: d(-12, 9),
     },
     {
-      id: 'e13', img: 'lubi', city: 'Lubumbashi', category: 'concert', price: { on: true, amount: 8, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e13', img: 'lubi', lat: -11.662, lng: 27.478, city: 'Lubumbashi', category: 'concert', price: { on: true, amount: 8, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Rumba sur les Collines — Lubumbashi', en: 'Rumba on the Hills — Lubumbashi', ln: 'Rumba na Banga — Lubumbashi' },
       sub: { fr: 'Les voix du Katanga en plein air', en: 'The voices of Katanga outdoors', ln: 'Bomonzi ya Katanga na libanda' },
       desc: { fr: 'La rumba débarque à Lubumbashi : deux orchestres katangais, danseurs et choeur, sur l\u2019esplanade de Golf, au coucher du soleil.', en: 'Rumba lands in Lubumbashi: two Katangan orchestras, dancers and choir, on the Golf esplanade at sunset.', ln: 'Rumba eyei Lubumbashi : orchestres mibale ya Katanga, bandelei mpe chorale, na esplanade ya Golf, na kokwea ya moi.' },
@@ -173,7 +173,7 @@ export function demoEvents() {
       stats: { views: 2600, likes: 350, comments: 51, shares: 66, saves: 120, boosts: 27 }, ts: d(-4, 11),
     },
     {
-      id: 'e14', img: 'goma', city: 'Goma', category: 'sport', price: { on: true, amount: 25, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e14', img: 'goma', lat: -1.674, lng: 29.238, city: 'Goma', category: 'sport', price: { on: true, amount: 25, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Ascension nocturne du Nyiragongo', en: 'Night ascent of Nyiragongo', ln: 'Botamboli ya butu na Nyiragongo' },
       sub: { fr: 'Départ de groupe, guides certifiés, retour au lever du jour', en: 'Group departure, certified guides, return at dawn', ln: 'Bokende ya libota, guides ya certificat, kozonga na tongo' },
       desc: { fr: 'L\u2019aventure d\u2019une nuit : montée au cratère du Nyiragongo avec des guides certifiés, bivouac au sommet et lever du soleil sur le lac de lave. Matériel fourni.', en: 'A one-night adventure: climb to the Nyiragongo crater with certified guides, bivouac at the summit and sunrise over the lava lake. Gear provided.', ln: 'Aventure ya butu moko : botamboli na cratère ya Nyiragongo na guides ya certificat, bivouac na likolo mpe kokwea ya moi na mai ya moto. Milulu epesami.' },
@@ -184,7 +184,7 @@ export function demoEvents() {
       stats: { views: 4200, likes: 560, comments: 77, shares: 130, saves: 310, boosts: 55 }, ts: d(-3, 8),
     },
     {
-      id: 'e15', img: 'kivu', city: 'Goma', category: 'party', price: { on: true, amount: 10, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: false,
+      id: 'e15', img: 'kivu', lat: -1.683, lng: 29.232, city: 'Goma', category: 'party', price: { on: true, amount: 10, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: false,
       title: { fr: 'Sunset Beach — Soirée au bord du Kivu', en: 'Sunset Beach — Party on the Kivu shore', ln: 'Sunset Beach — Soirée pembeni ya Kivu' },
       sub: { fr: 'Sable, guirlandes et DJ jusqu\u2019à minuit', en: 'Sand, string lights and DJ until midnight', ln: 'Sable, guirlandes mpe DJ tika na mitano ya nkama' },
       desc: { fr: 'Le spot plage de Goma s\u2019installe pour la soirée : transats, guirlandes entre les palmiers, DJ afro-house et barbecue au coucher du soleil.', en: 'Goma\u2019s beach spot sets up for the night: deckchairs, string lights between palm trees, afro-house DJ and barbecue at sunset.', ln: 'Esika plage ya Goma etandami mpo na soirée : transats, guirlandes kati ya ba-palmier, DJ afro-house mpe barbecue na kokwea ya moi.' },
@@ -195,7 +195,7 @@ export function demoEvents() {
       stats: { views: 3100, likes: 430, comments: 62, shares: 88, saves: 145, boosts: 34 }, ts: d(-2, 10),
     },
     {
-      id: 'e16', img: 'boma', city: 'Boma', category: 'culture', price: { on: false, amount: 0, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e16', img: 'boma', lat: -5.848, lng: 13.052, city: 'Boma', category: 'culture', price: { on: false, amount: 0, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Festival du Patrimoine de Boma', en: 'Boma Heritage Festival', ln: 'Festival ya Bosolo ya Boma' },
       sub: { fr: 'Danses kongo, conteurs et gastronomie au bord du fleuve', en: 'Kongo dances, storytellers and riverside food', ln: 'Bokabwa ya kongo, baklisti mpe bilei pembeni ya mai' },
       desc: { fr: 'Un week-end pour célébrer l\u2019histoire de Boma : danses kongo traditionnelles, conteurs, expositions photo et stands gastronomiques au bord du fleuve Nzadi.', en: 'A weekend to celebrate Boma\u2019s history: traditional Kongo dances, storytellers, photo exhibitions and food stands by the Nzadi river.', ln: 'Weekend moko mpo na bondimela lisolo ya Boma : bokabwa ya kongo ya kala, baklisti, ba-photo mpe stand ya bilei pembeni ya mai Nzadi.' },
@@ -206,7 +206,7 @@ export function demoEvents() {
       stats: { views: 1500, likes: 260, comments: 31, shares: 42, saves: 95, boosts: 14 }, ts: d(-6, 9),
     },
     {
-      id: 'e17', img: 'kisan', city: 'Kisangani', category: 'fair', price: { on: true, amount: 3, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e17', img: 'kisan', lat: 0.523, lng: 25.205, city: 'Kisangani', category: 'fair', price: { on: true, amount: 3, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Fête du Fleuve — Kisangani', en: 'River Festival — Kisangani', ln: 'Fête ya Mai — Kisangani' },
       sub: { fr: 'Pirogues musicales, marché d\u2019artisans et fanfare', en: 'Musical pirogues, craft market and brass band', ln: 'Pirogues ya nzembo, marché ya bakrei mpe fanfare' },
       desc: { fr: 'La Fête du Fleuve revient à Kisangani : descente des pirogues musicales sur la Tshopo, marché d\u2019artisans, fanfare et feu d\u2019artifice au crépuscule.', en: 'The River Festival returns to Kisangani: musical pirogue parade on the Tshopo, craft market, brass band and fireworks at dusk.', ln: 'Fête ya Mai ezei na Kisangani : bokende ya pirogues ya nzembo na Tshopo, marché ya bakrei, fanfare mpe feu ya artifice na butu.' },
@@ -217,7 +217,7 @@ export function demoEvents() {
       stats: { views: 1900, likes: 300, comments: 44, shares: 60, saves: 110, boosts: 21 }, ts: d(-5, 12),
     },
     {
-      id: 'e18', img: 'foot', city: 'Lubumbashi', category: 'sport', price: { on: true, amount: 2, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: false,
+      id: 'e18', img: 'foot', lat: -11.6655, lng: 27.474, city: 'Lubumbashi', category: 'sport', price: { on: true, amount: 2, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: false,
       title: { fr: 'Tournoi de beach soccer — Ruashi', en: 'Beach soccer tournament — Ruashi', ln: 'Tournoi ya beach soccer — Ruashi' },
       sub: { fr: 'Équipes de quartier, finale sous projecteurs', en: 'Neighborhood teams, floodlit final', ln: 'Bibotte ya quartier, finale na lumière' },
       desc: { fr: 'Le beach soccer s\u2019installe à Ruashi : seize équipes de quartiers, buvette et finale sous projecteurs en nocturne.', en: 'Beach soccer comes to Ruashi: sixteen neighborhood teams, drinks and a floodlit night final.', ln: 'Beach soccer etandami na Ruashi : bibotte zomi na motoba ya quartier, buvette mpe finale na lumière ya butu.' },
@@ -228,7 +228,7 @@ export function demoEvents() {
       stats: { views: 2200, likes: 310, comments: 48, shares: 57, saves: 105, boosts: 23 }, ts: d(-7, 14),
     },
     {
-      id: 'e19', img: 'gastro', city: 'Bukavu', category: 'gastronomy', price: { on: true, amount: 6, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e19', img: 'gastro', lat: -2.514, lng: 28.863, city: 'Bukavu', category: 'gastronomy', price: { on: true, amount: 6, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Saveurs du Kivu — Marché gourmand', en: 'Flavors of Kivu — Food market', ln: 'Bilei ya Kivu — marché ya bilei' },
       sub: { fr: 'Poissons du lac, mizuzu et café de Minova', en: 'Lake fish, mizuzu and Minova coffee', ln: 'Mbisi ya mai, mizuzu mpe kafe ya Minova' },
       desc: { fr: 'Les cuisinières de Bukavu se donnent rendez-vous à Ibanda : ndakala et tilapia du lac, mizuzu croustillants, café de Minova et jus locaux.', en: 'Bukavu\u2019s cooks meet at Ibanda: ndakala and lake tilapia, crispy mizuzu, Minova coffee and local juices.', ln: 'Basali bilei ya Bukavu bakutani na Ibanda : ndakala mpe tilapia ya mai, mizuzu ya kitoko, kafe ya Minova mpe mai ya matoki.' },
@@ -239,7 +239,7 @@ export function demoEvents() {
       stats: { views: 1300, likes: 220, comments: 26, shares: 35, saves: 88, boosts: 12 }, ts: d(-8, 10),
     },
     {
-      id: 'e20', img: 'wax', city: 'Mbuji-Mayi', category: 'fair', price: { on: true, amount: 4, cur: 'CDF' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e20', img: 'wax', lat: -6.128, lng: 23.594, city: 'Mbuji-Mayi', category: 'fair', price: { on: true, amount: 4, cur: 'CDF' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Salon du Pagne de Mbuji-Mayi', en: 'Mbuji-Mayi Wax Fair', ln: 'Salon ya Pagne ya Mbuji-Mayi' },
       sub: { fr: 'Créateurs kasaïens et défilé de clôture', en: 'Kasaï designers and closing runway', ln: 'Bakrei ya Kasaï mpe défilé ya botuli' },
       desc: { fr: 'Le pagne kasaïen à l\u2019honneur : vingt créateurs, ateliers de tissage, et grand défilé de clôture au son du mutuashi.', en: 'Kasaï wax in the spotlight: twenty designers, weaving workshops, and a grand closing runway to the sound of mutuashi.', ln: 'Pagne ya Kasaï na ntina : bakrei zomi na mibale, atelier ya koteka, mpe défilé ya ntina na nzembo ya mutuashi.' },
