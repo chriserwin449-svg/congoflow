@@ -55,6 +55,14 @@ export default {
     block: 'Bloquer',
     city: 'Ville',
     change: 'Changer',
+    photoView: 'Photo de profil',
+    changePhoto: 'Changer la photo',
+    msgBack: 'Retour',
+    msgEmptyTitle: 'Aucun message',
+    msgOffline: 'Hors connexion — le message sera envoyé à la reconnexion',
+    msgNotSent: 'Message non envoyé',
+    msgRetry: 'Réessayer',
+    typing: 'en train d’écrire…',
   },
 
   // ——— Landing page
@@ -385,6 +393,10 @@ export default {
 
   // ——— Publier (4 étapes)
   publish: {
+    pubMapHint: 'Place l’épingle à l’endroit exact (les adresses ne sont pas toujours fiables sur les cartes en RDC)',
+    pubLandmark: 'Repère',
+    pubLandmarkHint: 'en face de…, près du rond-point…',
+    pubNoPosition: 'Sans position : l’événement apparaît dans les listes avec « Position à préciser »',
     step: 'Étape',
     s1Title: 'Identifier l\u2019événement',
     s2Title: 'Décrire l\u2019événement',
@@ -461,6 +473,7 @@ export default {
     tabNotifications: 'Notifications',
     tabMessages: 'Messages',
     tabMyStories: 'Mes stories',
+    tabMyEvents: 'Mes événements',
     storyMine: 'Ma storie',
     storyNew: 'Nouvelle storie',
     storyPick: 'Choisir une photo',

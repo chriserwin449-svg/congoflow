@@ -71,3 +71,16 @@
 .crop-zone img { position: absolute; top: 0; left: 0; cursor: grab; will-change: transform; user-select: none; -webkit-user-drag: none; }
 .crop-zone img:active { cursor: grabbing; }
 .crop-frame { position: absolute; inset: 0; pointer-events: none; box-shadow: 0 0 0 999px rgba(14,14,16,.18); border: 2px solid var(--bg); }
+
+/* ——— mini-carte épingle + repère (étape 1 publication) ——— */
+.pub-minimap {
+  position: relative; overflow: hidden; border-radius: 16px; cursor: crosshair;
+  border: 1.5px solid rgba(14,14,16,.14); touch-action: none;
+}
+.pub-minimap svg { display: block; width: 100%; height: auto; }
+.pub-minimap .pm-tip {
+  position: absolute; left: 8px; bottom: 8px; right: 8px;
+  background: rgba(247,244,239,.92); border-radius: 8px; padding: 5px 8px;
+  color: var(--ink); pointer-events: none;
+}
+.pub-minimap:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }

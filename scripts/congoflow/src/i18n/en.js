@@ -53,6 +53,14 @@ export default {
     block: 'Block',
     city: 'City',
     change: 'Change',
+    photoView: 'Profile photo',
+    changePhoto: 'Change photo',
+    msgBack: 'Back',
+    msgEmptyTitle: 'No messages yet',
+    msgOffline: 'Offline — the message will be sent when reconnected',
+    msgNotSent: 'Message not sent',
+    msgRetry: 'Retry',
+    typing: 'typing…',
   },
 
   landing: {
@@ -349,6 +357,10 @@ export default {
   },
 
   publish: {
+    pubMapHint: 'Drop the pin at the exact spot (addresses are not always reliable on DRC maps)',
+    pubLandmark: 'Landmark',
+    pubLandmarkHint: 'across from…, near the roundabout…',
+    pubNoPosition: 'Without a position: the event appears in lists with "Position to be confirmed"',
     step: 'Step',
     s1Title: 'Identify the event',
     s2Title: 'Describe the event',
@@ -424,6 +436,7 @@ export default {
     tabNotifications: 'Notifications',
     tabMessages: 'Messages',
     tabMyStories: 'My stories',
+    tabMyEvents: 'My events',
     storyMine: 'My story',
     storyNew: 'New story',
     storyPick: 'Choose a photo',

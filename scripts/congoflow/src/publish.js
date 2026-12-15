@@ -82,10 +82,67 @@ export function renderPublish(root, nav, editId) {
         <div class="field"><label for="p-com">${t('publish.commune')} *</label>
           <select id="p-com">${communes.map(c => `<option ${data.commune === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
       </div>
-      <div class="field"><label for="p-addr">${t('publish.address')}</label><input id="p-addr" value="${(data.addr || '').replace(/"/g, '&quot;')}" placeholder="${t('publish.address')}…"></div>`;
+      <div class="field"><label for="p-addr">${t('publish.address')}</label><input id="p-addr" value="${(data.addr || '').replace(/"/g, '&quot;')}" placeholder="${t('publish.address')}…"></div>
+
+      <!-- Position fiable : l'organisateur place lui-même l'épingle (adresses
+           pas toujours fiables en RDC) + champ « Repère » en texte libre -->
+      <div class="field">
+        <label>${t('publish.pubMapHint')}</label>
+        <div class="pub-minimap" id="pubMap" tabindex="0" role="button" aria-label="${t('publish.pubMapHint')}">
+          <svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="100" height="60" fill="#EDE8E0"/>
+            <g stroke="#DDD6CB" stroke-width=".4">
+              ${[20, 40, 60, 80].map(v => `<line x1="${v}" y1="0" x2="${v}" y2="60"/>`).join('')}
+              ${[15, 30, 45].map(v => `<line x1="0" y1="${v}" x2="100" y2="${v}"/>`).join('')}
+            </g>
+            <circle id="pmDot" cx="${data.lng != null ? 50 : 50}" cy="${data.lat != null ? 30 : 30}" r="4" fill="#9B1C28" stroke="#F7F4EF" stroke-width="1.4" ${data.lng == null ? 'opacity=".25"' : ''}/>
+          </svg>
+          <span class="pm-tip t-small" id="pmTip">${data.lng != null ? t('map.pin') : t('publish.pubMapHint')}</span>
+        </div>
+        <div class="field"><label for="p-land">${t('publish.pubLandmark')} — <span class="t-small">${t('publish.pubLandmarkHint')}</span></label>
+          <input id="p-land" value="${(data.landmark || '').replace(/"/g, '&quot;')}" placeholder="${t('publish.pubLandmark')}…"></div>
+        <p class="t-small mt-8">${t('publish.pubNoPosition')}</p>
+      </div>`;
 
     bind('#p-title', 'title'); bind('#p-cat', 'category'); bind('#p-date', 'date'); bind('#p-time', 'time');
-    bind('#p-city', 'city'); bind('#p-com', 'commune'); bind('#p-addr', 'addr');
+    bind('#p-city', 'city'); bind('#p-com', 'commune'); bind('#p-addr', 'addr'); bind('#p-land', 'landmark');
+
+    // ——— mini-carte : l'organisateur place l'épingle (clic/toucher) ———
+    // conversion pixel → degrés autour du centre de la commune/ville choisie
+    const placePin = (px, py) => {
+      const city = CITIES.find(c => c.name === data.city) || CITIES[0];
+      const span = 0.012;   // ~1,3 km de large
+      data.lng = city.lng + (px / 100 - .5) * span;
+      data.lat = city.lat - (py / 60 - .5) * span * 0.6;
+      const dot = card.querySelector('#pmDot');
+      dot.setAttribute('cx', px); dot.setAttribute('cy', py); dot.setAttribute('opacity', '1');
+      card.querySelector('#pmTip').textContent = t('map.pin');
+      save();
+    };
+    const mapEl = card.querySelector('#pubMap');
+    const onMap = (e2) => {
+      const r = mapEl.getBoundingClientRect();
+      const px = Math.max(3, Math.min(97, (e2.clientX - r.left) / r.width * 100));
+      const py = Math.max(3, Math.min(57, (e2.clientY - r.top) / r.height * 60));
+      placePin(px, py);
+    };
+    mapEl.addEventListener('click', onMap);
+    mapEl.addEventListener('keydown', e2 => {
+      if (e2.key !== 'Enter' && e2.key !== ' ') return;
+      e2.preventDefault();
+      const dot = mapEl.querySelector('#pmDot');
+      placePin(+dot.getAttribute('cx') || 50, +dot.getAttribute('cy') || 30);
+    });
+    if (data.lat != null) {   // édition : replacer l'épingle aux coordonnées existantes
+      const city = CITIES.find(c => c.name === data.city) || CITIES[0];
+      const span = 0.012;
+      const px = 50 + (data.lng - city.lng) / span * 100;
+      const py = 30 - (data.lat - city.lat) / (span * 0.6) * 60;
+      const dot = card.querySelector('#pmDot');
+      dot.setAttribute('cx', Math.max(3, Math.min(97, px)));
+      dot.setAttribute('cy', Math.max(3, Math.min(57, py)));
+      dot.setAttribute('opacity', '1');
+    }
     // le changement de ville met à jour les communes
     card.querySelector('#p-city').addEventListener('change', (e) => {
       data.city = e.target.value;

@@ -54,6 +54,14 @@ export default {
     block: 'Kanga',
     city: 'Ville',
     change: 'Balusa',
+    photoView: 'Photo ya profil',
+    changePhoto: 'Bobongisa photo',
+    msgBack: 'Retour',
+    msgEmptyTitle: 'Message ezali te',
+    msgOffline: 'Connexion ezali te — message ekofungwama soki connexion ezali',
+    msgNotSent: 'Message etindami te',
+    msgRetry: 'Meka lisusu',
+    typing: 'akoma…',
   },
 
   landing: {
@@ -350,6 +358,10 @@ export default {
   },
 
   publish: {
+    pubMapHint: 'Tika epingle na esika ya solo (ba-adresses mbala mingi ezali malamu te na ba-cartes ya RDC)',
+    pubLandmark: 'Repère',
+    pubLandmarkHint: 'libanda ya…, pembeni ya rond-point…',
+    pubNoPosition: 'Na position te : événement ekelaka na ba-listes na « Position esengeli kobongisa »',
     step: 'Etape',
     s1Title: 'Identifí mokambo',
     s2Title: 'Kanisa mokambo',
@@ -425,6 +437,7 @@ export default {
     tabNotifications: 'Ba-notification',
     tabMessages: 'Ba-ndembo',
     tabMyStories: 'Ba-storie na ngai',
+    tabMyEvents: 'Ba-événements na ngai',
     storyMine: 'Storie na ngai',
     storyNew: 'Storie ya sika',
     storyPick: 'Poná photo',

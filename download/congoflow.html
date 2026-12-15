@@ -1535,6 +1535,19 @@ button.tag-chip:active { transform: scale(.94); }
 .crop-zone img:active { cursor: grabbing; }
 .crop-frame { position: absolute; inset: 0; pointer-events: none; box-shadow: 0 0 0 999px rgba(14,14,16,.18); border: 2px solid var(--bg); }
 
+/* ——— mini-carte épingle + repère (étape 1 publication) ——— */
+.pub-minimap {
+  position: relative; overflow: hidden; border-radius: 16px; cursor: crosshair;
+  border: 1.5px solid rgba(14,14,16,.14); touch-action: none;
+}
+.pub-minimap svg { display: block; width: 100%; height: auto; }
+.pub-minimap .pm-tip {
+  position: absolute; left: 8px; bottom: 8px; right: 8px;
+  background: rgba(247,244,239,.92); border-radius: 8px; padding: 5px 8px;
+  color: var(--ink); pointer-events: none;
+}
+.pub-minimap:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
 /* ============================================================
    CongoFlow — Pages : Mes événements, Activité, Profil, Paramètres
    ============================================================ */
@@ -1853,7 +1866,7 @@ button.tag-chip:active { transform: scale(.94); }
 .del-goodbye .t-h2 { font-size: 1.6rem; }
 
 /* ——— Recherche ——— */
-.sr-page { max-width: 640px; margin: 0 auto; padding: 16px 14px 8px; }
+.sr-page { max-width: 640px; margin: 0 auto; padding: 16px 14px calc(104px + env(safe-area-inset-bottom)); }
 .sr-page .tabs { margin-top: 12px; }
 .sr-sugg { margin-top: 8px; background: var(--card); border-radius: var(--r-md); box-shadow: var(--sh-1); overflow: hidden; }
 .sr-sugg button, .sr-sugg a { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 12px 16px; font-size: .93rem; }
@@ -1954,11 +1967,73 @@ button.tag-chip:active { transform: scale(.94); }
 }
 
 /* ============================================================
+   CongoFlow — photo de profil plein écran (8.2).
+   Transition depuis la photo (élément partagé), fond assombri,
+   fermeture : clic à côté / glisser vers le bas / Échap.
+   ============================================================ */
+.pv-layer {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  background: rgba(10, 10, 12, .93);
+  opacity: 0; transition: opacity .25s ease;
+}
+.pv-layer.show { opacity: 1; }
+.pv-layer .pv-img {
+  width: min(78vw, 78vmin, 420px); aspect-ratio: 1; border-radius: 50%;
+  object-fit: cover; display: block;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 0 .5px rgba(255,255,255,.2);
+  transform: scale(.4); opacity: 0; transition: transform .3s var(--cf-ease), opacity .2s;
+  touch-action: none; cursor: grab;
+}
+.pv-layer.show .pv-img { transform: scale(1); opacity: 1; }
+.pv-layer .pv-img.dragging { transition: none; }
+.pv-layer .pv-name { color: #F7F4EF; font-weight: 800; font-size: 1.1rem; }
+.pv-layer .pv-close {
+  position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 16px;
+}
+.pv-layer .pv-change { }
+
+/* ——— Messagerie plein écran (8.3) ——— */
+.msg-screen {
+  position: fixed; inset: 0; z-index: 150;
+  display: flex; flex-direction: column;
+  background: var(--bg);
+  animation: msg-in .28s var(--cf-ease) both;
+}
+@keyframes msg-in { from { transform: translateX(28px); opacity: 0; } }
+.msg-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  border-bottom: 1px solid rgba(14,14,16,.08); background: var(--card);
+}
+.msg-head .flex-1 { flex: 1; min-width: 0; }
+.msg-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.msg-input-row {
+  display: flex; gap: 8px; align-items: center;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: var(--card); border-top: 1px solid rgba(14,14,16,.08);
+}
+.msg-input-row input { flex: 1; }
+/* ordinateur : deux colonnes (liste + conversation) */
+@media (min-width: 900px) {
+  .msg-screen { flex-direction: row; }
+  .msg-list-col { width: 340px; border-right: 1px solid rgba(14,14,16,.08); display: flex; flex-direction: column; }
+  .msg-conv-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .msg-body { padding: 18px 22px; }
+}
+
+/* ============================================================
    CongoFlow — App shell (en-tête, dock, états)
    ============================================================ */
 
 /* Espace pour l'en-tête fixe + le dock : le contenu n'est JAMAIS masqué */
 .app-main { padding-top: 68px; padding-bottom: calc(128px + env(safe-area-inset-bottom)); }
+/* paysage mobile (hauteur courte) : marge basse plus grande pour que les
+   zones interactives ne passent jamais derrière le dock flottant */
+@media (max-height: 500px) and (orientation: landscape) {
+  .app-main { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  .app-dock { bottom: 6px; padding: 4px; gap: 8px; }
+}
 
 /* ——— En-tête ——— */
 .app-header {
@@ -2539,6 +2614,14 @@ const I18N ={
     block: 'Bloquer',
     city: 'Ville',
     change: 'Changer',
+    photoView: 'Photo de profil',
+    changePhoto: 'Changer la photo',
+    msgBack: 'Retour',
+    msgEmptyTitle: 'Aucun message',
+    msgOffline: 'Hors connexion — le message sera envoyé à la reconnexion',
+    msgNotSent: 'Message non envoyé',
+    msgRetry: 'Réessayer',
+    typing: 'en train d’écrire…',
   },
 
   // ——— Landing page
@@ -2869,6 +2952,10 @@ const I18N ={
 
   // ——— Publier (4 étapes)
   publish: {
+    pubMapHint: 'Place l’épingle à l’endroit exact (les adresses ne sont pas toujours fiables sur les cartes en RDC)',
+    pubLandmark: 'Repère',
+    pubLandmarkHint: 'en face de…, près du rond-point…',
+    pubNoPosition: 'Sans position : l’événement apparaît dans les listes avec « Position à préciser »',
     step: 'Étape',
     s1Title: 'Identifier l\u2019événement',
     s2Title: 'Décrire l\u2019événement',
@@ -2945,6 +3032,7 @@ const I18N ={
     tabNotifications: 'Notifications',
     tabMessages: 'Messages',
     tabMyStories: 'Mes stories',
+    tabMyEvents: 'Mes événements',
     storyMine: 'Ma storie',
     storyNew: 'Nouvelle storie',
     storyPick: 'Choisir une photo',
@@ -3311,6 +3399,14 @@ const I18N_EN ={
     block: 'Block',
     city: 'City',
     change: 'Change',
+    photoView: 'Profile photo',
+    changePhoto: 'Change photo',
+    msgBack: 'Back',
+    msgEmptyTitle: 'No messages yet',
+    msgOffline: 'Offline — the message will be sent when reconnected',
+    msgNotSent: 'Message not sent',
+    msgRetry: 'Retry',
+    typing: 'typing…',
   },
 
   landing: {
@@ -3607,6 +3703,10 @@ const I18N_EN ={
   },
 
   publish: {
+    pubMapHint: 'Drop the pin at the exact spot (addresses are not always reliable on DRC maps)',
+    pubLandmark: 'Landmark',
+    pubLandmarkHint: 'across from…, near the roundabout…',
+    pubNoPosition: 'Without a position: the event appears in lists with "Position to be confirmed"',
     step: 'Step',
     s1Title: 'Identify the event',
     s2Title: 'Describe the event',
@@ -3682,6 +3782,7 @@ const I18N_EN ={
     tabNotifications: 'Notifications',
     tabMessages: 'Messages',
     tabMyStories: 'My stories',
+    tabMyEvents: 'My events',
     storyMine: 'My story',
     storyNew: 'New story',
     storyPick: 'Choose a photo',
@@ -4028,6 +4129,14 @@ const I18N_LN ={
     block: 'Kanga',
     city: 'Ville',
     change: 'Balusa',
+    photoView: 'Photo ya profil',
+    changePhoto: 'Bobongisa photo',
+    msgBack: 'Retour',
+    msgEmptyTitle: 'Message ezali te',
+    msgOffline: 'Connexion ezali te — message ekofungwama soki connexion ezali',
+    msgNotSent: 'Message etindami te',
+    msgRetry: 'Meka lisusu',
+    typing: 'akoma…',
   },
 
   landing: {
@@ -4324,6 +4433,10 @@ const I18N_LN ={
   },
 
   publish: {
+    pubMapHint: 'Tika epingle na esika ya solo (ba-adresses mbala mingi ezali malamu te na ba-cartes ya RDC)',
+    pubLandmark: 'Repère',
+    pubLandmarkHint: 'libanda ya…, pembeni ya rond-point…',
+    pubNoPosition: 'Na position te : événement ekelaka na ba-listes na « Position esengeli kobongisa »',
     step: 'Etape',
     s1Title: 'Identifí mokambo',
     s2Title: 'Kanisa mokambo',
@@ -4399,6 +4512,7 @@ const I18N_LN ={
     tabNotifications: 'Ba-notification',
     tabMessages: 'Ba-ndembo',
     tabMyStories: 'Ba-storie na ngai',
+    tabMyEvents: 'Ba-événements na ngai',
     storyMine: 'Storie na ngai',
     storyNew: 'Storie ya sika',
     storyPick: 'Poná photo',
@@ -6979,10 +7093,67 @@ function renderPublish(root, nav, editId) {
         <div class="field"><label for="p-com">${t('publish.commune')} *</label>
           <select id="p-com">${communes.map(c => `<option ${data.commune === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
       </div>
-      <div class="field"><label for="p-addr">${t('publish.address')}</label><input id="p-addr" value="${(data.addr || '').replace(/"/g, '&quot;')}" placeholder="${t('publish.address')}…"></div>`;
+      <div class="field"><label for="p-addr">${t('publish.address')}</label><input id="p-addr" value="${(data.addr || '').replace(/"/g, '&quot;')}" placeholder="${t('publish.address')}…"></div>
+
+      <!-- Position fiable : l'organisateur place lui-même l'épingle (adresses
+           pas toujours fiables en RDC) + champ « Repère » en texte libre -->
+      <div class="field">
+        <label>${t('publish.pubMapHint')}</label>
+        <div class="pub-minimap" id="pubMap" tabindex="0" role="button" aria-label="${t('publish.pubMapHint')}">
+          <svg viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+            <rect width="100" height="60" fill="#EDE8E0"/>
+            <g stroke="#DDD6CB" stroke-width=".4">
+              ${[20, 40, 60, 80].map(v => `<line x1="${v}" y1="0" x2="${v}" y2="60"/>`).join('')}
+              ${[15, 30, 45].map(v => `<line x1="0" y1="${v}" x2="100" y2="${v}"/>`).join('')}
+            </g>
+            <circle id="pmDot" cx="${data.lng != null ? 50 : 50}" cy="${data.lat != null ? 30 : 30}" r="4" fill="#9B1C28" stroke="#F7F4EF" stroke-width="1.4" ${data.lng == null ? 'opacity=".25"' : ''}/>
+          </svg>
+          <span class="pm-tip t-small" id="pmTip">${data.lng != null ? t('map.pin') : t('publish.pubMapHint')}</span>
+        </div>
+        <div class="field"><label for="p-land">${t('publish.pubLandmark')} — <span class="t-small">${t('publish.pubLandmarkHint')}</span></label>
+          <input id="p-land" value="${(data.landmark || '').replace(/"/g, '&quot;')}" placeholder="${t('publish.pubLandmark')}…"></div>
+        <p class="t-small mt-8">${t('publish.pubNoPosition')}</p>
+      </div>`;
 
     bind('#p-title', 'title'); bind('#p-cat', 'category'); bind('#p-date', 'date'); bind('#p-time', 'time');
-    bind('#p-city', 'city'); bind('#p-com', 'commune'); bind('#p-addr', 'addr');
+    bind('#p-city', 'city'); bind('#p-com', 'commune'); bind('#p-addr', 'addr'); bind('#p-land', 'landmark');
+
+    // ——— mini-carte : l'organisateur place l'épingle (clic/toucher) ———
+    // conversion pixel → degrés autour du centre de la commune/ville choisie
+    const placePin = (px, py) => {
+      const city = CITIES.find(c => c.name === data.city) || CITIES[0];
+      const span = 0.012;   // ~1,3 km de large
+      data.lng = city.lng + (px / 100 - .5) * span;
+      data.lat = city.lat - (py / 60 - .5) * span * 0.6;
+      const dot = card.querySelector('#pmDot');
+      dot.setAttribute('cx', px); dot.setAttribute('cy', py); dot.setAttribute('opacity', '1');
+      card.querySelector('#pmTip').textContent = t('map.pin');
+      save();
+    };
+    const mapEl = card.querySelector('#pubMap');
+    const onMap = (e2) => {
+      const r = mapEl.getBoundingClientRect();
+      const px = Math.max(3, Math.min(97, (e2.clientX - r.left) / r.width * 100));
+      const py = Math.max(3, Math.min(57, (e2.clientY - r.top) / r.height * 60));
+      placePin(px, py);
+    };
+    mapEl.addEventListener('click', onMap);
+    mapEl.addEventListener('keydown', e2 => {
+      if (e2.key !== 'Enter' && e2.key !== ' ') return;
+      e2.preventDefault();
+      const dot = mapEl.querySelector('#pmDot');
+      placePin(+dot.getAttribute('cx') || 50, +dot.getAttribute('cy') || 30);
+    });
+    if (data.lat != null) {   // édition : replacer l'épingle aux coordonnées existantes
+      const city = CITIES.find(c => c.name === data.city) || CITIES[0];
+      const span = 0.012;
+      const px = 50 + (data.lng - city.lng) / span * 100;
+      const py = 30 - (data.lat - city.lat) / (span * 0.6) * 60;
+      const dot = card.querySelector('#pmDot');
+      dot.setAttribute('cx', Math.max(3, Math.min(97, px)));
+      dot.setAttribute('cy', Math.max(3, Math.min(57, py)));
+      dot.setAttribute('opacity', '1');
+    }
     // le changement de ville met à jour les communes
     card.querySelector('#p-city').addEventListener('change', (e) => {
       data.city = e.target.value;
@@ -7300,6 +7471,7 @@ function deletePostFlow(id, nav) {
 
 
 
+
 // ———————————————————— Sélecteur de ville (sheet réutilisable) ————————————————————
 function cityPickerSheet(onDone) {
   const s = state();
@@ -7421,7 +7593,8 @@ function renderMine(root, nav) {
           <div class="flex gap-8 ai-c wrap"><span class="badge-hype">${icon('flame', 12)} ${hypeScore(e).toLocaleString()}</span><span class="ev-price ${e.price?.on ? '' : 'free'}">${e.price?.on ? e.price.amount + ' ' + e.price.cur : t('common.free')}</span></div>
           <strong class="mi-title">${tx(e.title)}</strong>
           <span class="t-small mi-meta">${icon('calendar', 12)} ${fmtDate(e.date)} · ${fmtTime(e.date)}</span>
-          <span class="t-small mi-meta">${icon('pin', 12)} ${e.area}, ${e.city}</span>
+          <span class="t-small mi-meta">${icon('pin', 12)} ${e.area}, ${e.city}${e.landmark ? ' · ' + e.landmark : ''}</span>
+        ${e.lat == null ? `<span class="t-small mi-meta" style="color:#A3640F">${icon('warn', 11)} ${t('map.noPosition')}</span>` : ''}
           <div class="mi-actions">
             <button class="btn btn-sm ${s.myReminders.includes(e.id) ? 'btn-dark' : 'btn-ghost'}" data-rem="${e.id}">${t('mine.reminder')}</button>
             <button class="btn btn-sm btn-ghost" data-open="${e.id}">${t('feed.viewDetails')}</button>
@@ -7480,7 +7653,7 @@ function renderActivity(root, nav, initialTab = 'notif') {
       <span class="tab-ink" id="actInk"></span>
       <button class="${tab === 'notif' ? 'on' : ''}" data-tab="notif">${t('activity.tabNotifications')}${s.notifs.some(n => !n.read) ? ' <span class="notif-dot inline"></span>' : ''}</button>
       <button class="${tab === 'msg' ? 'on' : ''}" data-tab="msg">${t('activity.tabMessages')}</button>
-      <button class="${tab === 'stories' ? 'on' : ''}" data-tab="stories">${t('activity.tabMyStories')}</button>
+      <button class="${tab === 'mine' ? 'on' : ''}" data-tab="mine">${t('activity.tabMyEvents')}</button>
     </div>
     <div id="actBody"></div>
   </div>`;
@@ -7616,37 +7789,13 @@ function renderActivity(root, nav, initialTab = 'notif') {
     });
   }
 
+  // 3e onglet « Mes événements » : aimés, à venir/passés, recherche, filtres, rappel
+  // (les stories restent dans la rangée dédiée en haut, propre à part)
   function renderMyStories() {
-    const mine = liveStories().filter(st => st.by === (s.user && s.user.id));
-    if (!mine.length) {
-      body.innerHTML = `
-      <div class="state-box card">
-        <div class="state-illu">${ILLU.seenall()}</div>
-        <p class="t-body">${t('activity.myStoriesEmpty')}</p>
-        <button class="btn btn-primary mt-16" id="msAdd">${t('activity.storyNew')}</button>
-      </div>`;
-      body.querySelector('#msAdd').addEventListener('click', () => storyComposer());
-      return;
-    }
-    body.innerHTML = `<div class="stack-list">
-      ${mine.map(st => `
-      <div class="mine-item card">
-        <div class="mi-media"><img src="${st.img}" alt=""></div>
-        <div class="mi-body">
-          <strong>${st.caption || t('activity.storyMine')}</strong>
-          <span class="t-small">${relTime(st.ts)} · ${t('activity.storyExpires', { h: Math.ceil((STORIES_MS - (Date.now() - st.ts)) / 3600e3) })}</span>
-          <div class="mi-actions">
-            <button class="btn btn-sm btn-ghost" data-view="${st.id}">${t('common.see')}</button>
-            <button class="btn btn-sm btn-ghost danger" data-del="${st.id}" aria-label="${t('common.delete')}">${icon('trash', 14)}</button>
-          </div>
-        </div>
-      </div>`).join('')}
-    </div>`;
-    body.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => openStoryViewer(mine.map(x => x.id), mine.findIndex(x => x.id === b.dataset.view))));
-    body.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
-      s.stories = s.stories.filter(x => x.id !== b.dataset.del); save();
-      renderStoriesRow(); renderTab();
-    }));
+    const host = document.createElement('div');
+    body.innerHTML = '';
+    body.appendChild(host);
+    renderMine(host, nav);
   }
 
   function renderTab() {
@@ -7654,7 +7803,7 @@ function renderActivity(root, nav, initialTab = 'notif') {
     const k = tab === 'notif' ? 0 : tab === 'msg' ? 1 : 2;
     $('#actInk').style.transform = `translateX(${k * 100}%)`;
     body.classList.remove('tab-in'); void body.offsetWidth; body.classList.add('tab-in');
-    if (tab === 'notif') renderNotifs(); else if (tab === 'msg') renderMsgs(); else renderMyStories();
+    if (tab === 'notif') renderNotifs(); else if (tab === 'msg') renderMsgs(); else renderMyStories(); // « mine » = Mes événements
   }
 
   function notifText(n) {
@@ -7702,7 +7851,10 @@ function renderActivity(root, nav, initialTab = 'notif') {
         <span class="t-small">${relTime(Date.now() + (last?.t || 0) * 3600e3)}</span>
       </button>`;
     }).join('') + `</div>`;
-    body.querySelectorAll('[data-conv]').forEach(b => b.addEventListener('click', () => openConv(b.dataset.conv, nav)));
+    body.querySelectorAll('[data-conv]').forEach(b => b.addEventListener('click', () => {
+    const c2 = s.convs.find(x => x.id === b.dataset.conv);
+    openConvFullscreen(c2, nav, renderTab);
+  }));
   }
 
   function openConv(id, nav) {
@@ -7822,8 +7974,8 @@ function renderProfile(root, nav, userId) {
     <div class="prof-head">
       <div class="ph-top">
         ${u?.photo
-          ? `<span class="prof-avatar has-photo"><img src="${u.photo}" alt=""></span>`
-          : `<span class="prof-avatar" style="background:${u?.color || '#9B1C28'}">${(u?.name || '?').split(' ').map(x => x[0]).slice(0, 2).join('')}</span>`}
+          ? `<span class="prof-avatar has-photo" id="profAvatar"><img src="${u.photo}" alt=""></span>`
+          : `<span class="prof-avatar" id="profAvatar" style="background:${u?.color || '#9B1C28'}">${(u?.name || '?').split(' ').map(x => x[0]).slice(0, 2).join('')}</span>`}
       </div>
       <h1 class="prof-name">${u?.name} ${u?.verified ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-label="${t('common.verified')}"><circle cx="12" cy="12" r="10" fill="var(--bordeaux)"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ''}</h1>
       <span class="t-small prof-user">@${u?.username}</span>
@@ -7956,6 +8108,14 @@ function renderProfile(root, nav, userId) {
   // Actions du profil
   $('#pcSet')?.addEventListener('click', () => nav('settings'));
   $('#pEdit')?.addEventListener('click', () => editProfileSheet(u, () => renderProfile(root, nav, userId)));
+  // photo de profil (moi ou autre) : clic/toucher → agrandie plein écran
+  const av = $('#profAvatar');
+  av?.setAttribute('tabindex', '0');
+  av?.setAttribute('role', 'button');
+  av?.setAttribute('aria-label', t('common.photoView'));
+  const openPhoto = e2 => { e2.preventDefault(); e2.stopPropagation(); photoView(u, isMe, () => renderProfile(root, nav, userId)); };
+  av?.addEventListener('click', openPhoto);
+  av?.addEventListener('keydown', e2 => { if (e2.key === 'Enter') openPhoto(e2); });
   $('#pShare')?.addEventListener('click', () => {
     navigator.clipboard?.writeText(location.origin + location.pathname + '#/u/' + u.id).catch(() => {});
     toast(t('profile.shareCopied'), 'ok');
@@ -8800,6 +8960,237 @@ function rankEvents(list, parsed, hypeScore) {
 }
 
 
+/* ==================== screens.js ==================== */
+// CongoFlow — écrans plein écran (V1.3 section 8) :
+// - photoView : photo de profil agrandie (transition depuis la photo, fond
+//   assombri, fermeture clic-à-côté / glisser-bas / Échap, « Changer la photo »
+//   sur mon profil, accessible au clavier) ;
+// - openConvFullscreen : messagerie plein écran (dock masqué, flèche retour,
+//   bulles + heures + lu, envoi, bloquer / signaler, états vide et hors
+//   connexion ; ordinateur : liste + conversation en deux colonnes).
+
+
+// ————————————————— Photo de profil plein écran —————————————————
+function photoView(u, isMe, onChange) {
+  // fermer une éventuelle visionneuse ouverte
+  document.querySelector('.pv-layer')?.remove();
+
+  const layer = document.createElement('div');
+  layer.className = 'pv-layer';
+  layer.setAttribute('role', 'dialog');
+  layer.setAttribute('aria-label', t('common.photoView'));
+  layer.innerHTML = `
+    <button class="icon-btn pv-close" aria-label="${t('common.close')}">${icon('close', 19)}</button>
+    <img class="pv-img" src="${u.photo || ''}" alt="${(u.name || '?')}" tabindex="0">
+    <strong class="pv-name">${u.name || ''}</strong>
+    ${isMe ? `<button class="btn btn-primary btn-sm pv-change">${icon('edit', 13)} ${t('common.changePhoto')}</button>` : ''}`;
+  document.body.appendChild(layer);
+  document.body.style.overflow = 'hidden';                 // verrouiller le défilement
+  requestAnimationFrame(() => layer.classList.add('show'));
+  const img = layer.querySelector('.pv-img');
+  img.focus();
+
+  // attention au focus : jamais piégé (le bouton fermer reste atteignable)
+  function close() {
+    layer.classList.remove('show');
+    document.body.style.overflow = '';
+    setTimeout(() => layer.remove(), 260);
+  }
+  layer.addEventListener('click', e2 => { if (e2.target === layer) close(); });  // clic à côté
+  layer.querySelector('.pv-close').addEventListener('click', close);
+
+  // glisser vers le bas (image suit le doigt, relâcher = fermer)
+  let sy = null;
+  img.addEventListener('pointerdown', e2 => { sy = e2.clientY; img.classList.add('dragging'); });
+  img.addEventListener('pointermove', e2 => {
+    if (sy == null) return;
+    const dy = Math.max(0, e2.clientY - sy);
+    img.style.transform = `scale(1) translateY(${dy / 2}px)`; img.style.opacity = String(1 - dy / 500);
+  });
+  const endDrag = e2 => {
+    if (sy == null) return;
+    const dy = Math.max(0, (e2.clientY || sy) - sy);
+    img.classList.remove('dragging'); img.style.transform = ''; img.style.opacity = '';
+    sy = null;
+    if (dy > 110) close();                                  // glissé assez bas → fermer
+  };
+  img.addEventListener('pointerup', endDrag);
+  img.addEventListener('pointercancel', () => { sy = null; img.classList.remove('dragging'); });
+
+  // clavier : Échap ferme
+  layer.addEventListener('keydown', e2 => { if (e2.key === 'Escape') close(); });
+
+  // « Changer la photo » (mon profil) : même logique que la fiche d'édition
+  layer.querySelector('.pv-change')?.addEventListener('click', () => {
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/*';
+    inp.addEventListener('change', () => {
+      const f = inp.files[0]; if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        u.photo = rd.result; save();
+        img.src = u.photo;
+        document.querySelectorAll('.prof-avatar img, .ah-me img, .ev-avatar img').forEach(i2 => { if (i2.closest('[aria-label]') || true) i2.src = u.photo; });
+        onChange?.();
+      };
+      rd.readAsDataURL(f);
+    });
+    inp.click();
+  });
+}
+
+// ————————————————— Messagerie plein écran —————————————————
+function openConvFullscreen(c, nav, onClose) {
+  const s = state();
+  const u = userById(c.user);
+
+  // dock de navigation masqué pendant la conversation
+  const dock = document.getElementById('appNav');
+  const header = document.getElementById('appHeader');
+  dock && (dock.style.display = 'none');
+  header && (header.style.display = 'none');
+
+  const layer = document.createElement('div');
+  layer.className = 'msg-screen';
+  layer.setAttribute('role', 'dialog');
+  layer.setAttribute('aria-label', (u?.name || '') + ' — ' + t('activity.tabMessages'));
+  document.body.appendChild(layer);
+  document.body.style.overflow = 'hidden';
+
+  const renderList = () => `
+    <div class="msg-list-col">
+      <div class="msg-head">
+        <strong class="flex-1">${t('activity.tabMessages')}</strong>
+      </div>
+      <div class="stack-list" style="padding:10px;overflow-y:auto;flex:1">
+        ${s.convs.map(cv => {
+          const cu = userById(cv.user);
+          const last = cv.messages[cv.messages.length - 1];
+          const on = cv.id === c.id;
+          return `<button class="conv-item card ${on ? 'sel' : ''}" data-conv="${cv.id}" style="${on ? 'outline:2px solid var(--red)' : ''}">
+            ${avatarHTML(cu, 'big')}
+            <div class="ci-body"><strong>${cu?.name}</strong>
+            <span class="t-small">${tx(last?.text).slice(0, 40)}</span></div>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>`;
+
+  const renderConv = () => `
+    <div class="msg-conv-col">
+      <div class="msg-head">
+        <button class="icon-btn" id="msgBack" aria-label="${t('common.msgBack')}">${icon('chevL', 19)}</button>
+        ${avatarHTML(u, 'big')}
+        <div class="flex-1"><strong>${u?.name}</strong><br>
+          <span class="t-small">${t('common.typing')}</span></div>
+        <div class="flex gap-8">
+          <button class="icon-btn" id="msgReport" aria-label="${t('activity.msgReport')}" title="${t('activity.msgReport')}">${icon('warn', 17)}</button>
+          <button class="icon-btn" id="msgBlock" aria-label="${t('activity.msgBlock')}" title="${t('activity.msgBlock')}">${icon('block', 17)}</button>
+        </div>
+      </div>
+      <div class="msg-body" id="msgBody">
+        ${c.messages.length ? c.messages.map(m => `
+        <div class="cm ${m.from === 'me' ? 'me' : ''}">
+          <span>${tx(m.text)}</span>
+          <small>${m.from === 'me' ? (m.seen ? t('activity.seen') : t('activity.sent')) : ''}</small>
+        </div>`).join('') : `<div class="state-box card"><p class="t-body">${t('common.msgEmptyTitle')}</p></div>`}
+      </div>
+      <div class="msg-input-row">
+        <input id="msgInput" placeholder="${t('activity.msgPlaceholder')}" maxlength="300">
+        <button class="btn btn-primary btn-sm" id="msgSend" aria-label="${t('common.send')}">${icon('send', 16)}</button>
+      </div>
+    </div>`;
+
+  function render(twoCols) {
+    layer.innerHTML = twoCols ? renderList() + renderConv() : renderConv();
+    bind();
+  }
+  render(matchMedia('(min-width: 900px)').matches);
+
+  function close() {
+    layer.remove();
+    document.body.style.overflow = '';
+    dock && (dock.style.display = '');
+    header && (header.style.display = '');
+    onClose?.();
+  }
+
+  function bind() {
+    layer.querySelector('#msgBack').addEventListener('click', close);
+    layer.querySelector('#msgSend').addEventListener('click', send);
+    layer.querySelector('#msgInput').addEventListener('keydown', e2 => { if (e2.key === 'Enter') send(); });
+    layer.querySelector('#msgBlock')?.addEventListener('click', () => {
+      const c2 = sheet(`<h2 class="t-h3">${t('activity.msgBlock')}</h2><p class="t-body mt-8">${t('activity.msgBlockConfirm')}</p>
+        <div class="flex gap-12 mt-16"><button class="btn btn-ghost" style="flex:1" id="bNo">${t('common.cancel')}</button><button class="btn btn-primary" style="flex:1" id="bYes">${t('activity.msgBlock')}</button></div>`);
+      [...document.querySelectorAll('.sheet-backdrop')].pop().querySelector('#bNo').addEventListener('click', c2);
+      [...document.querySelectorAll('.sheet-backdrop')].pop().querySelector('#bYes').addEventListener('click', () => {
+        s.blocked.push(c.user); s.convs = s.convs.filter(x => x.id !== c.id); save();
+        c2(); close(); toast(t('activity.msgBlocked'), 'ok');
+      });
+    });
+    layer.querySelector('#msgReport')?.addEventListener('click', () => reportSheet('message', c.id));
+    // deux colonnes : cliquer une autre conversation la charge
+    layer.querySelectorAll('[data-conv]').forEach(b => b.addEventListener('click', () => {
+      if (b.dataset.conv === c.id) return;
+      c = s.convs.find(x => x.id === b.dataset.conv);
+      render(true);
+    }));
+    // messages non lus → lus
+    const body = layer.querySelector('#msgBody');
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function send() {
+    const inp = layer.querySelector('#msgInput');
+    const v = (inp.value || '').trim();
+    if (!v) return;
+    if (!navigator.onLine) {
+      // hors connexion : message marqué non envoyé + bouton réessayer
+      const body = layer.querySelector('#msgBody');
+      body.insertAdjacentHTML('beforeend', `<div class="cm me err"><span>${v.replace(/</g, '&lt;')}</span>
+        <small>${t('common.msgNotSent')} · <button class="link-btn" data-retry style="color:inherit">${t('common.msgRetry')}</button></small></div>`);
+      body.scrollTop = body.scrollHeight;
+      toast(t('common.msgOffline'));
+      return;
+    }
+    c.messages.push({ id: uid('m'), from: 'me', text: { fr: v, en: v, ln: v }, t: 0, seen: false });
+    save();
+    const body = layer.querySelector('#msgBody');
+    body.insertAdjacentHTML('beforeend', `<div class="cm me"><span>${v.replace(/</g, '&lt;')}</span><small>${t('activity.sent')}</small></div>`);
+    inp.value = ''; body.scrollTop = body.scrollHeight;
+    // réponse simulée + indicateur « vu »
+    setTimeout(() => {
+      c.messages.push({ id: uid('m'), from: c.user, text: { fr: '👍', en: '👍', ln: '👍' }, t: 0 });
+      c.messages.forEach(m => { if (m.from === 'me') m.seen = true; }); save();
+      const b2 = layer.querySelector('#msgBody');
+      if (b2) {
+        b2.insertAdjacentHTML('beforeend', `<div class="cm"><span>👍</span><small></small></div>`);
+        b2.scrollTop = b2.scrollHeight;
+      }
+    }, 1400);
+  }
+}
+
+// clic/toucher sur une photo de profil (la mienne ou celle d'un autre) → agrandie
+function bindAvatarZoom(container, isMe, onChange) {
+  container.querySelectorAll('.prof-avatar, .ah-me .ev-avatar').forEach(el => {
+    if (el.dataset.pvBound) return;
+    el.dataset.pvBound = '1';
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', t('common.photoView'));
+    el.style.cursor = 'zoom-in';
+    const u = isMe ? state().user : null;
+    el.addEventListener('click', e2 => {
+      e2.preventDefault(); e2.stopPropagation();
+      const s = state();
+      photoView(u || s.user, isMe, onChange);
+    });
+    el.addEventListener('keydown', e2 => { if (e2.key === 'Enter') { e2.preventDefault(); el.click(); } });
+  });
+}
+
+
 /* ==================== search.js ==================== */
 // CongoFlow — Explorer (V1.3) : recherche intelligente façon YouTube/TikTok.
 // Comprend des phrases (« événements gratuits autour de moi ») grâce au moteur
@@ -8986,6 +9377,15 @@ function renderSearch(root, nav) {
   function renderResults() {
     renderDetected();
     if (!q) { renderHome(); return; }
+    // skeleton des résultats (dimensions exactes : cartes 4:5 + lignes)
+    if (window.__CF_SKEL) {
+      body.innerHTML = window.__CF_SKEL.lines(4);
+      clearTimeout(skelT);
+      skelT = setTimeout(paint, 380);          // ≥ 300 ms de skeleton
+    } else paint();
+  }
+  let skelT = 0;
+  function paint() {
 
     if (tab === 'events') {
       const res = smartEvents();
@@ -9021,7 +9421,8 @@ function renderSearch(root, nav) {
         ${e._dist != null ? `<span class="t-small">${icon('pin', 10)} ${e._dist < 1 ? e._dist.toFixed(1) : Math.round(e._dist)} km</span>` : ''}</div>
         <strong class="mi-title">${tx(e.title)}</strong>
         <span class="t-small mi-meta">${icon('calendar', 12)} ${fmtDate(e.date)} · ${fmtTime(e.date)}</span>
-        <span class="t-small mi-meta">${icon('pin', 12)} ${e.area}, ${e.city}</span>
+        <span class="t-small mi-meta">${icon('pin', 12)} ${e.area}, ${e.city}${e.landmark ? ' · ' + e.landmark : ''}</span>
+        ${e.lat == null ? `<span class="t-small mi-meta" style="color:#A3640F">${icon('warn', 11)} ${t('map.noPosition')}</span>` : ''}
       </div>
     </button>`;
 

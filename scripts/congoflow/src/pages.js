@@ -3,6 +3,7 @@ import { t, tx, state, save, ev, userById, avatarHTML, hypeScore, hypeLevel, fmt
 import { eventCardHTML, sheet, reportSheet, ILLU } from './feed.js';
 import { deletePostFlow } from './publish.js';
 import { cityFromIP, nearestCity } from './data/cities.js';
+import { photoView, openConvFullscreen, bindAvatarZoom } from './screens.js';
 
 // ———————————————————— Sélecteur de ville (sheet réutilisable) ————————————————————
 export function cityPickerSheet(onDone) {
@@ -125,7 +126,8 @@ export function renderMine(root, nav) {
           <div class="flex gap-8 ai-c wrap"><span class="badge-hype">${icon('flame', 12)} ${hypeScore(e).toLocaleString()}</span><span class="ev-price ${e.price?.on ? '' : 'free'}">${e.price?.on ? e.price.amount + ' ' + e.price.cur : t('common.free')}</span></div>
           <strong class="mi-title">${tx(e.title)}</strong>
           <span class="t-small mi-meta">${icon('calendar', 12)} ${fmtDate(e.date)} · ${fmtTime(e.date)}</span>
-          <span class="t-small mi-meta">${icon('pin', 12)} ${e.area}, ${e.city}</span>
+          <span class="t-small mi-meta">${icon('pin', 12)} ${e.area}, ${e.city}${e.landmark ? ' · ' + e.landmark : ''}</span>
+        ${e.lat == null ? `<span class="t-small mi-meta" style="color:#A3640F">${icon('warn', 11)} ${t('map.noPosition')}</span>` : ''}
           <div class="mi-actions">
             <button class="btn btn-sm ${s.myReminders.includes(e.id) ? 'btn-dark' : 'btn-ghost'}" data-rem="${e.id}">${t('mine.reminder')}</button>
             <button class="btn btn-sm btn-ghost" data-open="${e.id}">${t('feed.viewDetails')}</button>
@@ -184,7 +186,7 @@ export function renderActivity(root, nav, initialTab = 'notif') {
       <span class="tab-ink" id="actInk"></span>
       <button class="${tab === 'notif' ? 'on' : ''}" data-tab="notif">${t('activity.tabNotifications')}${s.notifs.some(n => !n.read) ? ' <span class="notif-dot inline"></span>' : ''}</button>
       <button class="${tab === 'msg' ? 'on' : ''}" data-tab="msg">${t('activity.tabMessages')}</button>
-      <button class="${tab === 'stories' ? 'on' : ''}" data-tab="stories">${t('activity.tabMyStories')}</button>
+      <button class="${tab === 'mine' ? 'on' : ''}" data-tab="mine">${t('activity.tabMyEvents')}</button>
     </div>
     <div id="actBody"></div>
   </div>`;
@@ -320,37 +322,13 @@ export function renderActivity(root, nav, initialTab = 'notif') {
     });
   }
 
+  // 3e onglet « Mes événements » : aimés, à venir/passés, recherche, filtres, rappel
+  // (les stories restent dans la rangée dédiée en haut, propre à part)
   function renderMyStories() {
-    const mine = liveStories().filter(st => st.by === (s.user && s.user.id));
-    if (!mine.length) {
-      body.innerHTML = `
-      <div class="state-box card">
-        <div class="state-illu">${ILLU.seenall()}</div>
-        <p class="t-body">${t('activity.myStoriesEmpty')}</p>
-        <button class="btn btn-primary mt-16" id="msAdd">${t('activity.storyNew')}</button>
-      </div>`;
-      body.querySelector('#msAdd').addEventListener('click', () => storyComposer());
-      return;
-    }
-    body.innerHTML = `<div class="stack-list">
-      ${mine.map(st => `
-      <div class="mine-item card">
-        <div class="mi-media"><img src="${st.img}" alt=""></div>
-        <div class="mi-body">
-          <strong>${st.caption || t('activity.storyMine')}</strong>
-          <span class="t-small">${relTime(st.ts)} · ${t('activity.storyExpires', { h: Math.ceil((STORIES_MS - (Date.now() - st.ts)) / 3600e3) })}</span>
-          <div class="mi-actions">
-            <button class="btn btn-sm btn-ghost" data-view="${st.id}">${t('common.see')}</button>
-            <button class="btn btn-sm btn-ghost danger" data-del="${st.id}" aria-label="${t('common.delete')}">${icon('trash', 14)}</button>
-          </div>
-        </div>
-      </div>`).join('')}
-    </div>`;
-    body.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => openStoryViewer(mine.map(x => x.id), mine.findIndex(x => x.id === b.dataset.view))));
-    body.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', () => {
-      s.stories = s.stories.filter(x => x.id !== b.dataset.del); save();
-      renderStoriesRow(); renderTab();
-    }));
+    const host = document.createElement('div');
+    body.innerHTML = '';
+    body.appendChild(host);
+    renderMine(host, nav);
   }
 
   function renderTab() {
@@ -358,7 +336,7 @@ export function renderActivity(root, nav, initialTab = 'notif') {
     const k = tab === 'notif' ? 0 : tab === 'msg' ? 1 : 2;
     $('#actInk').style.transform = `translateX(${k * 100}%)`;
     body.classList.remove('tab-in'); void body.offsetWidth; body.classList.add('tab-in');
-    if (tab === 'notif') renderNotifs(); else if (tab === 'msg') renderMsgs(); else renderMyStories();
+    if (tab === 'notif') renderNotifs(); else if (tab === 'msg') renderMsgs(); else renderMyStories(); // « mine » = Mes événements
   }
 
   function notifText(n) {
@@ -406,7 +384,10 @@ export function renderActivity(root, nav, initialTab = 'notif') {
         <span class="t-small">${relTime(Date.now() + (last?.t || 0) * 3600e3)}</span>
       </button>`;
     }).join('') + `</div>`;
-    body.querySelectorAll('[data-conv]').forEach(b => b.addEventListener('click', () => openConv(b.dataset.conv, nav)));
+    body.querySelectorAll('[data-conv]').forEach(b => b.addEventListener('click', () => {
+    const c2 = s.convs.find(x => x.id === b.dataset.conv);
+    openConvFullscreen(c2, nav, renderTab);
+  }));
   }
 
   function openConv(id, nav) {
@@ -526,8 +507,8 @@ export function renderProfile(root, nav, userId) {
     <div class="prof-head">
       <div class="ph-top">
         ${u?.photo
-          ? `<span class="prof-avatar has-photo"><img src="${u.photo}" alt=""></span>`
-          : `<span class="prof-avatar" style="background:${u?.color || '#9B1C28'}">${(u?.name || '?').split(' ').map(x => x[0]).slice(0, 2).join('')}</span>`}
+          ? `<span class="prof-avatar has-photo" id="profAvatar"><img src="${u.photo}" alt=""></span>`
+          : `<span class="prof-avatar" id="profAvatar" style="background:${u?.color || '#9B1C28'}">${(u?.name || '?').split(' ').map(x => x[0]).slice(0, 2).join('')}</span>`}
       </div>
       <h1 class="prof-name">${u?.name} ${u?.verified ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-label="${t('common.verified')}"><circle cx="12" cy="12" r="10" fill="var(--bordeaux)"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ''}</h1>
       <span class="t-small prof-user">@${u?.username}</span>
@@ -660,6 +641,14 @@ export function renderProfile(root, nav, userId) {
   // Actions du profil
   $('#pcSet')?.addEventListener('click', () => nav('settings'));
   $('#pEdit')?.addEventListener('click', () => editProfileSheet(u, () => renderProfile(root, nav, userId)));
+  // photo de profil (moi ou autre) : clic/toucher → agrandie plein écran
+  const av = $('#profAvatar');
+  av?.setAttribute('tabindex', '0');
+  av?.setAttribute('role', 'button');
+  av?.setAttribute('aria-label', t('common.photoView'));
+  const openPhoto = e2 => { e2.preventDefault(); e2.stopPropagation(); photoView(u, isMe, () => renderProfile(root, nav, userId)); };
+  av?.addEventListener('click', openPhoto);
+  av?.addEventListener('keydown', e2 => { if (e2.key === 'Enter') openPhoto(e2); });
   $('#pShare')?.addEventListener('click', () => {
     navigator.clipboard?.writeText(location.origin + location.pathname + '#/u/' + u.id).catch(() => {});
     toast(t('profile.shareCopied'), 'ok');

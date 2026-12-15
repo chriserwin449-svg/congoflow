@@ -4,6 +4,12 @@
 
 /* Espace pour l'en-tête fixe + le dock : le contenu n'est JAMAIS masqué */
 .app-main { padding-top: 68px; padding-bottom: calc(128px + env(safe-area-inset-bottom)); }
+/* paysage mobile (hauteur courte) : marge basse plus grande pour que les
+   zones interactives ne passent jamais derrière le dock flottant */
+@media (max-height: 500px) and (orientation: landscape) {
+  .app-main { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+  .app-dock { bottom: 6px; padding: 4px; gap: 8px; }
+}
 
 /* ——— En-tête ——— */
 .app-header {

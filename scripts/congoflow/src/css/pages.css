@@ -316,7 +316,7 @@
 .del-goodbye .t-h2 { font-size: 1.6rem; }
 
 /* ——— Recherche ——— */
-.sr-page { max-width: 640px; margin: 0 auto; padding: 16px 14px 8px; }
+.sr-page { max-width: 640px; margin: 0 auto; padding: 16px 14px calc(104px + env(safe-area-inset-bottom)); }
 .sr-page .tabs { margin-top: 12px; }
 .sr-sugg { margin-top: 8px; background: var(--card); border-radius: var(--r-md); box-shadow: var(--sh-1); overflow: hidden; }
 .sr-sugg button, .sr-sugg a { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 12px 16px; font-size: .93rem; }
@@ -414,4 +414,60 @@
 @media (max-width: 480px) {
   .exp-cells { grid-template-columns: repeat(2, 1fr); }
   .exp-carousel { grid-auto-columns: 132px; }
+}
+
+/* ============================================================
+   CongoFlow — photo de profil plein écran (8.2).
+   Transition depuis la photo (élément partagé), fond assombri,
+   fermeture : clic à côté / glisser vers le bas / Échap.
+   ============================================================ */
+.pv-layer {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  background: rgba(10, 10, 12, .93);
+  opacity: 0; transition: opacity .25s ease;
+}
+.pv-layer.show { opacity: 1; }
+.pv-layer .pv-img {
+  width: min(78vw, 78vmin, 420px); aspect-ratio: 1; border-radius: 50%;
+  object-fit: cover; display: block;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 0 0 .5px rgba(255,255,255,.2);
+  transform: scale(.4); opacity: 0; transition: transform .3s var(--cf-ease), opacity .2s;
+  touch-action: none; cursor: grab;
+}
+.pv-layer.show .pv-img { transform: scale(1); opacity: 1; }
+.pv-layer .pv-img.dragging { transition: none; }
+.pv-layer .pv-name { color: #F7F4EF; font-weight: 800; font-size: 1.1rem; }
+.pv-layer .pv-close {
+  position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 16px;
+}
+.pv-layer .pv-change { }
+
+/* ——— Messagerie plein écran (8.3) ——— */
+.msg-screen {
+  position: fixed; inset: 0; z-index: 150;
+  display: flex; flex-direction: column;
+  background: var(--bg);
+  animation: msg-in .28s var(--cf-ease) both;
+}
+@keyframes msg-in { from { transform: translateX(28px); opacity: 0; } }
+.msg-head {
+  display: flex; align-items: center; gap: 10px;
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+  border-bottom: 1px solid rgba(14,14,16,.08); background: var(--card);
+}
+.msg-head .flex-1 { flex: 1; min-width: 0; }
+.msg-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.msg-input-row {
+  display: flex; gap: 8px; align-items: center;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: var(--card); border-top: 1px solid rgba(14,14,16,.08);
+}
+.msg-input-row input { flex: 1; }
+/* ordinateur : deux colonnes (liste + conversation) */
+@media (min-width: 900px) {
+  .msg-screen { flex-direction: row; }
+  .msg-list-col { width: 340px; border-right: 1px solid rgba(14,14,16,.08); display: flex; flex-direction: column; }
+  .msg-conv-col { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .msg-body { padding: 18px 22px; }
 }

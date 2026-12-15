@@ -184,6 +184,15 @@ export function renderSearch(root, nav) {
   function renderResults() {
     renderDetected();
     if (!q) { renderHome(); return; }
+    // skeleton des résultats (dimensions exactes : cartes 4:5 + lignes)
+    if (window.__CF_SKEL) {
+      body.innerHTML = window.__CF_SKEL.lines(4);
+      clearTimeout(skelT);
+      skelT = setTimeout(paint, 380);          // ≥ 300 ms de skeleton
+    } else paint();
+  }
+  let skelT = 0;
+  function paint() {
 
     if (tab === 'events') {
       const res = smartEvents();
@@ -219,7 +228,8 @@ export function renderSearch(root, nav) {
         ${e._dist != null ? `<span class="t-small">${icon('pin', 10)} ${e._dist < 1 ? e._dist.toFixed(1) : Math.round(e._dist)} km</span>` : ''}</div>
         <strong class="mi-title">${tx(e.title)}</strong>
         <span class="t-small mi-meta">${icon('calendar', 12)} ${fmtDate(e.date)} · ${fmtTime(e.date)}</span>
-        <span class="t-small mi-meta">${icon('pin', 12)} ${e.area}, ${e.city}</span>
+        <span class="t-small mi-meta">${icon('pin', 12)} ${e.area}, ${e.city}${e.landmark ? ' · ' + e.landmark : ''}</span>
+        ${e.lat == null ? `<span class="t-small mi-meta" style="color:#A3640F">${icon('warn', 11)} ${t('map.noPosition')}</span>` : ''}
       </div>
     </button>`;
 
