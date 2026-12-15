@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "img1: KO affiche/event poster, pas une photo, gros texte et logos incrustés",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797360283,
+  "id": "202612160244428f0536aab35d4e0b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612160244428f0536aab35d4e0b",
+  "usage": {
+    "completion_tokens": 22,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1325,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1347
+  }
+}

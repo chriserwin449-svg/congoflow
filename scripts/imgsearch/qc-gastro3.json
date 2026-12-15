@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "img1: OK\nimg2: KO — filigranes Shutterstock/texte publicitaire incrusté\nimg3: OK\nimg4: KO — filigranes Unsplash+ visibles sur toute l'image",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797360672,
+  "id": "20261216025105eb124ba2bb9143e8",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216025105eb124ba2bb9143e8",
+  "usage": {
+    "completion_tokens": 46,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 25528,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 25574
+  }
+}

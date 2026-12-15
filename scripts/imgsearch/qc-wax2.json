@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "img1: KO texte incrusté \"VERITABLE WAX\" sur bord du tissu",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797360382,
+  "id": "202612160246207102c722d5be4369",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612160246207102c722d5be4369",
+  "usage": {
+    "completion_tokens": 22,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1523,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1545
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "img1: KO illustration numérique artistique avec signature filigrane, pas une photo authentique d'événement",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797360392,
+  "id": "20261216024630ea0830e0410f4b80",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216024630ea0830e0410f4b80",
+  "usage": {
+    "completion_tokens": 27,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 3795,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3822
+  }
+}

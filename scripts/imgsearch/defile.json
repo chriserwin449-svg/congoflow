@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "african fashion show runway models",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c991cbc7ad1a.jpg",
+      "caption": "",
+      "source": "Marmalade Collective",
+      "original_width": "1080px",
+      "original_height": "1350px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/25f17a702f21.jpeg",
+      "caption": "",
+      "source": "The Houston Defender",
+      "original_width": "2500px",
+      "original_height": "1125px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fc60c5f2c7e3.jpeg",
+      "caption": "",
+      "source": "Melange Africa",
+      "original_width": "864px",
+      "original_height": "1080px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c38c7ac5389c.jpg",
+      "caption": "",
+      "source": "SAPeople",
+      "original_width": "1200px",
+      "original_height": "800px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/258efb747cbb.jpg",
+      "caption": "",
+      "source": "Luxury Guide USA",
+      "original_width": "1600px",
+      "original_height": "2400px"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "jazz club live band music",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fc8216711c78.jpg",
+      "caption": "",
+      "source": "Condé Nast Traveler",
+      "original_width": "1600px",
+      "original_height": "1000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0395c47525f4.jpg",
+      "caption": "",
+      "source": "Tripadvisor",
+      "original_width": "1200px",
+      "original_height": "1200px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/22b4ec73afd3.png",
+      "caption": "",
+      "source": "417 Magazine",
+      "original_width": "2519px",
+      "original_height": "1680px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cc4bea90517a.jpg",
+      "caption": "",
+      "source": "Yelp",
+      "original_width": "1000px",
+      "original_height": "1000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b1d03402fe4a.jpg",
+      "caption": "",
+      "source": "Rustica Lounge and Restaurant",
+      "original_width": "1200px",
+      "original_height": "960px"
+    }
+  ]
+}

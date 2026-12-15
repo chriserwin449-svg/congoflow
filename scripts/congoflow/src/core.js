@@ -53,8 +53,15 @@ export function load() {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       S = JSON.parse(raw);
-      // migration douce : nouvelles clés de réglages pour les anciens comptes
-      S.settings = Object.assign({}, seed().settings, S.settings);
+      // migration douce : toutes les clés du seed sont garanties présentes
+      // (comptes V1.x sans notifs/convs/stories/searchHistory… → seedées :
+      // sinon la page Activité plante sur s.notifs.some → page blanche)
+      const base = seed();
+      const baseKeys = ['users', 'events', 'drafts', 'myLikes', 'myPasses', 'myBoosts', 'myReminders',
+        'myComments', 'notifs', 'convs', 'follows', 'blocked', 'reports', 'modQueue', 'appeals',
+        'searchHistory', 'viewedTags', 'hypeLog', 'deleteReasons'];
+      baseKeys.forEach(k => { if (S[k] === undefined || S[k] === null) S[k] = base[k]; });
+      S.settings = Object.assign({}, base.settings, S.settings);
       return;
     }
   } catch (e) { /* stockage indisponible : mode mémoire */ }

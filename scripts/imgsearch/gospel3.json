@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "unsplash gospel choir singing hands up church",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6ce6933b04bd.jpg",
+      "caption": "",
+      "source": "Unsplash",
+      "original_width": "3000px",
+      "original_height": "2000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f5bd15ebce4f.jpg",
+      "caption": "",
+      "source": "Gresham Bible Church",
+      "original_width": "3408px",
+      "original_height": "2272px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a367f579fbf7.jpg",
+      "caption": "",
+      "source": "Reformed Journal",
+      "original_width": "2560px",
+      "original_height": "1706px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b27d3decb88c.jpg",
+      "caption": "",
+      "source": "Stapleton Baptist Church",
+      "original_width": "5472px",
+      "original_height": "3648px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c7d3559e3e29.jpg",
+      "caption": "",
+      "source": "Word&Way",
+      "original_width": "1200px",
+      "original_height": "675px"
+    }
+  ]
+}

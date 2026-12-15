@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "african river festival celebration congo",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d714db4203ac.jpg",
+      "caption": "",
+      "source": "Tourism Panama",
+      "original_width": "1200px",
+      "original_height": "800px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/86f8138a8deb.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "861px",
+      "original_height": "1390px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f2e70d2c5b7e.jpg",
+      "caption": "",
+      "source": "World's Marathons",
+      "original_width": "1440px",
+      "original_height": "960px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fc6e92fc1b6c.jpg",
+      "caption": "",
+      "source": "Visit Haiti",
+      "original_width": "1600px",
+      "original_height": "1067px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b9a8f99da10f.jpg",
+      "caption": "",
+      "source": "Marmalade Collective",
+      "original_width": "1080px",
+      "original_height": "1080px"
+    }
+  ]
+}

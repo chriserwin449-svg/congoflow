@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "traditional african storyteller village fire",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a4905235e5c6.jpg",
+      "caption": "",
+      "source": "talesandwhispers.com",
+      "original_width": "2048px",
+      "original_height": "1374px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f5086718f634.jpg",
+      "caption": "",
+      "source": "StockCake",
+      "original_width": "1456px",
+      "original_height": "816px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d912b552c7f5.jpg",
+      "caption": "",
+      "source": "Swan Hellenic",
+      "original_width": "1200px",
+      "original_height": "749px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a8c40e8b2c92.jpeg",
+      "caption": "",
+      "source": "Fiction Unbound",
+      "original_width": "1441px",
+      "original_height": "645px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/83e80a6be6f8.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "849px",
+      "original_height": "1390px"
+    }
+  ]
+}

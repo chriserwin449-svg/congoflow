@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "african heritage festival museum culture",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/261872c1eb9e.jpg",
+      "caption": "",
+      "source": "National Museum of African American History and Culture",
+      "original_width": "1920px",
+      "original_height": "1200px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/988461ed982d.jpg",
+      "caption": "",
+      "source": "Searchable Museum",
+      "original_width": "2000px",
+      "original_height": "1333px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9a1c43fc93aa.jpg",
+      "caption": "",
+      "source": "North Carolina Museum of History",
+      "original_width": "1280px",
+      "original_height": "720px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5812c18689d2.jpg",
+      "caption": "",
+      "source": "New Orleans Museum of Art",
+      "original_width": "768px",
+      "original_height": "1024px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a4d2c35980db.jpg",
+      "caption": "",
+      "source": "Long Beach Press-Telegram",
+      "original_width": "5272px",
+      "original_height": "3571px"
+    }
+  ]
+}

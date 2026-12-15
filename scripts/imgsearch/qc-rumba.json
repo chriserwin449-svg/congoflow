@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "img1: KO filigrane Alamy",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797360279,
+  "id": "20261216024433e1fd82aa05124146",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216024433e1fd82aa05124146",
+  "usage": {
+    "completion_tokens": 11,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1745,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1756
+  }
+}

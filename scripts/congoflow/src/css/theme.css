@@ -320,6 +320,13 @@ button.tag-chip:active { transform: scale(.94); }
   background: var(--card); border-radius: var(--r-pill); box-shadow: var(--sh-1);
   transition: transform var(--t-med) var(--cf-ease); z-index: 0;
 }
+/* 3 onglets : l'indicateur fait 1/3 de la largeur (le translateX(100%) reste par pas) */
+.tabs.three .tab-ink { width: calc((100% - 8px) / 3); }
+/* très petits écrans : 3 libellés longs → texte un peu plus court + overflow maîtrisé */
+.tabs { overflow: hidden; }
+@media (max-width: 350px) {
+  .tabs button { font-size: .74rem; padding: 8px 2px; }
+}
 .tabs.two .tab-ink { width: calc(50% - 4px); }
 .tabs.three .tab-ink { width: calc(33.333% - 3px); }
 

@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "unsplash storytelling candles african night tales",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a8cb0099351b.jpg",
+      "caption": "",
+      "source": "Ulpanor",
+      "original_width": "1200px",
+      "original_height": "680px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6d0eaed5f81c.jpg",
+      "caption": "",
+      "source": "The Raincross Gazette",
+      "original_width": "1200px",
+      "original_height": "800px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/687c0c0181dd.jpg",
+      "caption": "",
+      "source": "Card Catalog - Substack",
+      "original_width": "4000px",
+      "original_height": "6000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fa54353866eb.jpg",
+      "caption": "",
+      "source": "blogs.hope.edu",
+      "original_width": "2560px",
+      "original_height": "1707px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1229d2ffe430.jpg",
+      "caption": "",
+      "source": "Parade",
+      "original_width": "1920px",
+      "original_height": "1080px"
+    }
+  ]
+}

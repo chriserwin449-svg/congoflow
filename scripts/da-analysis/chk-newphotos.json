@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1) Photos réelles :** Oui — vraies photos (foules en concert, danse, football), pas d'illustrations IA. Qualité correcte mais un peu sombre/basse résolution sur certaines vignettes.\n\n**2) Note visuelle : 7,5/10**\nDesign propre et cohérent (bon usage du rouge/blanc, cards claires, date badges lisibles). Points faibles : photos sombres, titres tronqués, bandeau \"Explore\" qui chevauche le contenu.\n\n**3) Défauts bloquants :** Aucun — pas d'image vide, cassée ni de filigrane visible. Seuls défauts mineurs : chevauchement du bouton \"Explore\" sur les cards et textes coupés.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797360753,
+  "id": "20261216025229a87f6d3f14184f68",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216025229a87f6d3f14184f68",
+  "usage": {
+    "completion_tokens": 172,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 533,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 705
+  }
+}

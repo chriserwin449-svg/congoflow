@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "img1: KO filigrane Alamy et bandeau texte incrusté",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797360383,
+  "id": "20261216024622e4976a24efd34e15",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216024622e4976a24efd34e15",
+  "usage": {
+    "completion_tokens": 18,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1411,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1429
+  }
+}

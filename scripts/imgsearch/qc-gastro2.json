@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "img1: KO surexposition forte, zone cramée en haut à gauche",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797360385,
+  "id": "202612160246235b7a08b8a6e34a87",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612160246235b7a08b8a6e34a87",
+  "usage": {
+    "completion_tokens": 18,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1695,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1713
+  }
+}

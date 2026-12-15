@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "colorful african wax fabric textile patterns",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/496ace10dd07.jpg",
+      "caption": "",
+      "source": "La Maison Convertible",
+      "original_width": "1408px",
+      "original_height": "768px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bdd9de1d3a1a.jpg",
+      "caption": "",
+      "source": "Etsy",
+      "original_width": "1122px",
+      "original_height": "1402px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6a2703f40195.jpg",
+      "caption": "",
+      "source": "Ribes & Casals",
+      "original_width": "1000px",
+      "original_height": "1000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6bba1c9e4ed6.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "956px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4cab296d0ce8.jpg",
+      "caption": "",
+      "source": "123RF",
+      "original_width": "1300px",
+      "original_height": "809px"
+    }
+  ]
+}

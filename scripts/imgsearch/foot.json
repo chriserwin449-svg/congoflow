@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "african street football tournament kids",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/63fac371ffee.jpg",
+      "caption": "",
+      "source": "Africa Is a Country",
+      "original_width": "1200px",
+      "original_height": "800px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9aac90f2bc46.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "956px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b0cbaa9228dd.jpg",
+      "caption": "",
+      "source": "BBC",
+      "original_width": "1869px",
+      "original_height": "1051px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/db4b89c597e2.jpg",
+      "caption": "",
+      "source": "The New York Times",
+      "original_width": "3000px",
+      "original_height": "1686px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/89cc2f7726a6.jpg",
+      "caption": "",
+      "source": "BBC",
+      "original_width": "2560px",
+      "original_height": "1440px"
+    }
+  ]
+}

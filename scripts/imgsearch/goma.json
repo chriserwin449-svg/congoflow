@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "nyiragongo volcano lava night congo",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1aa916c8046b.jpg",
+      "caption": "",
+      "source": "Beard and Curly",
+      "original_width": "1709px",
+      "original_height": "1139px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a642a13646d2.jpg",
+      "caption": "",
+      "source": "ABC News",
+      "original_width": "992px",
+      "original_height": "992px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/31de37473166.jpg",
+      "caption": "",
+      "source": "YouTube",
+      "original_width": "1280px",
+      "original_height": "720px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/22bd5d7f4437.jpg",
+      "caption": "",
+      "source": "Axios",
+      "original_width": "1366px",
+      "original_height": "1366px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b4743a3731e5.jpg",
+      "caption": "",
+      "source": "YouTube",
+      "original_width": "1280px",
+      "original_height": "720px"
+    }
+  ]
+}

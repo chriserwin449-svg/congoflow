@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "running race charity city bridge africa",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cd8f9bc75f3d.png",
+      "caption": "",
+      "source": "Running Woman",
+      "original_width": "1536px",
+      "original_height": "1024px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/56090a219d91.png",
+      "caption": "",
+      "source": "Mama Ibado Charity",
+      "original_width": "1872px",
+      "original_height": "1027px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7752cf8571b0.jpg",
+      "caption": "",
+      "source": "InsideHook",
+      "original_width": "1200px",
+      "original_height": "800px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9294d10425aa.jpg",
+      "caption": "",
+      "source": "Red Bull",
+      "original_width": "1709px",
+      "original_height": "1140px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c095a4ea265f.jpg",
+      "caption": "",
+      "source": "Condé Nast Traveler",
+      "original_width": "2560px",
+      "original_height": "1439px"
+    }
+  ]
+}

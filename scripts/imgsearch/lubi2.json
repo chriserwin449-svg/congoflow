@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "concert crowd night lights festival africa",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e1564990acf6.jpg",
+      "caption": "",
+      "source": "X",
+      "original_width": "675px",
+      "original_height": "1200px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d97d1ad3b8f7.jpg",
+      "caption": "",
+      "source": "orahfestival.co.za",
+      "original_width": "1120px",
+      "original_height": "1490px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/560ed32c948c.jpg",
+      "caption": "",
+      "source": "Elation Lighting",
+      "original_width": "1200px",
+      "original_height": "675px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a7d5bcc078fa.jpg",
+      "caption": "",
+      "source": "WGN News",
+      "original_width": "2560px",
+      "original_height": "1440px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/191759622a11.png",
+      "caption": "",
+      "source": "Lifestyle Asia Hong Kong",
+      "original_width": "1600px",
+      "original_height": "900px"
+    }
+  ]
+}

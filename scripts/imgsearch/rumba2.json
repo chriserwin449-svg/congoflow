@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "musician singing live concert stage lights crowd hands",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d86fc4cb60ef.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "956px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/05ff5f5cba5d.jpg",
+      "caption": "",
+      "source": "Dreamstime",
+      "original_width": "1068px",
+      "original_height": "1690px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/acea3c8b9ae5.jpg",
+      "caption": "",
+      "source": "www.migpxl.com",
+      "original_width": "2500px",
+      "original_height": "1668px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4e355692ddc4.jpg",
+      "caption": "",
+      "source": "Hypebot",
+      "original_width": "1280px",
+      "original_height": "960px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dc899e815bd2.jpg",
+      "caption": "",
+      "source": "www.houseofcrowds.co.uk",
+      "original_width": "2500px",
+      "original_height": "1667px"
+    }
+  ]
+}

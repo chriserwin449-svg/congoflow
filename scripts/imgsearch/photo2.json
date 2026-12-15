@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "dance performance stage costumes africa",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a2e6f5a9d91b.jpg",
+      "caption": "",
+      "source": "Baltimore Magazine",
+      "original_width": "1200px",
+      "original_height": "800px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6bad6a072674.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "956px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2ba83e6a948d.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "951px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d6737b1d4107.jpg",
+      "caption": "",
+      "source": "BellaNaija",
+      "original_width": "1080px",
+      "original_height": "1349px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/58a772f1e695.jpg",
+      "caption": "",
+      "source": "Los Angeles Downtown News",
+      "original_width": "1200px",
+      "original_height": "801px"
+    }
+  ]
+}

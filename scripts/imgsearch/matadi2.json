@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "people running marathon city race",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dd15f4afc44f.jpg",
+      "caption": "",
+      "source": "Runner's World",
+      "original_width": "2004px",
+      "original_height": "2001px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6930ac1b0bb6.jpg",
+      "caption": "",
+      "source": "YouTube",
+      "original_width": "1280px",
+      "original_height": "720px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4fbb977ef11f.jpg",
+      "caption": "",
+      "source": "Unsplash",
+      "original_width": "3000px",
+      "original_height": "1993px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6e6cc795deff.jpg",
+      "caption": "",
+      "source": "Torched.la",
+      "original_width": "1200px",
+      "original_height": "750px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b8e9f785070c.jpg",
+      "caption": "",
+      "source": "Press of Atlantic City",
+      "original_width": "1200px",
+      "original_height": "800px"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "img1: OK",
+        "reasoning_content": "One image, concert crowd, authentic. Screen has artist visuals, fine.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797360390,
+  "id": "20261216024628f1982279122c4a81",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216024628f1982279122c4a81",
+  "usage": {
+    "completion_tokens": 21,
+    "completion_tokens_details": {
+      "reasoning_tokens": 16
+    },
+    "prompt_tokens": 1170,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1191
+  }
+}

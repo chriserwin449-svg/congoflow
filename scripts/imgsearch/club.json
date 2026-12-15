@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "afrobeat club night party DJ dancing",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/84b76ddc63af.jpg",
+      "caption": "",
+      "source": "Cococure",
+      "original_width": "2048px",
+      "original_height": "1367px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5a9b436bd821.jpg",
+      "caption": "",
+      "source": "SOB's",
+      "original_width": "1280px",
+      "original_height": "922px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fca0f3e37817.jpg",
+      "caption": "",
+      "source": "YouTube",
+      "original_width": "1280px",
+      "original_height": "720px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/56847f162ecf.jpg",
+      "caption": "",
+      "source": "LA Times",
+      "original_width": "1200px",
+      "original_height": "800px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/31f172e26453.jpg",
+      "caption": "",
+      "source": "Crack Magazine",
+      "original_width": "2000px",
+      "original_height": "1333px"
+    }
+  ]
+}

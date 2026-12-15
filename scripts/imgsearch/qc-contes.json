@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "img1: KO photo de couverture de livre avec gros texte et logos incrustés",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797360307,
+  "id": "20261216024505490ba1a3aea04945",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216024505490ba1a3aea04945",
+  "usage": {
+    "completion_tokens": 20,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2906,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2926
+  }
+}

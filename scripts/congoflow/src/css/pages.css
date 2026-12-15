@@ -104,7 +104,8 @@
 .sv-tap.left { left: 0; }
 .sv-tap.right { right: 0; }
 
-.notif-dot.inline { display: inline-block; width: 7px; height: 7px; margin-left: 4px; vertical-align: middle; }
+.notif-dot.inline { position: absolute; display: block; width: 7px; height: 7px; top: 8px; right: 6px; }
+#actTabs button { position: relative; }
 .notif-item { display: flex; align-items: center; gap: 12px; padding: 13px 14px; }
 .notif-item.unread { border-color: rgba(155,28,40,.25); background: rgba(155,28,40,.04); }
 .ni-body { flex: 1; font-size: .9rem; display: flex; flex-direction: column; gap: 2px; }
@@ -511,5 +512,5 @@
 
 /* paysage (écran peu haut) : le dock flottant laisse moins de place au contenu */
 @media (max-height: 500px) and (orientation: landscape) {
-  .set-page { padding-bottom: calc(230px + env(safe-area-inset-bottom)); }
+  .set-page { padding-bottom: calc(240px + env(safe-area-inset-bottom)); }
 }

@@ -184,7 +184,7 @@ export function renderActivity(root, nav, initialTab = 'notif') {
 
     <div class="tabs three" id="actTabs">
       <span class="tab-ink" id="actInk"></span>
-      <button class="${tab === 'notif' ? 'on' : ''}" data-tab="notif">${t('activity.tabNotifications')}${s.notifs.some(n => !n.read) ? ' <span class="notif-dot inline"></span>' : ''}</button>
+      <button class="${tab === 'notif' ? 'on' : ''}" data-tab="notif">${t('activity.tabNotifications')}${(s.notifs || []).some(n => !n.read) ? ' <span class="notif-dot inline"></span>' : ''}</button>
       <button class="${tab === 'msg' ? 'on' : ''}" data-tab="msg">${t('activity.tabMessages')}</button>
       <button class="${tab === 'mine' ? 'on' : ''}" data-tab="mine">${t('activity.tabMyEvents')}</button>
     </div>
@@ -354,24 +354,24 @@ export function renderActivity(root, nav, initialTab = 'notif') {
   }
 
   function renderNotifs() {
-    if (!s.notifs.length) { body.innerHTML = `<div class="state-box card"><p class="t-body">${t('activity.notifEmpty')}</p></div>`; return; }
+    if (!(s.notifs || []).length) { body.innerHTML = `<div class="state-box card"><p class="t-body">${t('activity.notifEmpty')}</p></div>`; return; }
     body.innerHTML = `
       <div class="flex jc-b ai-c mb-16">
       <button class="link-btn" id="markRead">${t('activity.notifMarkRead')}</button></div>
       <div class="stack-list">
-      ${s.notifs.map((n, i) => `
+      ${(s.notifs || []).map((n, i) => `
         <div class="notif-item card ${n.read ? '' : 'unread'}">
           ${avatarHTML(userById(n.user))}
           <div class="ni-body"><span>${notifText(n)}</span><span class="t-small">${relTime(Date.now() - n.ago * 3600e3)}</span></div>
           ${n.read ? '' : `<span class="notif-dot ${i === 0 ? 'pulse' : ''}"></span>`}
         </div>`).join('')}
       </div>`;
-    $('#markRead').addEventListener('click', () => { s.notifs.forEach(n => n.read = true); save(); renderTab(); });
+    $('#markRead').addEventListener('click', () => { (s.notifs || []).forEach(n => n.read = true); save(); renderTab(); });
   }
 
   function renderMsgs() {
-    if (!s.convs.length) { body.innerHTML = `<div class="state-box card"><p class="t-body">${t('activity.msgEmpty')}</p><p class="t-small mt-8">${t('activity.msgHint')}</p></div>`; return; }
-    body.innerHTML = `<div class="stack-list">` + s.convs.map(c => {
+    if (!(s.convs || []).length) { body.innerHTML = `<div class="state-box card"><p class="t-body">${t('activity.msgEmpty')}</p><p class="t-small mt-8">${t('activity.msgHint')}</p></div>`; return; }
+    body.innerHTML = `<div class="stack-list">` + (s.convs || []).map(c => {
       const u = userById(c.user);
       const last = c.messages[c.messages.length - 1];
       return `

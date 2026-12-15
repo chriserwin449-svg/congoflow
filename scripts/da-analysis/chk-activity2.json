@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Note : 5/10 — Défauts bloquants : le tooltip \"Activity\" et la pastille chevauchent la barre de navigation, et la dernière notification est coupée par celle-ci (texte tronqué).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797361926,
+  "id": "20261216031204f57a30067e6b4b40",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216031204f57a30067e6b4b40",
+  "usage": {
+    "completion_tokens": 53,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 499,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 552
+  }
+}

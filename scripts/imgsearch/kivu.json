@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "kivu lake sunset beach boats congo",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6eb7fdeaefe3.jpg",
+      "caption": "",
+      "source": "Far and Wild Travel",
+      "original_width": "4000px",
+      "original_height": "3000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c2c789dcfb9b.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "951px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a6f4348bbb9a.jpg",
+      "caption": "",
+      "source": "Gorilla Trek From Kigali",
+      "original_width": "1024px",
+      "original_height": "768px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e78771451ab1.jpg",
+      "caption": "",
+      "source": "Corporate Travel Solutions | Blueberry Travel",
+      "original_width": "5673px",
+      "original_height": "3782px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0abf88d0a8bb.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "967px"
+    }
+  ]
+}

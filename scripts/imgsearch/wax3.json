@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "unsplash colorful fabric market senegal",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b5a9ad3c0818.jpg",
+      "caption": "",
+      "source": "Unsplash",
+      "original_width": "3000px",
+      "original_height": "2245px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7aed21b60351.jpg",
+      "caption": "",
+      "source": "A Long House",
+      "original_width": "2560px",
+      "original_height": "1708px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/088e9dfea2b3.jpg",
+      "caption": "",
+      "source": "Alkebulan Trade Collective",
+      "original_width": "1920px",
+      "original_height": "1280px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f84f4758ee81.jpg",
+      "caption": "",
+      "source": "Mr Porter",
+      "original_width": "1280px",
+      "original_height": "1024px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4ba11c811997.jpg",
+      "caption": "",
+      "source": "The New Stack",
+      "original_width": "1024px",
+      "original_height": "768px"
+    }
+  ]
+}

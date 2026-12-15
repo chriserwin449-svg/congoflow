@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "concert rumba congolaise live stage crowd",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bd423acd27ea.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "957px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/942ca6bf8dcb.jpg",
+      "caption": "",
+      "source": "Voye Global",
+      "original_width": "1920px",
+      "original_height": "1080px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7a740e42eb3c.jpg",
+      "caption": "",
+      "source": "YouTube",
+      "original_width": "1280px",
+      "original_height": "720px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0da155607a32.jpg",
+      "caption": "",
+      "source": "Modern Luxury",
+      "original_width": "1280px",
+      "original_height": "1280px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cd6a053225f2.jpg",
+      "caption": "",
+      "source": "New York Daily News",
+      "original_width": "1200px",
+      "original_height": "900px"
+    }
+  ]
+}

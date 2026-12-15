@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Note : 7/10**\n\nInterface propre et cohérente : hiérarchie claire, palette bordeaux harmonieuse, avatars et statuts non-lus bien visibles. \n\n**Défauts bloquants :** la dernière notification est coupée et masquée par la barre d'onglets (contenu illisible, scroll douteux) ; le label \"Activity\" chevauche l'onglet de navigation, ce qui gêne la lisibilité du badge.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797361979,
+  "id": "20261216031257cb54749223704baa",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216031257cb54749223704baa",
+  "usage": {
+    "completion_tokens": 107,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 504,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 611
+  }
+}

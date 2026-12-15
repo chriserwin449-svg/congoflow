@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "african poetry storytelling night",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4c2edeec5999.jpg",
+      "caption": "",
+      "source": "Safia Mafia",
+      "original_width": "1280px",
+      "original_height": "1707px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1239bcb7bb09.png",
+      "caption": "",
+      "source": "Deeds Magazine",
+      "original_width": "1080px",
+      "original_height": "1350px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0eb86522aec1.jpg",
+      "caption": "",
+      "source": "YouTube",
+      "original_width": "1280px",
+      "original_height": "720px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bcc4130cf53f.jpeg",
+      "caption": "",
+      "source": "Comma Bookstore & Social Hub",
+      "original_width": "1545px",
+      "original_height": "2000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6e2521d39b6e.png",
+      "caption": "",
+      "source": "Word on Fire Bookstore",
+      "original_width": "2048px",
+      "original_height": "2048px"
+    }
+  ]
+}

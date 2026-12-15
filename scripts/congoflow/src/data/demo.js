@@ -118,7 +118,7 @@ export function demoEvents() {
       stats: { views: 2100, likes: 290, comments: 41, shares: 48, saves: 87, boosts: 22 }, ts: d(-1, 15),
     },
     {
-      id: 'e9', img: 'club', lat: -4.436, lng: 15.2715, city: 'Kinshasa', category: 'concert', price: { on: true, amount: 12, cur: 'USD' }, allowComments: false, showLikes: true, allowMessages: false,
+      id: 'e9', img: 'club2', lat: -4.436, lng: 15.2715, city: 'Kinshasa', category: 'concert', price: { on: true, amount: 12, cur: 'USD' }, allowComments: false, showLikes: true, allowMessages: false,
       title: { fr: 'Live Jazz au Sous-Sol', en: 'Live Jazz at the Sous-Sol', ln: 'Live Jazz na Sous-Sol' },
       sub: { fr: 'Trio piano-contrebasse-batterie, session acoustique', en: 'Piano-bass-drums trio, acoustic session', ln: 'Trio piano-contrebasse-batterie, session ya acoustique' },
       desc: { fr: 'Le club le plus intime de la Gombe ouvre ses portes pour une session jazz acoustique. Capacité limitée, réservation conseillée.', en: 'The most intimate club in Gombe opens for an acoustic jazz session. Limited capacity, booking recommended.', ln: 'Club ya kitoko na Gombe efungwami mpo na session ya jazz. Esika ya moke, reservation ya ntina.' },
@@ -129,7 +129,7 @@ export function demoEvents() {
       stats: { views: 1400, likes: 190, comments: 0, shares: 31, saves: 74, boosts: 12 }, ts: d(-9, 18),
     },
     {
-      id: 'e10', img: 'conf', lat: -4.434, lng: 15.302, city: 'Kinshasa', category: 'culture', price: { on: false, amount: 0, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e10', img: 'conf2', lat: -4.434, lng: 15.302, city: 'Kinshasa', category: 'culture', price: { on: false, amount: 0, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Atelier Photographie de Rue — Kin la Belle', en: 'Street Photography Workshop — Kin la Belle', ln: 'Atelier ya Photo ya Rue — Kin la Belle' },
       sub: { fr: 'Balade photo guidée dans le centre', en: 'Guided photo walk downtown', ln: 'Lilota ya photo na centre' },
       desc: { fr: 'Trois heures de balade photo dans le centre-ville avec un photographe kinois : cadrage, lumière, portraits de rue. Tous niveaux.', en: 'Three hours of photo walk downtown with a Kinshasa photographer: framing, light, street portraits. All levels.', ln: 'Ntuku misato ya lilota ya photo na centre-ville na mopaya-foto ya Kin : cadrage, lumière, portraits ya rue. Niveau nyonso.' },
@@ -140,7 +140,7 @@ export function demoEvents() {
       stats: { views: 950, likes: 130, comments: 22, shares: 26, saves: 66, boosts: 9 }, ts: d(-10, 10),
     },
     {
-      id: 'e11', img: 'gospel', lat: -4.448, lng: 15.297, city: 'Kinshasa', category: 'culture', price: { on: true, amount: 2, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e11', img: 'club3', lat: -4.448, lng: 15.297, city: 'Kinshasa', category: 'culture', price: { on: true, amount: 2, cur: 'USD' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Soirée Contes & Poésie au Kasa', en: 'Tales & Poetry Night at Kasa', ln: 'Soirée ya Makomi & Poesie na Kasa' },
       sub: { fr: 'Conteurs et slameurs de la scène kinoise', en: 'Storytellers and slammers of the Kinshasa scene', ln: 'Baklisti ya makomi mpe slameurs ya Kin' },
       desc: { fr: 'Une soirée de contes traditionnels et de slam en français et lingala. Ouverture par les enfants de l\u2019école du quartier.', en: 'An evening of traditional tales and slam in French and Lingala. Opening by the neighborhood school children.', ln: 'Soirée moko ya makomi ya kala mpe slam na français mpe lingala. Ebandeli na bana ya école ya quartier.' },
@@ -239,7 +239,7 @@ export function demoEvents() {
       stats: { views: 1300, likes: 220, comments: 26, shares: 35, saves: 88, boosts: 12 }, ts: d(-8, 10),
     },
     {
-      id: 'e20', img: 'wax', lat: -6.128, lng: 23.594, city: 'Mbuji-Mayi', category: 'fair', price: { on: true, amount: 4, cur: 'CDF' }, allowComments: true, showLikes: true, allowMessages: true,
+      id: 'e20', img: 'wax2', lat: -6.128, lng: 23.594, city: 'Mbuji-Mayi', category: 'fair', price: { on: true, amount: 4, cur: 'CDF' }, allowComments: true, showLikes: true, allowMessages: true,
       title: { fr: 'Salon du Pagne de Mbuji-Mayi', en: 'Mbuji-Mayi Wax Fair', ln: 'Salon ya Pagne ya Mbuji-Mayi' },
       sub: { fr: 'Créateurs kasaïens et défilé de clôture', en: 'Kasaï designers and closing runway', ln: 'Bakrei ya Kasaï mpe défilé ya botuli' },
       desc: { fr: 'Le pagne kasaïen à l\u2019honneur : vingt créateurs, ateliers de tissage, et grand défilé de clôture au son du mutuashi.', en: 'Kasaï wax in the spotlight: twenty designers, weaving workshops, and a grand closing runway to the sound of mutuashi.', ln: 'Pagne ya Kasaï na ntina : bakrei zomi na mibale, atelier ya koteka, mpe défilé ya ntina na nzembo ya mutuashi.' },

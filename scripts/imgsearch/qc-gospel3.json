@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "img1: KO — texte projeté incrusté (lyrics sur écran)\nimg2: OK\nimg3: OK\nimg4: OK",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797360629,
+  "id": "20261216025022cd0f3db839ba4db7",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216025022cd0f3db839ba4db7",
+  "usage": {
+    "completion_tokens": 34,
+    "completion_tokens_details": {
+      "reasoning_tokens": 33
+    },
+    "prompt_tokens": 29377,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 29411
+  }
+}

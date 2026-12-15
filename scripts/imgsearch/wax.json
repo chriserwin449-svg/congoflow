@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "african wax fabric fashion market colorful",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cdd9d3343350.png",
+      "caption": "",
+      "source": "Alibaba.com",
+      "original_width": "1086px",
+      "original_height": "1448px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/134ddb6925ec.jpg",
+      "caption": "",
+      "source": "Alibaba.com",
+      "original_width": "2048px",
+      "original_height": "2048px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a25bda1a0288.jpg",
+      "caption": "",
+      "source": "NuevArt",
+      "original_width": "1080px",
+      "original_height": "1080px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c2618cd2ce9b.jpg",
+      "caption": "",
+      "source": "NuevArt",
+      "original_width": "1080px",
+      "original_height": "1080px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/625617839240.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "956px"
+    }
+  ]
+}

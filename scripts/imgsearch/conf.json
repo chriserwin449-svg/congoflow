@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "african tech meetup conference entrepreneurs",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fc94ca47e3c7.jpeg",
+      "caption": "",
+      "source": "Technext",
+      "original_width": "1200px",
+      "original_height": "900px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cb594adc58c0.png",
+      "caption": "",
+      "source": "Africas Talking",
+      "original_width": "1080px",
+      "original_height": "1080px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/91e33a19052c.jpg",
+      "caption": "",
+      "source": "Kachwanya.com",
+      "original_width": "960px",
+      "original_height": "960px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/84894e12f98d.jpg",
+      "caption": "",
+      "source": "Africas Talking",
+      "original_width": "2560px",
+      "original_height": "1707px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a9f743f4d4c5.jpg",
+      "caption": "",
+      "source": "Ascent Tech Hub Africa Blog",
+      "original_width": "1280px",
+      "original_height": "804px"
+    }
+  ]
+}

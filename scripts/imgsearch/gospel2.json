@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "church choir robes singing worship",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/db75f447449c.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "1300px",
+      "original_height": "775px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/da64cc390c22.jpg",
+      "caption": "",
+      "source": "Alibaba",
+      "original_width": "1920px",
+      "original_height": "1920px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3563fd01a7ce.jpg",
+      "caption": "",
+      "source": "Alibaba",
+      "original_width": "1550px",
+      "original_height": "1550px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2ca712a6f6f5.jpg",
+      "caption": "",
+      "source": "Alamy",
+      "original_width": "863px",
+      "original_height": "1390px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3458e69d89c3.jpg",
+      "caption": "",
+      "source": "Alibaba",
+      "original_width": "960px",
+      "original_height": "960px"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1) Description (3 lignes)**\nÉcran \"Activity\" d'une app sociale (CongoFlow) avec stories en haut, onglet Notifications affichant des interactions (likes, commentaires, abonnements) sous forme de cartes horodatées. Barre de navigation inférieure à 5 icônes avec bouton central proéminent, header avec logo, recherche et avatar.\n\n**2) Note : 5/10**\n\n**3) Défauts bloquants**\n- **Bug critique** : le texte du badge d'onglet affiche du code brut — `Notifications((s.notifs || []).some(n => !n.read) ? ...` — pollution de l'UI, inacceptable en production.\n- Chevauchement du tooltip \"Activity\" et de la dernière notification en bas d'écran : contenu masqué.\n- Contraste faible du texte secondaire (\"Mark all as read\", horodatages) sur fond rose pâle.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797361900,
+  "id": "202612160311357a6b3775edbe4b1f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612160311357a6b3775edbe4b1f",
+  "usage": {
+    "completion_tokens": 206,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 502,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 708
+  }
+}

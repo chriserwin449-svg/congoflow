@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "img1: KO grand logo/bannière sponsor incrusté",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797360296,
+  "id": "20261216024455193e4482924b479e",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216024455193e4482924b479e",
+  "usage": {
+    "completion_tokens": 15,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 1296,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1311
+  }
+}

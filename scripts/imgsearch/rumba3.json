@@ -1,0 +1,44 @@
+{
+  "success": true,
+  "query": "unsplash concert crowd hands raised golden light",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f7ce3f4dea49.jpg",
+      "caption": "",
+      "source": "ADK Taste",
+      "original_width": "2500px",
+      "original_height": "1667px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b48765993ea9.jpg",
+      "caption": "",
+      "source": "Lokafy",
+      "original_width": "4751px",
+      "original_height": "3167px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8ded1f86ded3.jpg",
+      "caption": "",
+      "source": "Refuge America",
+      "original_width": "2500px",
+      "original_height": "1667px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/de81c3c5dfc1.jpg",
+      "caption": "",
+      "source": "Thistle Hotels",
+      "original_width": "1300px",
+      "original_height": "863px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c969ad8f2c38.jpg",
+      "caption": "",
+      "source": "Defined Sound Records",
+      "original_width": "2500px",
+      "original_height": "1875px"
+    }
+  ]
+}
