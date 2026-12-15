@@ -8181,6 +8181,7 @@ function renderActivity(root, nav, initialTab = 'notif') {
       <button class="btn btn-primary btn-block btn-lg mt-16" id="stGo" disabled>${t('activity.storyPublish')}</button>`);
     const sc = () => [...document.querySelectorAll('.sheet-backdrop')].pop();
     const cover = sc().querySelector('#stCover'), go = sc().querySelector('#stGo');
+    go.disabled = true;   // pas de photo choisie → publication impossible
     cover.addEventListener('click', () => {
       const inp = document.createElement('input');
       inp.type = 'file'; inp.accept = 'image/*';
