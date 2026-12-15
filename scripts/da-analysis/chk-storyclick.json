@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Une feuille (bottom sheet) de création de story « New story » est ouverte en bas d'écran, avec poignée de glissement. Elle contient une zone en pointillés « Choose a photo » avec icône caméra, un champ « Caption » (placeholder « Say something... »), la mention « Your story disappears automatically after 24h » et un bouton rose « Publish story ». En arrière-plan, la page Activity est grisée avec le cercle « My story » et le bouton « + ».",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797367614,
+  "id": "20261216044651495b4b7e00cc4fdd",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216044651495b4b7e00cc4fdd",
+  "usage": {
+    "completion_tokens": 115,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 528,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 643
+  }
+}
