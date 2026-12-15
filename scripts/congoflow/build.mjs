@@ -12,7 +12,7 @@ const FONTS = '/home/z/my-project/scripts/congoflow/fonts';
 const OUT = '/home/z/my-project/download/congoflow.html';
 
 // ————— 1. Bundle JS —————
-const files = ['core.js', 'landing.js', 'auth.js', 'feed.js', 'publish.js', 'pages.js', 'nearby.js', 'search-config.js', 'screens.js', 'search.js', 'app.js'];
+const files = ['core.js', 'landing.js', 'auth.js', 'feed.js', 'publish.js', 'pages.js', 'nearby.js', 'search-config.js', 'screens.js', 'search.js', 'explore.js', 'app.js'];
 // intro : démarre AVANT le reste (léger, inline, aucune dépendance)
 const introCss = fs.readFileSync(path.join(SRC, '..', 'src/css/intro.css'), 'utf8');
 const introJs = fs.readFileSync(path.join(SRC, '..', 'src/intro.js'), 'utf8');
@@ -42,7 +42,7 @@ js = js.replace(/import\('\.\/feed\.js'\)\.then\(m\s*=>\s*m\.([^)]+)\)/g, '$1');
 js = js.replace(/import\('\.\/core\.js'\)\.then\(m\s*=>\s*m\.([^)]+)\)/g, '$1');
 
 // ————— 2. CSS —————
-const cssFiles = ['theme.css', 'landing.css', 'auth.css', 'feed.css', 'publish.css', 'pages.css', 'app.css', 'nearby.css', 'skeleton.css'];
+const cssFiles = ['theme.css', 'landing.css', 'auth.css', 'feed.css', 'publish.css', 'pages.css', 'app.css', 'nearby.css', 'explore.css', 'skeleton.css'];
 let css = cssFiles.map(f => fs.readFileSync(path.join(SRC, 'css', f), 'utf8')).join('\n');
 const b64 = f => fs.readFileSync(f).toString('base64');
 

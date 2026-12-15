@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Description (haut en bas) :**\n1. En-tête avec logo CongoFlow, recherche, sélecteur de langue (EN) et avatar.\n2. Barre de localisation « Kinshasa – events around you » et salutation « Good afternoon Google ».\n3. Calendrier horizontal (TUE 15 → TUE 22) avec le WED 16 sélectionné.\n4. Filtres de catégories (All, Parties, Concerts…) puis sections « Picked for you » et « Popular in Kinshasa » avec cartes d'événements (image, badge de date, titre, prix).\n5. Barre de navigation basse avec bouton Explore et un bouton central rouge.\n\n**Note visuelle : 6,5/10**\n\n**Défauts bloquants :**\n- La barre de navigation basse et le bouton « Explore » chevauchent la section « Popular in Kinshasa » : les titres et compteurs de vues des cartes du bas sont coupés/illisibles.\n- Les titres des cartes sont tronqués (« Night of Praise — United Choir of… », « Neighborhood football tourna… ») — acceptable si prévu, mais gênant ici.\n- Deux badges avatar « GD » redondants (en haut à droite et à côté de Kinshasa) : incohérence visuelle.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797356537,
+  "id": "2026121601421217dde18978a64c72",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121601421217dde18978a64c72",
+  "usage": {
+    "completion_tokens": 300,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 522,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 822
+  }
+}

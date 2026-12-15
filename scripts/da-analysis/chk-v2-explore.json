@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1) Calendrier horizontal** — Oui : rangée de jours (TUE 15 → TUE 22) avec abréviation + numéro en haut.\n\n**2) Jour sélectionné en cercle noir** — Oui : TUE 15 dans une pastille noire pleine (forme légèrement ovale/arrondie plutôt que cercle parfait).\n\n**3) Chips catégories** — Oui : \"All 11\", \"Parties 2\", \"Concerts 2\" (et une coupée \"S…\") en défilement horizontal.\n\n**4) Cartes d'événements** — Oui : sections \"Picked for you\" et \"Popular in Kinshasa\" avec vignettes carrées (badge date), titres et infos (ex. \"13 730 · 10 USD\").\n\n**5) Défauts** — Oui, plusieurs :\n- Chevauchement net entre la rangée \"Popular in Kinshasa\" et le dock du bas (cartes/titres recouverts par les boutons).\n- Titres coupés : \"Night of Praise — United Choir of…\", \"Neighborhood football tourna…\", \"Afro V…\", texte \"Explore\" du dock tronqué.\n- Un chevron/élément gris semble flotter sur la vignette du milieu (2e section), léger défaut de superposition.\n- Le contenu déborde sous le dock (bas de page coupé).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797352360,
+  "id": "202612160032323f13df6d0bb443d7",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612160032323f13df6d0bb443d7",
+  "usage": {
+    "completion_tokens": 317,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 573,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 890
+  }
+}

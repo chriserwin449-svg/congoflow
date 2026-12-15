@@ -2,38 +2,10 @@
 // Comprend des phrases (« événements gratuits autour de moi ») grâce au moteur
 // search-config.js ; 5 grandes cellules colorées ; suggestions en carrousels ;
 // pastilles des filtres détectés, supprimables ; tri pertinence/hype/date/distance.
-import { t, tx, state, save, ev, hypeScore, fmtDate, fmtTime, trendingHashtags, plural, IMG, icon, CITIES, userById, avatarHTML } from './core.js';
+import { t, tx, state, save, ev, hypeScore, feedOrder, fmtDate, fmtTime, fmtPrice, trendingHashtags, plural, IMG, icon, CITIES, userById, avatarHTML } from './core.js';
+import { openDetail } from './feed.js';
 import { ILLU } from './feed.js';
 import { parseQuery, applyFilters, rankEvents } from './search-config.js';
-
-// ————— 5 grandes cellules colorées (couleurs vives réservées à ces cellules) —————
-// dessins : traits épais arrondis, deux couleurs, coupés dans un coin, jamais
-// au-dessus du texte ; contrastes ≥ 4,5:1 vérifiés (texte blanc/noir sur fond vif)
-const CELLS = [
-  { id: 'friends', color: '#F0A12B', text: 'ink', draw: 'glasses' },   // deux verres qui trinquent
-  { id: 'family',  color: '#1F7A52', text: 'cream', draw: 'hands' },    // adulte + enfant main dans la main
-  { id: 'couple',  color: '#C2255C', text: 'cream', draw: 'heart' },    // deux mains formant un cœur
-  { id: 'free',    color: '#167C7C', text: 'cream', draw: 'ticket' },   // ticket avec un grand 0
-  { id: 'solo',    color: '#4B3AA8', text: 'cream', draw: 'wave' },     // silhouette qui salue + étincelles
-];
-
-// dessins SVG en traits épais arrondis (3-4 « unités »), coupés au coin bas-droit
-function cellDraw(kind, col2) {
-  const s = 'stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"';
-  const d = {
-    // deux verres qui trinquent (gobelets croisés)
-    glasses: `<path d="M10 18 h8 l1.5 7 h-11 z" ${s} stroke="COL2"/><path d="M26 18 h8 l1.5 7 h-11 z" ${s} stroke="COL2"/><path d="M19.5 20 c2 2 4 2 6 0" ${s} stroke="COL2"/><path d="M14 13 c1.5-4 4-6 6-6" ${s} stroke="COL2"/>`,
-    // adulte et enfant main dans la main
-    hands: `<circle cx="14" cy="12" r="3.6" ${s} stroke="COL2"/><circle cx="27" cy="16" r="2.8" ${s} stroke="COL2"/><path d="M14 17v7 M27 20v5 M14 24 c2 3 5 4 8 4 M14 20 c2 2 4 3 6 3" ${s} stroke="COL2"/>`,
-    // deux mains formant un cœur
-    heart: `<path d="M22 15 c-3-5-9-4-9 1 0 5 6 8 9 10 3-2 9-5 9-10 0-5-6-6-9-1z" ${s} stroke="COL2"/>`,
-    // ticket avec grand 0
-    ticket: `<path d="M8 16 c3 2 3 5 0 7 h24 c-3-2-3-5 0-7 z" ${s} stroke="COL2"/><text x="20" y="24" font-size="10" font-weight="800" fill="COL2" stroke="none" text-anchor="middle" font-family="inherit">0</text>`,
-    // silhouette qui lève la main pour saluer + étincelles
-    wave: `<circle cx="20" cy="13" r="3.4" ${s} stroke="COL2"/><path d="M20 17v8 M20 25 c-3-2-5-4-5-6 M20 25 c3-2 5-4 5-6 M20 19 c-1.5-1.5-3-2-5-2" ${s} stroke="COL2"/><path d="M30 8 l1.5 1.5 M34 13 l2 .5 M29 4 l.5 2" ${s} stroke="COL2"/>`,
-  };
-  return (d[kind] || '').replaceAll('COL2', col2);
-}
 
 export function renderSearch(root, nav) {
   const s = state();
@@ -93,49 +65,109 @@ export function renderSearch(root, nav) {
     }));
   }
 
-  // ————— page d'accueil d'Explorer : cellules + suggestions —————
+  // ————— page d'accueil de la Recherche (V2, DA concurrent) —————
+  // Sections : Recommandé pour toi / Populaire dans ta niche / Ce que tu aimes,
+  // + sections thématiques (musique, concerts, shopping, santé…) en carrousels
+  // swipables par pages — fluide, flou en transition, SANS barrettes de progression.
   function renderHome() {
-    const hist = s.searchHistory.slice(0, 8);
     const city = s.user?.city || 'Kinshasa';
-
-    // sections de suggestions : tendances ville / choisis pour toi / week-end
     const all = s.events.filter(e => e.status === 'ok' && new Date(e.date) > Date.now());
-    const trendCity = all.filter(e => e.city === city).sort((a, b) => hypeScore(b) - hypeScore(a)).slice(0, 6);
-    const forYou = all.filter(e => (s.likes || []).includes(e.id) || (e.hashtags || []).some(h => (s.favTags || []).includes(h)))
-      .concat(all.filter(e => e.category === (s.preferredCat || 'concert'))).slice(0, 6);
-    const weekend = all.filter(e => [6, 0].includes(new Date(e.date).getDay()) && e.city === city).slice(0, 6);
+    const inCity = all.filter(e => e.city === city);
+
+    // ——— affinités : catégorie préférée (onboarding + likes) ———
+    const ob = s.onboarding;
+    const prefCats = new Set(ob?.cats || []);
+    s.myLikes.forEach(id => { const e2 = s.events.find(x => x.id === id); if (e2) prefCats.add(e2.category); });
+    const niche = [...prefCats][prefCats.size - 1] || (ob?.cats || ['concert'])[0];
+
+    const forYou = feedOrder({ tab: 'foryou', city }).slice(0, 8);
+    const nicheList = inCity.filter(e => e.category === niche).sort((a, b) => hypeScore(b) - hypeScore(a)).slice(0, 8);
+    const likedCats = [...prefCats];
+    const youLike = inCity.filter(e => likedCats.includes(e.category)).sort((a, b) => hypeScore(b) - hypeScore(a)).slice(0, 8);
+
+    // sections thématiques : catégories avec événements dans la ville
+    const cats = t('feed.categories');
+    const catIcons = t('feed.catIcons');
+    const themes = Object.entries(cats).filter(([k]) => k !== 'all').map(([k, v]) => {
+      const list = inCity.filter(e => e.category === k).sort((a, b) => hypeScore(b) - hypeScore(a)).slice(0, 8);
+      return { k, v, list };
+    }).filter(th => th.list.length >= 2);
 
     body.innerHTML = `
-      ${hist.length ? `
-      <div class="flex jc-b ai-c mt-16 mb-8"><span class="t-small"><strong>${t('search.history')}</strong></span>
-      <button class="link-btn" id="clearHist">${t('search.clearHistory')}</button></div>
-      <div class="sr-hist">${hist.map(h => `<button class="tag-chip" data-q="${h}">${h}</button>`).join('')}</div>` : ''}
+      <h2 class="t-h3 mt-16 mb-8">${icon('sparkle', 15)} ${t('search.recForYou')}</h2>
+      ${pagesCarouselHTML(forYou, 'foryou')}
 
-      <div class="exp-cells" id="expCells">
-        ${CELLS.map((c, i) => `
-        <button class="exp-cell" data-cell="${c.id}" style="--cell:${c.color};--txt:${c.text === 'ink' ? '#0E0E10' : '#F7F4EF'};--i:${i}">
-          <span class="exp-draw" aria-hidden="true"><svg viewBox="0 0 40 32">${cellDraw(c.draw, c.text === 'ink' ? '#0E0E10' : '#F7F4EF')}</svg></span>
-          <strong>${t('search.exp' + c.id[0].toUpperCase() + c.id.slice(1))}</strong>
-        </button>`).join('')}
-      </div>
+      <h2 class="t-h3 mt-24 mb-8">${icon('flame', 15)} ${t('search.popInNiche', { niche: cats[niche] || niche })}</h2>
+      ${pagesCarouselHTML(nicheList, 'niche')}
 
-      <h2 class="t-h3 mt-24">${icon('flame', 15)} ${t('search.sugTrending', { city })}</h2>
-      ${carouselHTML(trendCity, 'trend')}
+      <h2 class="t-h3 mt-24 mb-8">${icon('heart', 15)} ${t('search.youLike')}</h2>
+      ${pagesCarouselHTML(youLike, 'like')}
 
-      <h2 class="t-h3 mt-24">${icon('sparkle', 15)} ${t('search.sugForYou')}</h2>
-      ${carouselHTML(forYou, 'foryou')}
-
-      <h2 class="t-h3 mt-24">${icon('calendar', 15)} ${t('search.sugWeekend')}</h2>
-      ${carouselHTML(weekend, 'weekend')}
+      ${themes.map(th => `
+      <h2 class="t-h3 mt-24 mb-8">${icon(catIcons[th.k] || 'sparkle', 15)} ${th.v} ${t('search.themeSuffix')}</h2>
+      ${pagesCarouselHTML(th.list, 'th-' + th.k)}
+      `).join('')}
     `;
-    // cellules → recherche filtrée d'un clic
-    body.querySelectorAll('[data-cell]').forEach(b => b.addEventListener('click', () => {
-      const map = { friends: 'en amis', family: 'en famille', couple: 'en amoureux', free: 'gratuit', solo: 'en solo' };
-      q = map[b.dataset.cell]; $('#srQ').value = q; analyze(); renderDetected(); switchTab('events');
-    }));
-    body.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { q = b.dataset.q; $('#srQ').value = q; analyze(); renderDetected(); renderResults(); }));
-    body.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => import('./feed.js').then(m => m.openDetail(b.dataset.open, nav))));
-    $('#clearHist')?.addEventListener('click', () => { s.searchHistory = []; save(); renderHome(); });
+    body.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openDetail(b.dataset.open, nav)));
+    bindPagesCarousels();
+  }
+
+  // ————— carrousel en PAGES : swipe fluide, flou de transition, sans barrettes —————
+  function pagesCarouselHTML(list, kind) {
+    if (!list.length) return `<p class="t-small">${t('search.noResults')}</p>`;
+    const PER = 3;                                     // cartes par page (mobile)
+    const pages = [];
+    for (let i = 0; i < list.length; i += PER) pages.push(list.slice(i, i + PER));
+    return `
+    <div class="pc-carousel" data-kind="${kind}">
+      <div class="pc-track" data-page="0">
+        ${pages.map((pg, pi) => `
+        <div class="pc-page" style="--i:${pi}">
+          ${pg.map(e => `
+          <button class="pc-card" data-open="${e.id}">
+            <img src="${e.img.startsWith('data:') ? e.img : IMG('w-poster-' + e.img)}" alt="${tx(e.title)}" loading="lazy" onload="this.classList.add('loaded')">
+            <span class="pc-day"><b>${new Date(e.date).getDate()}</b><i>${new Date(e.date).toLocaleDateString(s.lang === 'en' ? 'en-GB' : 'fr-FR', { month: 'short' }).replace('.', '').toUpperCase()}</i></span>
+            <strong>${tx(e.title)}</strong>
+            <em>${icon('flame', 10)} ${hypeScore(e).toLocaleString()} · ${e.price?.on ? fmtPrice(e.price) : t('common.free')}</em>
+          </button>`).join('')}
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  // câblage du swipe par pages (délégation : appelé après chaque renderHome)
+  function bindPagesCarousels() {
+    body.querySelectorAll('.pc-carousel').forEach(car => {
+      const track = car.querySelector('.pc-track');
+      const pages = car.querySelectorAll('.pc-page');
+      if (!pages.length) return;
+      let idx = 0, startX = 0, dx = 0, dragging = false;
+      const go = (n, smooth = true) => {
+        idx = Math.max(0, Math.min(pages.length - 1, n));
+        track.style.transition = smooth ? 'transform .45s var(--cf-ease), filter .45s' : 'none';
+        track.style.transform = `translateX(calc(${-idx * 100}% + ${dx}px))`;
+        // page active nette, les autres légèrement floutées (profondeur)
+        pages.forEach((p, i) => {
+          p.style.filter = Math.abs(i - idx) <= 0 ? '' : (i === idx + 1 || i === idx - 1) ? 'blur(0)' : 'blur(1.5px)';
+          p.style.opacity = Math.abs(i - idx) <= 1 ? '' : '.4';
+        });
+      };
+      const down = x => { dragging = true; startX = x; dx = 0; track.style.transition = 'none'; };
+      const move = x => { if (!dragging) return; dx = x - startX; if (Math.abs(dx) < 4) return;
+        track.style.transform = `translateX(calc(${-idx * 100}% + ${dx}px))`; };
+      const up = () => { if (!dragging) return; dragging = false;
+        if (Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1)); else go(idx); dx = 0; };
+      car.addEventListener('pointerdown', e2 => down(e2.clientX));
+      car.addEventListener('pointermove', e2 => move(e2.clientX));
+      addEventListener('pointerup', up, { passive: true });
+      // clavier : flèches gauche/droite quand le carrousel a le focus
+      car.setAttribute('tabindex', '0');
+      car.addEventListener('keydown', e2 => {
+        if (e2.key === 'ArrowRight') go(idx + 1);
+        if (e2.key === 'ArrowLeft') go(idx - 1);
+      });
+      go(0, false);
+    });
   }
 
   function carouselHTML(list, kind) {
@@ -328,6 +360,7 @@ export function renderSearch(root, nav) {
   $('#srClear').addEventListener('click', () => { q = ''; $('#srQ').value = ''; analyze(); renderResults(); $('#srQ').focus(); });
 
   renderHome();
+  bindPagesCarousels();
 }
 
 // ————— Page hashtag (façon TikTok) —————

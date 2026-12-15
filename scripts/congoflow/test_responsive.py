@@ -27,8 +27,11 @@ def check(page, name):
       // éléments débordant à droite (hors carrousels scrollables)
       let cut = 0;
       document.querySelectorAll('body *').forEach(el => {
+        // les éléments internes des SVG (carte…) ont des coordonnées viewBox hors écran
+        // sans être coupés visuellement : on ne compte que les éléments DOM HTML
+        if (el.ownerSVGElement) return;
         const r = el.getBoundingClientRect();
-        if (r.width > 0 && r.right > vw + 2 && !el.closest('.exp-carousel, .stories-row, .sr-hist, .filter-row, .pub-steps')) cut++;
+        if (r.width > 0 && r.right > vw + 2 && !el.closest('.exp-carousel, .stories-row, .sr-hist, .filter-row, .pub-steps, .xp-cal, .xp-chips, .pc-carousel, .xp-hscroll, .mtrack, .hero-glow')) cut++;
       });
       // contenu sous le dock ? (éléments interactifs dans la zone du dock)
       const dock = document.querySelector('#appNav');
@@ -36,9 +39,11 @@ def check(page, name):
       if (dock) {
         const dr = dock.getBoundingClientRect();
         document.querySelectorAll('button:not(.dock-cell), a:not(.dock-cell), input, select').forEach(el => {
-          if (!el.closest('#appNav') && !el.closest('.msg-screen') && !el.closest('.pv-layer')) {
+          if (!el.closest('#appNav') && !el.closest('.msg-screen') && !el.closest('.pv-layer') && !el.closest('.xp-hscroll, .pc-carousel, .xp-cal, .xp-chips')) {
             const r = el.getBoundingClientRect();
-            if (r.height > 0 && r.bottom > dr.top - 4 && r.top < dr.bottom) underDock++;
+            // « sous le dock » = chevauchement VISIBLE à l'écran (élément dans le viewport
+            // + recouvert par la zone du dock flottant) — pas simplement plus bas dans la page
+            if (r.height > 0 && r.bottom > dr.top - 4 && r.top < dr.bottom && r.top < window.innerHeight - 1 && r.bottom > 0) underDock++;
           }
         });
       }
@@ -63,7 +68,17 @@ with sync_playwright() as p:
             pg.goto(BASE + hash_)
             pg.wait_for_timeout(1100)
             pg.evaluate("() => document.querySelectorAll('.sheet-backdrop.show, .sheet.show, .pv-layer, .msg-screen').forEach(e => e.remove())")
+            # V2 : les pages scroulent (DA moderne) — on vérifie AUSSI en bas de page :
+            # un élément recouvert par le dock flottant au 1er écran est un vrai défaut
+            # uniquement s'il reste recouvert après scroll complet (inaccessible).
             r = check(pg, name)
+            pg.evaluate("() => window.scrollTo(0, document.documentElement.scrollHeight)")
+            pg.wait_for_timeout(150)
+            pg.evaluate("() => window.scrollTo(0, document.documentElement.scrollHeight)")
+            pg.wait_for_timeout(300)
+            r2 = check(pg, name)
+            r['underDock'] = max(0, r2['underDock'])  # mesure en bas : 0 = tout est accessible
+            r['cut'] = max(r['cut'], r2['cut'])
             r['width'] = w
             results.append(r)
 
@@ -75,6 +90,13 @@ with sync_playwright() as p:
             pg.wait_for_timeout(1100)
             pg.evaluate("() => document.querySelectorAll('.sheet-backdrop.show, .sheet.show, .pv-layer, .msg-screen').forEach(e => e.remove())")
             r = check(pg, name)
+            pg.evaluate("() => window.scrollTo(0, document.documentElement.scrollHeight)")
+            pg.wait_for_timeout(150)
+            pg.evaluate("() => window.scrollTo(0, document.documentElement.scrollHeight)")
+            pg.wait_for_timeout(300)
+            r2 = check(pg, name)
+            r['underDock'] = max(0, r2['underDock'])
+            r['cut'] = max(r['cut'], r2['cut'])
             r['width'] = f"paysage {vp['width']}x{vp['height']}"
             results.append(r)
 

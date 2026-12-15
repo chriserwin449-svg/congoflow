@@ -417,3 +417,37 @@ button.tag-chip:active { transform: scale(.94); }
 .gray { color: var(--gray); }
 .small { font-size: .85rem; }
 .center { text-align: center; }
+
+/* ============================================================
+   V2 — Effet « glace Apple » : renfort satiné + flou sur tout le site
+   (header, dock, chips, feuilles, panneaux, barres flottantes)
+   ============================================================ */
+.app-header, .app-dock, .xp-chip, .xp-nav-btn, .xp-sec-more, .xp-sheet,
+.nb2-f, .nb2-btn.round, .nb2-sheet, .nb2-label, .pc-day, .xp-mini-day,
+.tabs, .sheet-backdrop .sheet, .toast, .netbanner {
+  backdrop-filter: blur(22px) saturate(1.65);
+  -webkit-backdrop-filter: blur(22px) saturate(1.65);
+}
+/* fond translucide commun (là où il n'était pas déjà défini) */
+.xp-sheet {
+  background: rgba(255, 253, 249, .82);
+}
+.xp-chip, .xp-nav-btn, .xp-sec-more {
+  background: rgba(255, 253, 249, .72);
+}
+.nb2-label {
+  background: rgba(255, 253, 249, .84);
+}
+.pc-day, .xp-mini-day, .xp-day b.xp-dateb { background: rgba(247, 244, 239, .88); }
+/* le dock : orbes de verre déjà en place — on renforce la saturation */
+.app-dock .dock-cell::before {
+  backdrop-filter: blur(16px) saturate(1.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+}
+/* respect du mode mouvement réduit : pas de flou animé coûteux */
+@media (prefers-reduced-motion: reduce) {
+  .app-header, .app-dock, .xp-chip, .nb2-f, .nb2-btn.round, .nb2-sheet {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}

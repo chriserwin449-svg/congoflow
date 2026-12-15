@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Note : 5/10** — interface globalement propre (header, filtres, carte) mais le bas de page est encombré.\n\n**Défauts bloquants :**\n1. **Chevauchement sérieux** : le bouton flottant (↑) recouvre partiellement le bouton rouge « View... » en bas à gauche — texte illisible/action masquée.\n2. **Coupure** : le label « Near you » est tronqué en bas de l'écran.\n3. **Chevauchement carte** : les pins photo masquent les labels « GOMBE / NGA… » et la pastille « Afro Vibes — Dance » chevauche un pin.",
+        "reasoning_content": "Bottom button \"View...\" chevauché par le bouton flèche flottant — serious overlap. Also \"Near you\" cut off at bottom. Map pins overlap labels (\"GOMBE NGA...\" covered). Score ~5.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797352455,
+  "id": "202612160034100e3e74d03f61422f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612160034100e3e74d03f61422f",
+  "usage": {
+    "completion_tokens": 207,
+    "completion_tokens_details": {
+      "reasoning_tokens": 50
+    },
+    "prompt_tokens": 538,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 745
+  }
+}

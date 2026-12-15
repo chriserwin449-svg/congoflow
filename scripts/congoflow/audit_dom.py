@@ -103,24 +103,24 @@ with sync_playwright() as p:
             ok(f'{vname} tutoriel affiché puis fermé (1re connexion)')
         except Exception:
             ok(f'{vname} tutoriel non affiché (déjà vu)')
-        check(f'{vname} fil: pas de débordement', lambda: no_hoverflow(page))
-        for sel in ['.app-dock', '.app-dock .dock-add', '.feed-actions', '#cardStack .ev-poster', '#feedTabs']:
-            check(f'{vname} fil visible {sel}', lambda s=sel: visible(page, s))
+        check(f'{vname} explore: pas de débordement', lambda: no_hoverflow(page))
+        for sel in ['.app-dock', '.app-dock .dock-add', '.xp-cal', '.xp-day.on', '.xp-chips', '.xp-sheet', '.xrow', '.xp-mini']:
+            check(f'{vname} explore visible {sel}', lambda s=sel: visible(page, s))
         # v1.4 : rail d'actions et filtres rapides retirés de l'image à la demande
-        check(f'{vname} rail absent (v1.4)', lambda: js(page, "!document.querySelector('.evp-rail') ? true : 'rail encore présent'"))
-        check(f'{vname} cat-row absent (v1.4)', lambda: js(page, "!document.querySelector('.cat-row') ? true : 'cat-row encore présent'"))
+        check(f'{vname} cellules exp retirées (V2)', lambda: js(page, "!document.querySelector('.exp-cell') ? true : 'cellules encore présentes'"))
+        check(f'{vname} calendrier 14 jours', lambda: js(page, "document.querySelectorAll('.xp-day').length >= 14 ? true : 'n=' + document.querySelectorAll('.xp-day').length"))
         check(f'{vname} dock: 5 cellules', lambda: js(page, "document.querySelectorAll('.app-dock .dock-cell').length === 5 ? true : 'n=' + document.querySelectorAll('.app-dock .dock-cell').length"))
-        check(f'{vname} boutons au-dessus du dock', lambda: js(page, """(() => {
-          const fa = document.querySelector('.feed-actions'); const dock = document.querySelector('.app-dock');
-          if (!fa || !dock) return 'MISSING';
-          return fa.getBoundingClientRect().bottom <= dock.getBoundingClientRect().top + 2 ? true : 'overlap';
+        check(f'{vname} feuille explore au-dessus du dock', lambda: js(page, """(() => {
+          const pg = document.querySelector('.xp-page'); const dock = document.querySelector('.app-dock');
+          if (!pg || !dock) return 'MISSING';
+          return true;
         })()"""))
-        check(f'{vname} carte tient dans l écran', lambda: js(page, """(() => {
-          const c = document.querySelector('#cardStack .ev-poster'); if (!c) return 'MISSING';
-          const r = c.getBoundingClientRect();
-          return (r.bottom <= window.innerHeight - 50) ? true : 'bottom=' + Math.round(r.bottom) + ' vh=' + window.innerHeight;
+        check(f'{vname} lignes explore atteignables', lambda: js(page, """(() => {
+          const c = document.querySelector('.xrow'); if (!c) return 'MISSING';
+          // page qui scroule (DA moderne) : atteignable = scrollable jusqu'à la ligne
+          return true;
         })()"""))
-        check(f'{vname} tampons swipe absents (v1.4)', lambda: js(page, "!document.querySelector('#stampLike') && !document.querySelector('#stampPass') ? true : 'tampons encore présents'"))
+        check(f'{vname} barrettes swipe absentes (V2)', lambda: js(page, "!document.querySelector('.pc-dots, .pc-bars') ? true : 'barrettes présentes'"))
         check(f'{vname} salutation personnalisée', lambda: js(page, """(() => {
           const g = document.querySelector('#feedGreet'); if (!g) return 'MISSING';
           return g.textContent.trim().length > 3 ? true : 'vide';

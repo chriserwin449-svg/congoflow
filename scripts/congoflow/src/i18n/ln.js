@@ -196,7 +196,7 @@ export default {
   },
 
   nav: {
-    home: 'Ebandeli',
+    home: 'Talá',
     mine: 'Makambo na ngai',
     publish: 'Bimisa',
     activity: 'Activité',
@@ -204,6 +204,18 @@ export default {
     nearby: 'Pene na yo',
     searchPlaceholder: 'Luká mokambo, esika, hashtag…',
     exploreCity: 'Talá ville mosusu',
+  },
+  explore: {
+    calendar: 'Kalendri',
+    nearCity: 'makita pene na yo',
+    nEvents: 'makita {n} | makita {n}',
+    popularIn: 'Minene na {city}',
+    emptyDay: 'Makita te mokolo oyo.',
+    emptyDayHint: 'Pona mokolo mosusu na kalendri, talela mpe tololengi likolo.',
+    savedDay: 'Mokolo etiamaki lokola mokolo ya ntina : ezali na agenda na yo !',
+    unsaveDay: 'Mokolo mokitaki na agenda.',
+    markDay: 'Tia mokolo oyo',
+    unmarkDay: 'Kolamba etiamaki',
   },
   // ——— Près de chez toi (carte)
   map: {
@@ -221,7 +233,14 @@ export default {
   'view': 'Talá lisusu',
   'route': 'Nzela',
   'km': '{n} km',
-  'pin': 'Epingle oyo organisateur atiki yango'
+  'pin': 'Epingle oyo organisateur atiki yango',
+  'showList': 'Tala liste',
+  'recenter': 'Zongisa centre',
+  'locate': 'Position na ngai',
+  'more': 'Tala {n} mosusu',
+  'neighborhoods': 'Quartiers',
+  'cityWide': 'Ville mobimba',
+  'aroundMe2': 'Pene na ngai'
   },
 
 
@@ -653,6 +672,10 @@ export default {
     'detSolo': 'Solo',
     'sugTrending': 'Minene na {city}',
     'sugForYou': 'Tokolakela yo',
+    'recForYou': 'Tolakela yo',
+    'popInNiche': 'Minene · {niche}',
+    'youLike': 'Oyo olingi',
+    'themeSuffix': 'pene na yo',
     'sugWeekend': 'Week-end pene na yo',
     'seeAll': 'Talá nyonso',
     'fewExact': 'Resultats ya moke, oyo ekokana',

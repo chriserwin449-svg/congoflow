@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Analyse de la capture d'écran — App mobile d'événements (type « Partymaps / CongoFlow concurrent »)\n\n## 1) Layout, de haut en bas\n\n1. **Barre de statut** (heure en haut à gauche, encadrée).\n2. **En-tête (header)** :\n   - À gauche : icône de localisation (pin) + titre **« Nearby »** avec chevron vers le bas (sélecteur de ville) ; en dessous, sous-titre gris **« Portland, OR »**.\n   - À droite : bouton filtre iconographique (calendrier/grille, style « pilot ») dans une pastille blanche arrondie, puis **avatar rond de l'utilisateur**.\n3. **Calendrier horizontal** (voir point 2) : rangée des jours (Mon→Sun), rangée des dates.\n4. **Barre de navigation de date** : flèche gauche `<` + titre **« Tuesday, November 10th »** + flèche droite `>`, sur fond de carte blanche à coins très arrondis (la feuille inférieure / bottom sheet).\n5. **Rangée de filtres / catégories** (scrollable horizontalement) :\n   - Pastille « **Filters** » avec icône,\n   - « **Food & drink (225)** » avec icône couteau-fourchette orange, sur pastille sélectionnée (bordure/ombrage),\n   - « **Nightlife (159)** » avec icône cocktail bleu,\n   - (d'autres catégories coupées à droite).\n6. **Liste verticale de cartes d'événements** (5 visibles), chacune : image à gauche + texte à droite, séparées par un fin séparateur gris.\n7. Fond général de la zone haute : **beige/crème** ; la liste est contenue dans une **grande carte blanche arrondie** qui occupe le bas de l'écran (motif « bottom sheet » avec léger shadow).\n\n## 2) Calendrier horizontal de dates\n\n**Oui, présent**, en haut, sur fond beige :\n- **Rangée 1** : jours de la semaine abrégés en anglais, **Mon, Tue, Wed, Thu, Fri, Sat, Sun** (alignés en colonnes égales, grille de 7).\n- **Rangée 2** : numéros des jours **9 à 15**.\n- **Date sélectionnée : 10** — rendue comme un **cercle plein noir** avec chiffre blanc.\n- **Samedi 14** : au lieu du chiffre, une **petite image ronde (avatar/photo)** — indiquant probablement un événement ce jour-là ou une photo liée.\n- C'est un sélecteur de semaine fixe (7 colonnes), scrollable par semaine via les flèches `< >` du titre de date en dessous.\n\n## 3) Cartes d'événements\n\n- **Forme** : rangées horizontales (layout **image à gauche / texte à droite**), pleine largeur dans la feuille blanche, séparées par de fines lignes grises (pas de cards détachées).\n- **Image** : vignette carrée à coins arrondis (~70–80 px), photo d'ambiance (fête, plantes, patio, roller disco, poterie) avec parfois un **overlay de texte/poster** (ex. « BIG LEAFY PLANT SWAP », « MOONLIGHT ROLL ») en jaune/rose néon.\n- **Titre** : en **gras, noir, majuscules ou capitalisé** selon l'événement (« Tuesday Social 5K », « BIG LEAFY PLANT SWAP », « B-Sides on the Patio », « MOONLIGHT ROLL: Adult Skate Night », « Intro to the Wheel: One-Night Class »). Sur une seule ligne, tronqué si besoin.\n- **Ligne de métadonnées** : petite icône calendrier + « Today, 12 PM », pastille flame 🔥 orange avec compteur (312, 129, 140, 406, 32 = popularité), icône pin 📍 avec distance (0.1mi, 0.6mi, 1.6mi…).\n- **Ligne participants** (présente sur certaines cartes) : rangée de **petits avatars ronds superposés** + noms en gris (« Josephine, Jack, Rebecca »), ou un seul avatar + « Drew ».\n- Hiérarchie claire : titre noir gras > métadonnées gris moyen > noms gris clair.\n\n## 4) Palette et style\n\n- **Palette** :\n  - Fond haut : **crème/beige chaud** (#F2EDE6 environ).\n  - Feuille basse : **blanc pur** avec coins supérieurs très arrondis (rayon ~24–32 px).\n  - Texte principal : **noir**, secondaire **gris**.\n  - Accents : **orange** (flame, icône food), **bleu** (icône nightlife), pastilles/filtres avec fond blanc légèrement ombré ou bordure.\n  - Date active : **noir** (cercle plein).\n- **Style général** : moderne, épuré, « friendly consumer app » — coins arrondis partout, typographie sans-serif (SF Pro / Inter), icônes fines et colorées, micro-emoji/icônes dans les métadonnées, hiérarchie par graisse et couleur plutôt que par bordures. Ambiance chaleureuse (crème + photos vivides) plutôt que froide/corporate.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797351608,
+  "id": "202612160019466e2e20a735364e28",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612160019466e2e20a735364e28",
+  "usage": {
+    "completion_tokens": 1264,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 293,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1557
+  }
+}

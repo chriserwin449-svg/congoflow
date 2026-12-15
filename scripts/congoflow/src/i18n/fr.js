@@ -130,7 +130,7 @@ export default {
     footerLinks: {
       features: 'Fonctionnalités',
       faq: 'FAQ',
-      home: 'Accueil',
+      home: 'Explore',
       helpCenter: 'Centre d\u2019aide',
       contact: 'Contact',
       cgv: 'CGV',
@@ -224,6 +224,19 @@ export default {
     searchPlaceholder: 'Rechercher un événement, un lieu, un hashtag…',
     exploreCity: 'Explorer une autre ville',
   },
+  // ——— Page Explore (V2 : calendrier + feuille du jour)
+  explore: {
+    calendar: 'Calendrier',
+    nearCity: 'événements autour de toi',
+    nEvents: '{n} événement | {n} événements',
+    popularIn: 'Populaire à {city}',
+    emptyDay: 'Aucun événement ce jour-là.',
+    emptyDayHint: 'Choisis un autre jour sur le calendrier, ou regarde les recommandations ci-dessus.',
+    savedDay: 'Jour marqué comme important : il est dans ton agenda !',
+    unsaveDay: 'Jour retiré de ton agenda.',
+    markDay: 'Marquer ce jour',
+    unmarkDay: 'Retirer la marque',
+  },
   // ——— Près de chez toi (carte)
   map: {
   'title': 'Près de chez toi',
@@ -240,7 +253,14 @@ export default {
   'view': 'Voir plus',
   'route': 'Itinéraire',
   'km': '{n} km',
-  'pin': 'Épingle placée par l’organisateur'
+  'pin': 'Épingle placée par l’organisateur',
+  'showList': 'Voir la liste',
+  'recenter': 'Recentrer',
+  'locate': 'Ma position',
+  'more': 'Voir {n} autres',
+  'neighborhoods': 'Quartiers',
+  'cityWide': 'Toute la ville',
+  'aroundMe2': 'Autour de moi'
   },
 
 
@@ -698,6 +718,10 @@ export default {
     'detSolo': 'En solo',
     'sugTrending': 'Tendances à {city}',
     'sugForYou': 'Choisis pour toi',
+    'recForYou': 'Recommandé pour toi',
+    'popInNiche': 'Populaire · {niche}',
+    'youLike': 'Ce que tu aimes',
+    'themeSuffix': 'près de chez toi',
     'sugWeekend': 'Ce week-end près de chez toi',
     'seeAll': 'Tout voir',
     'fewExact': 'Peu de résultats exacts, voici ce qui s’en rapproche',

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Note : 7,5/10** — rendu globalement propre et lisible, bon espacement, cartes cohérentes.\n\n**Défauts bloquants :** aucun défaut bloquant. (Mineurs : titres tronqués avec « … » en haut de page partiellement coupé par le scroll, dernière carte coupée à droite — comportement de carrousel attendu, non bloquant.)",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797352450,
+  "id": "2026121600340709145fe7e1cb48f4",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121600340709145fe7e1cb48f4",
+  "usage": {
+    "completion_tokens": 93,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 538,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 631
+  }
+}

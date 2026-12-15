@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Analyse de la capture d'écran (application d'événements type \"Nearby\")\n\n## 1) Layout, de haut en bas\n\n- **En-tête (header)**, fond blanc, aligné en haut :\n  - À gauche : icône de localisation (épingle) + titre **« Nearby »** en gras, avec en dessous un sous-titre **« Portland, OR »** en gris plus petit.\n  - À droite : photo de profil de l'utilisateur (avatar rond avec liseré/contour foncé).\n- **Barre de filtres horizontale** (rangée de pills/chips sous le header, défilable horizontalement) :\n  - Une pill blanche avec icône de pile/calendrier « This week ⌄ » (filtre temporel, avec chevron).\n  - Une pill **sélectionnée en orange vif** avec icône couverts (fourchette/couteau) : « Food & drink (225) » — le chiffre indique le nombre de résultats.\n  - Une pill partiellement visible à droite : « Nigh… » (probablement « Nightlife ») avec icône.\n- **Zone principale : carte plein écran** (Plan de Portland — Pearl District, Old Town, Downtown, University District visibles en étiquettes grises). La carte occupe tout le reste de l'écran.\n  - **Pins d'événements** dispersés sur la carte : chaque pin est une **vignette image de l'événement** (photo) surmontée d'un petit badge coloré en haut à gauche, avec du texte (titre + « See X more ») superposé en blanc sous/dans la vignette. Un des pins est sélectionné/agrandi au centre (image légèrement zoomée avec titre « Velcro Sunset w/ The Don of Vill… »).\n  - Un **point noir** au centre de la carte (position utilisateur ?).\n- **Barre d'actions flottante en bas** (bottom bar flottante, fond clair/blanc semi-opaque, coins arrondis) :\n  - Bouton circulaire à gauche : icône « recentrer/localiser » (cible avec flèche).\n  - Bouton principal allongé au centre : **« ☰ Show list »** (basculer vers la vue liste).\n  - Bouton circulaire à droite : icône d'envoi/navigation (papier avion) — partage ou itinéraire.\n- Fond général derrière la barre flottante : dégradé de la carte visible.\n\n## 2) Calendrier horizontal de dates\n\n- **Non présent en tant que tel.** Il n'y a pas de rangée de dates numérotées (lun 12, mar 13, etc.).\n- À la place, il existe un **filtre temporel sous forme de pill déroulante** : « **This week ⌄** » avec icône de pile de calendrier, en début de barre de filtres. Un tap ouvre vraisemblablement un menu (Today, This week, This weekend, etc.).\n- La barre de filtres est horizontale et scrollable, mais contient des **catégories**, pas des dates.\n\n## 3) Cartes d'événements (les pins sur la carte)\n\n- **Forme** : vignettes rectangulaires **à coins arrondis**, orientation mixte — certaines verticales/portrait, d'autres carrées ou légèrement inclinées (effet « pile de photos / polaroids éparpillés »), avec une **ombre portée** marquée qui les détache de la carte.\n- **Images** : chaque pin affiche la **photo/affiche de l'événement** en miniature (ex. affiche de concert rouge « BIG EASY », flyers colorés).\n- **Badge** : petit **badge coloré carré/arrondi en haut à gauche** de chaque vignette — probablement la **catégorie** (couleurs différentes : rouge, orange, jaune, noir, etc. — ex. rouge pour musique, orange pour food & drink).\n- **Texte** : superposé sur ou sous l'image, en **blanc avec légère ombre** pour la lisibilité :\n  - **Titre de l'événement** sur 1–2 lignes, tronqué avec « … » si trop long (ex. « Beginner Salsa + Social Dance », « Saturday Long Run (dogs welc… »).\n  - En dessous, ligne secondaire plus petite : **« See 4 more »** / « See 14 more » — indique d'autres événements regroupés au même lieu/heure (clustering).\n- **Disposition** : dispersés géographiquement selon la position réelle des lieux ; **taille légèrement variable** (le pin actif/selectionné apparaît plus grand et mis en avant, au centre). Les cartes se chevauchent parfois légèrement.\n\n## 4) Palette et style\n\n- **Palette** :\n  - **Blanc** : header, pills non sélectionnées, barre flottante du bas.\n  - **Orange vif** (accent principal, ~#FF5A1F / corail) : pill de filtre active « Food & drink ».\n  - **Multicolore** pour les badges et vignettes (rouge, jaune, orange, noir, rose) — apporté par les images des événements et les badges de catégorie.\n  - **Carte** : tons beige/crème pour les quartiers, gris clair pour les routes, **bleu-vert / turquoise** pour l'eau (rivière) à droite, gris pour les labels de quartiers.\n  - **Texte** : noir pour les titres, gris moyen pour les sous-titres.\n- **Style général** :\n  - Look **moderne, playful et immersif** : la carte plein écran domine, l'UI flotte par-dessus (header, chips, bottom bar).\n  - **Coins très arrondis** partout (pills, vignettes, boutons).\n  - **Ombres douces et prononcées** donnant de la profondeur (neumorphisme léger / effet \"floating cards\").\n  - Typographie **sans-serif** (type SF Pro / Inter), graisse bold pour titres et éléments actifs.\n  - Esthétique type **« collage de flyers »** sur la carte, dynamique et visuelle plutôt que des pins classiques — proche de l'app **Ikyu/Partiful/Luma Maps** ou de **Mapbox + cartes events** style « Bump/Amo ».\n  - Mode **clair** uniquement sur cette capture.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797351512,
+  "id": "20261216001806261c926f82074334",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216001806261c926f82074334",
+  "usage": {
+    "completion_tokens": 1474,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 293,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1767
+  }
+}

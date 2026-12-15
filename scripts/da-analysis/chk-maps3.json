@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Note : 8/10**\n\n**Défauts bloquants :**\n- Le texte « Near you » en bas est coupé/rogné par le bord de l'écran.\n- Les pastilles photo du cluster central se chevauchent fortement avec les labels de quartiers (NGALIEMA, LIMETE), rendant ces derniers difficilement lisibles.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797352515,
+  "id": "202612160035123335705c304148dc",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612160035123335705c304148dc",
+  "usage": {
+    "completion_tokens": 85,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 502,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 587
+  }
+}

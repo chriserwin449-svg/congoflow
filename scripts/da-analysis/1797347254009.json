@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "⚠️ **Remarque importante** : l'image fournie n'est pas une capture d'application mobile d'événements. C'est une capture d'écran du **dashboard Vercel** (page \"Deployments\"), en vue desktop. Je ne peux donc pas décrire l'app concurrente CongoFlow à partir de cette image — mais voici une description exhaustive et fidèle de ce qui est réellement visible :\n\n## 1) Layout haut en bas\n\n- **Barre supérieure (header global)** :\n  - À gauche : avatar rond (logo violet/rose) + identifiant « chriserwin449-… » + badge « Hobby » + chevron de sélection de compte.\n  - À droite : bouton « + Create New », icône calendrier, et bouton « Agent ».\n- **Colonne latérale gauche (sidebar)** :\n  - Champ de recherche « Find » avec raccourci clavier « F ».\n  - Navigation verticale : **Overview**, **Deployments** (actif, surligné gris), **CI**, **Logs** (chevron), **Traces** (chevron), **Analytics**, **Speed Insights**, **Observability** (chevron), **Firewall** (chevron), **CDN** (chevron). La plupart ont une icône à gauche.\n- **Zone principale** :\n  - Titre **« Deployments »** avec, à droite, un bouton « … » (menu).\n  - Nom du projet « congo.flow-on » avec logo carré rouge et icône d'échange.\n  - **Barre de filtres** : bouton « ⚙ Add Filter » + 3 chips de filtres actifs : « Author chriserwin449-svg », « Environment Production », « Status Error ».\n  - **Tableau/liste de déploiements** (6 lignes visibles), chaque ligne contenant : message de commit (texte tronqué), badge de statut « ● Ready » + durée (3s / 2s), badge « ⊕ Production », hash court du commit (b19c565, 883dd75…), branche « ⎇ main », date (Dec 7, Nov 30, Nov 29, Nov 28), logo \"butt\" rouge, menu « … ».\n- Les messages de commit sont en français et font référence à CongoFlow : « fix pastille blanche Mes événements… », « correctif déploiement v2 : le vrai build v1.7 (3 onglets CongoFlow + 23 vues… », « CongoFlow v1.7 : téléphone hero avec NOTRE barre d'onglets… », etc.\n\n## 2) Calendrier horizontal de dates\n\n**Aucun calendrier horizontal de dates n'est présent** dans cette capture. Il n'y a que des dates de déploiement textuelles alignées à droite de chaque ligne (Dec 7, Nov 30, Nov 29, Nov 28) + une icône calendrier dans le header, sans sélecteur visuel.\n\n## 3) Cartes d'événements\n\n**Aucune carte d'événement** au sens mobile. Les lignes du tableau sont des rangées horizontales de type liste desktop, séparées par de fines lignes grises, avec une ligne au survol légèrement grisée. Chaque ligne : texte à gauche, métadonnées (statut, environnement, commit, branche) au centre/droite, date extrême droite. Badges uniquement : pastille verte « Ready », badge bleu « Production ».\n\n## 4) Palette et style\n\n- **Palette** : fond blanc/blanc cassé, sidebar gris très clair, texte gris foncé presque noir, **bleu Vercel** (#0070f3 environ) pour « Production » et le logo/avatar, pastille **verte** pour « Ready », accents **rouges** (logo projet, icônes butt), badges de filtres en chips à bordure pointillée grise.\n- **Style** : typographie sans-serif moderne (Geist), UI minimaliste, radius modéré sur boutons/chips, très épuré,典型 du design system Vercel — aucune image d'événement, aucune couleur festive.\n\n---\n\n💡 Si vous avez la **vraie capture de l'app mobile concurrente** (écran d'événements), envoyez-la et je pourrai répondre point par point (layout, calendrier horizontal de dates, cartes d'événements avec badges/images, palette et style) de façon exhaustive.",
+        "reasoning_content": "The user asks to describe a mobile app screenshot for events capture (CongoFlow competitor), but the image shown is actually a Vercel deployments dashboard. No mobile app screenshot provided. I should point out the mismatch and describe what's actually visible, or note I can't describe the requested mobile app screen. Best: clarify the image is a Vercel dashboard, describe what's shown, and note the requested info isn't present.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797351550,
+  "id": "20261216001851aa7fc91ea49f4586",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216001851aa7fc91ea49f4586",
+  "usage": {
+    "completion_tokens": 1077,
+    "completion_tokens_details": {
+      "reasoning_tokens": 89
+    },
+    "prompt_tokens": 756,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1833
+  }
+}

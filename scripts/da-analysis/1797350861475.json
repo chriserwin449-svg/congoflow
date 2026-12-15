@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Analyse de la capture d'écran (app d'événements, type \"Nearby\")\n\n## 1) Layout haut en bas\n\n- **Barre de localisation (header)** : en haut à gauche, icône de épingle de localisation (pin noir dans un cercle blanc), texte **\"Nearby\"** en gras avec chevron vers le bas, et en dessous en petit gris **\"Portland, OR\"**. À droite en haut : **avatar rond de l'utilisateur**.\n- **Rangée de catégories horizontale** (scrollable) : puces/pills blanches arrondies avec emoji coloré + libellé : \"Food & drink 🍴\", \"Nightlife 🍸\", \"Fitness & s… 💪\", puis seconde ligne implicite \"Music 🎵\", \"Culture 🎭\", \"Shopping 🛍️\", \"N…\". En réalité c'est une **seule rangée scrollable horizontalement sur 2 lignes visibles** (wrap horizontal).\n- **Section \"Recommended for you\"** : titre en gras à gauche, **chevron \">\"** dans un petit cercle à droite.\n- **Liste verticale de cartes d'événements** (3 cartes visibles), chaque carte = grande pastille blanche arrondie pleine largeur.\n- **Section \"Popular with your friends\"** : même structure (titre + chevron), avec ses propres cartes, partiellement coupée en bas.\n- **Fond général** : beige/crème très clair, cartes blanches par contraste.\n\n## 2) Calendrier horizontal de dates\n\n**Non présent.** Il n'y a pas de bande de dates (Lun 12, Mar 13…) dans cette capture. La navigation temporelle est remplacée par :\n- Le header \"Nearby\" avec localisation,\n- Les **catégories en pills horizontales scrollables** (qui occupent la place qu'un calendrier prendrait souvent),\n- Les dates étant directement intégrées **dans chaque carte** (icône calendrier + date/heure).\n\n## 3) Cartes d'événements\n\nChaque carte est une **grande forme arrondie (rayon ~24-28px), blanche, pleine largeur**, avec à l'intérieur :\n\n- **À gauche** : **vignette carrée arrondie** (rayon ~16px) avec l'image de l'événement (photo de foule/course, affiche de comédie jaune avec micro, affiche de marché d'hiver rouge). L'image est l'élément graphique dominant à gauche.\n- **À droite de l'image, empilement vertical** :\n  1. **Titre de l'événement** en noir, gras (\"Tuesday Social 5K\", \"Bellhop Comedy Night\", \"Winter Makers Market\").\n  2. **Ligne de métadonnées** avec petites icônes : 📅 date + heure (\"Today, 12 PM\", \"Wed, 8 PM\", \"Nov 20, 1 PM\") • 🔥 emoji feu + **nombre d'intéressés** (\"312\", \"502\", \"559\") • 📍 **distance** (\"0.1mi\", \"5.1mi\", \"3.8mi\"), séparées par des points médians.\n  3. (Certaines cartes) **ligne d'amis** : petites photos de profil rondes superposées + prénoms (\"Josephine, Jack, Rebecca\" / \"Dennis, Alyssa\") en gris.\n- **Badges** : pas de badges colorés type \"Nouveau\" ; les \"badges\" sont les micro-icônes inline (calendrier, feu, pin) et les avatars superposés.\n- Espacement régulier entre cartes (~10-12px).\n\n## 4) Palette et style\n\n- **Fond** : beige crème / écru très clair (#F5EFE6 environ) — esthétique \"warm neutral\".\n- **Cartes et pills** : blanc pur, arrondis généreux, **pas d'ombres marquées** (style flat doux, légère élévation au plus).\n- **Texte** : noir/near-black pour titres (gras, sans-serif moderne type Inter/SF), gris moyen pour métadonnées.\n- **Touches de couleur** uniquement via : emojis des catégories, images des vignettes (jaune vif, rouge, photos), et petits éléments (flame orange).\n- **Impression générale** : design minimal, chaleureux, type Apple Maps / Partiful / Luma — focus sur la lisibilité, grandes arrondies, hiérarchie claire Titre > métadonnées > amis.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797351485,
+  "id": "20261216001747ba477ec6d9da455a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216001747ba477ec6d9da455a",
+  "usage": {
+    "completion_tokens": 1038,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 274,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1312
+  }
+}

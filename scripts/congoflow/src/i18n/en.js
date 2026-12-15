@@ -195,7 +195,7 @@ export default {
   },
 
   nav: {
-    home: 'Home',
+    home: 'Explore',
     mine: 'My events',
     publish: 'Post',
     activity: 'Activity',
@@ -203,6 +203,18 @@ export default {
     nearby: 'Near you',
     searchPlaceholder: 'Search an event, a place, a hashtag…',
     exploreCity: 'Explore another city',
+  },
+  explore: {
+    calendar: 'Calendar',
+    nearCity: 'events around you',
+    nEvents: '{n} event | {n} events',
+    popularIn: 'Popular in {city}',
+    emptyDay: 'No events on this day.',
+    emptyDayHint: 'Pick another day on the calendar, or check the recommendations above.',
+    savedDay: 'Day marked as important: it is in your agenda!',
+    unsaveDay: 'Day removed from your agenda.',
+    markDay: 'Mark this day',
+    unmarkDay: 'Remove mark',
   },
   // ——— Près de chez toi (carte)
   map: {
@@ -220,7 +232,14 @@ export default {
   'view': 'View more',
   'route': 'Directions',
   'km': '{n} km',
-  'pin': 'Pin placed by the organizer'
+  'pin': 'Pin placed by the organizer',
+  'showList': 'Show list',
+  'recenter': 'Recenter',
+  'locate': 'My position',
+  'more': 'See {n} more',
+  'neighborhoods': 'Neighborhoods',
+  'cityWide': 'Whole city',
+  'aroundMe2': 'Around me'
   },
 
 
@@ -652,6 +671,10 @@ export default {
     'detSolo': 'Solo',
     'sugTrending': 'Trending in {city}',
     'sugForYou': 'Picked for you',
+    'recForYou': 'Recommended for you',
+    'popInNiche': 'Popular · {niche}',
+    'youLike': 'What you like',
+    'themeSuffix': 'near you',
     'sugWeekend': 'This weekend near you',
     'seeAll': 'See all',
     'fewExact': 'Few exact matches, here are the closest',

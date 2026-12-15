@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**1) Calendrier horizontal de dates** : Non — pas de bande de dates avec jour de semaine + numéro en haut. On a directement une barre de recherche, puis onglets Events/Accounts/Hashtags.\n\n**2) Jour sélectionné en cercle noir plein** : Non — absent (pas de calendrier).\n\n**3) Chips catégories horizontales** : Non — il y a des onglets de filtre (Events / Accounts / Hashtags), mais pas de chips de catégories (musique, sport…).\n\n**4) Cartes d'événements avec vignette + titre + infos** : Oui — vignettes carrées/rectangulaires avec badge de date (ex. 17 DEC), titre de l'événement et infos (likes + prix : « 13,730 · 10 USD »), en carrousels horizontaux.\n\n**5) Défauts** :\n- Chevauchement : le dock du bas (barre de navigation avec bouton rouge) recouvre la section « What you like » et masque des cartes en dessous (badges de date partiellement visibles sous le dock).\n- Titres tronqués avec ellipse : « Night of Praise — United Choir of… », « Neighborhood football… », « Rumba Nights — Big open-air… ».\n- Superposition : le badge de date chevauche partiellement un élément blanc (petit point/rond) sur les vignettes.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797352366,
+  "id": "20261216003240eb0bea3241f74c39",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216003240eb0bea3241f74c39",
+  "usage": {
+    "completion_tokens": 319,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 573,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 892
+  }
+}

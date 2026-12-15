@@ -3,6 +3,7 @@ import { t, tx, state, save, load, detectLang, ensureDemoEvents, setLang, avatar
 import { renderLanding, LOGO_RED, legalPage } from './landing.js';
 import { renderAuth, renderOnboarding } from './auth.js';
 import { renderFeed, renderEventPage, ILLU } from './feed.js';
+import { renderExplore } from './explore.js';
 import { renderPublish } from './publish.js';
 import { renderMine, renderActivity, renderProfile, renderLangPicker, cityPickerSheet, settingsPage } from './pages.js';
 import { renderNearby } from './nearby.js';
@@ -82,7 +83,7 @@ export function router() {
     app.appendChild(main);
 
     switch (view) {
-      case 'feed': inner = () => renderFeed(main, nav); title = t('nav.home'); break;
+      case 'feed': inner = () => renderExplore(main, nav); title = t('nav.home'); break; // V2 : Explore (ex-Accueil)
       case 'mine': inner = () => renderMine(main, nav); title = t('nav.mine'); break;
       case 'map': inner = () => renderNearby(main, nav); title = t('nav.nearby'); break;
       case 'publish': inner = () => renderPublish(main, nav, parts[1]); title = t('nav.publish'); break;

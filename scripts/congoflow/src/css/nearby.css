@@ -1,49 +1,141 @@
 /* ============================================================
-   CongoFlow — « Près de chez toi » (carte version simple).
-   Carte SVG maison (fond neutre crème, épingles par catégorie),
-   panneau du bas, filtres, rayon, bascule liste.
+   CongoFlow — « Près de chez toi » V2 : carte plein écran,
+   pins = clusters de vignettes photo en éventail, barre flottante.
    ============================================================ */
-.nearby-page { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px calc(94px + env(safe-area-inset-bottom)); }
-.nb-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.nb-f {
-  border: 1.5px solid rgba(14,14,16,.12); background: var(--card); border-radius: 999px;
-  font: inherit; font-size: .8rem; font-weight: 700; color: var(--ink);
-  padding: 8px 14px; cursor: pointer; transition: background .2s, color .2s;
-}
-.nb-f.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.nb-radius { padding: 8px 10px; border-radius: 999px; }
-.nb-geo-note {
-  font-size: .78rem; color: #A3640F; background: rgba(240,161,43,.12);
-  border-radius: 12px; padding: 8px 12px;
-}
-.nb-stage { position: relative; height: min(62vh, 560px); border-radius: 24px; overflow: hidden; box-shadow: var(--sh-1); }
-.nb-map { position: absolute; inset: 0; background: #EDE8E0; }
-.nb-map svg { width: 100%; height: 100%; display: block; }
-.nb-me { animation: nb-pulse 2.4s ease-out infinite; }
-@keyframes nb-pulse { 0% { box-shadow: 0 0 0 0 rgba(14,14,16,.3); } 100% { box-shadow: 0 0 0 12px transparent; } }
-.nb-pin { cursor: pointer; transition: transform .18s var(--cf-ease); }
-.nb-pin:hover, .nb-pin:focus-visible { transform: scale(1.35); outline: none; }
-.nb-pin:focus-visible circle { stroke: var(--ink); stroke-width: 1.2; }
 
-/* panneau du bas */
-.nb-sheet {
-  position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2;
-  display: flex; gap: 12px; align-items: stretch;
-  background: var(--card); border-radius: 20px; padding: 10px;
-  box-shadow: 0 14px 34px rgba(14,14,16,.28);
-  animation: nb-up .3s var(--cf-ease) both;
+.nb2-page {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 10px 14px calc(120px + env(safe-area-inset-bottom));
+  max-width: 720px; margin: 0 auto;
 }
-@keyframes nb-up { from { transform: translateY(24px); opacity: 0; } }
-.nbs-img { width: 74px; aspect-ratio: 4/5; object-fit: cover; border-radius: 12px; flex: 0 0 74px; }
-.nbs-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.nbs-title { font-size: .95rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.nbs-actions { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
 
-/* mode liste */
-.nb-listmode { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; height: 100%; padding: 4px; }
-.nb-toggle { align-self: center; }
+/* ——— filtres du haut ——— */
+.nb2-filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.nb2-f {
+  border: 1.5px solid rgba(14, 14, 16, .1); background: var(--card);
+  border-radius: 999px; font: inherit; font-size: .78rem; font-weight: 700; color: var(--ink);
+  padding: 7px 13px; cursor: pointer;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: background .18s, color .18s, border-color .18s;
+}
+.nb2-f.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.nb2-geo-note {
+  font-size: .78rem; color: #A3640F; background: rgba(240, 161, 43, .12);
+  border-radius: 12px; padding: 8px 12px; margin-top: 4px;
+}
+
+/* ——— scène carte plein écran ——— */
+.nb2-stage {
+  position: relative; flex: 1 1 auto; height: min(72vh, 640px);
+  border-radius: 28px; overflow: hidden; box-shadow: var(--sh-1);
+  background: #F2EEE6;
+}
+.nb2-map { position: absolute; inset: 0; }
+.nb2-map svg { width: 100%; height: 100%; display: block; }
+.nb2-area {
+  font-size: 2.6px; letter-spacing: .5px; fill: #9A937F; font-weight: 700;
+  text-anchor: middle; font-family: var(--sans);
+}
+.nb2-me { animation: nb2-pulse 2.4s ease-out infinite; }
+@keyframes nb2-pulse { 0% { box-shadow: 0 0 0 0 rgba(29, 111, 232, .4); } 100% { box-shadow: 0 0 0 12px transparent; } }
+
+/* ——— pins : cluster de vignettes en éventail ——— */
+.nb2-pins { position: absolute; inset: 0; pointer-events: none; }
+.nb2-pin {
+  position: absolute; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  border: none; background: none; font: inherit; padding: 0; cursor: pointer;
+  pointer-events: auto; transition: transform .18s var(--cf-ease), filter .18s;
+}
+.nb2-pin:hover, .nb2-pin:focus-visible { transform: translate(-50%, -54%) scale(1.08); filter: drop-shadow(0 6px 14px rgba(14, 14, 16, .3)); outline: none; }
+.nb2-pin:active { transform: translate(-50%, -52%) scale(.94); }
+.nb2-stack { position: relative; width: 46px; height: 46px; }
+.nb2-stack img {
+  position: absolute; width: 40px; height: 40px; border-radius: 10px; object-fit: cover;
+  border: 2px solid #fff; background: var(--dot); box-shadow: 0 3px 10px rgba(14, 14, 16, .28);
+  transform: rotate(var(--r)) translateX(var(--d)); transition: transform .18s var(--cf-ease);
+}
+.nb2-pin:hover .nb2-stack img { transform: rotate(calc(var(--r) * 1.4)) translateX(calc(var(--d) * 1.5)); }
+.nb2-label {
+  display: none;                                       /* DA : visible au survol/clic uniquement */
+  max-width: 150px; font-size: .66rem; font-weight: 700; color: var(--ink);
+  background: rgba(255, 253, 249, .92); border-radius: 8px; padding: 3px 7px;
+  line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 2px 8px rgba(14, 14, 16, .14);
+}
+.nb2-pin:hover .nb2-label, .nb2-pin:focus-visible .nb2-label, .nb2-pin.on .nb2-label { display: block; }
+.nb2-pin.on .nb2-stack { transform: scale(1.15); }
+.nb2-label em { font-style: normal; color: var(--gray); font-weight: 600; }
+
+/* ——— panneau du bas (cluster sélectionné) ——— */
+.nb2-sheet {
+  position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 3;
+  display: flex; flex-direction: column; gap: 8px;
+  background: rgba(255, 253, 249, .96);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border-radius: 20px; padding: 12px;
+  box-shadow: 0 14px 34px rgba(14, 14, 16, .28);
+  animation: nb2-up .3s var(--cf-ease) both;
+}
+@keyframes nb2-up { from { transform: translateY(24px); opacity: 0; } }
+.nb2s-head { display: flex; gap: 10px; align-items: flex-start; }
+.nb2s-head > img { width: 62px; aspect-ratio: 4/5; object-fit: cover; border-radius: 10px; flex: 0 0 62px; }
+.nb2s-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding-top: 2px; }
+.nb2s-title { font-size: .92rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nb2s-list { display: flex; flex-direction: column; gap: 4px; max-height: 130px; overflow-y: auto; border-top: 1px solid rgba(14, 14, 16, .07); padding-top: 6px; }
+.nb2s-row { display: flex; gap: 8px; align-items: center; border: none; background: none; font: inherit; text-align: left; cursor: pointer; padding: 4px; border-radius: 10px; }
+.nb2s-row:hover { background: rgba(14, 14, 16, .05); }
+.nb2s-row img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; flex: none; }
+.nb2s-row-t { flex: 1; min-width: 0; font-size: .78rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nb2s-row-m { flex: none; font-size: .68rem; color: var(--gray); }
+.nb2s-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+/* ——— mode liste ——— */
+.nb2-listmode { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; height: 100%; padding: 10px; }
+.nb2-li {
+  display: flex; gap: 12px; align-items: stretch; width: 100%; text-align: left;
+  border: none; background: var(--card); font: inherit; cursor: pointer; padding: 10px;
+  border-radius: 16px; box-shadow: var(--sh-1); transition: transform .15s var(--cf-ease);
+}
+.nb2-li:active { transform: scale(.98); }
+.nb2-li > img { width: 76px; aspect-ratio: 1/1; object-fit: cover; border-radius: 12px; flex: 0 0 76px; background: var(--dot); }
+.nb2-li-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.nb2-li-body > strong { font-size: .9rem; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nb2-li-body .t-small { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; color: var(--gray); font-size: .7rem; }
+.nb2-li-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.nb2-li-org .xav { width: 22px; height: 22px; font-size: .5rem; }
+
+/* ——— barre flottante du bas ——— */
+.nb2-bar {
+  display: flex; gap: 10px; align-items: center; justify-content: center;
+  /* au-dessus du dock flottant de l'app : marge haute la remonte hors de sa zone */
+  margin-top: -196px; padding-bottom: 4px; position: relative; z-index: 4;
+}
+/* le panneau du pin reste AU-DESSUS de la barre flottante (jamais recouvert) */
+.nb2-sheet { bottom: 78px; }
+.nb2-btn {
+  border: none; font: inherit; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 7px; color: var(--ink);
+  transition: transform .15s var(--cf-ease), box-shadow .18s;
+}
+.nb2-btn:active { transform: scale(.92); }
+.nb2-btn.round {
+  width: 46px; height: 46px; border-radius: 50%; justify-content: center;
+  background: rgba(255, 253, 249, .96);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 6px 20px rgba(14, 14, 16, .22);
+}
+.nb2-btn.round.dark { background: var(--ink); color: var(--bg); }
+.nb2-btn.main {
+  background: var(--ink); color: var(--bg); border-radius: 999px;
+  padding: 12px 22px; font-size: .85rem;
+  box-shadow: 0 10px 26px rgba(14, 14, 16, .35);
+}
 
 @media (max-width: 480px) {
-  .nbs-img { width: 64px; flex-basis: 64px; }
-  .nb-sheet { padding: 8px; gap: 10px; }
+  .nb2-stage { height: min(78vh, 620px); }
+  .nb2-stack { width: 42px; height: 42px; }
+  .nb2-stack img { width: 36px; height: 36px; }
+  .nb2-label { max-width: 120px; font-size: .6rem; }
+  .nb2s-head > img { width: 54px; flex-basis: 54px; }
 }

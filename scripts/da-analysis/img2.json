@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "# Description détaillée de la capture d'écran\n\n## 1) Layout de haut en bas\n\nL'écran présente une **vue carte plein écran** (style app de découverte d'événements géolocalisés, type Luma / Mapbox) avec des éléments superposés en overlay :\n\n**En-tête (header, en haut, sur fond flottant blanc arrondi) :**\n- À gauche : une pastille blanche arrondie avec une icône de géolocalisation (pin) et le texte **« Nearby »** en gras, avec en dessous en plus petit « Portland, OR »\n- À droite : une **photo de profil circulaire** de l'utilisateur (portrait d'une femme)\n\n**Rangée de filtres (juste sous le header) :**\n- À gauche : une petite icône carrée (filtres/sliders)\n- Un pilule blanche **« This week »** avec chevron vers le bas (menu déroulant de période)\n- Une pilule blanche avec icône **« Food & drink (225) »** — filtre de catégorie actif, précédé d'une icône d'ustensiles couverts sur fond beige/crème\n- Une pilule partiellement visible à droite **« Nigh... »** (probablement « Nightlife ») avec une petite icône bleue\n\n**Zone centrale :** la carte de Portland (cartographie claire) envahit tout l'écran, parsemée de marqueurs d'événements.\n\n**Barre inférieure (bottom bar flottante) :**\n- À gauche : un bouton circulaire blanc avec icône de réinitialisation/actualisation (flèche circulaire)\n- Au centre : un long bouton pilule noir **« Show list »** avec icône de liste à gauche\n- À droite : un bouton circulaire noir avec icône de **flèche de localisation/navigation** (localiser l'utilisateur)\n\nEnfin, tout en haut et tout en bas de l'écran, on aperçoit des bords noirs arrondis : c'est un téléphone avec une UI en mode « carte flottante » (la carte est elle-même un panneau arrondi inset dans un fond noir).\n\n## 2) Calendrier horizontal avec dates\n\n**Non, il n'y a pas de calendrier horizontal avec dates chiffrées** dans cette capture. L'unique contrôle temporel est la pilule « **This week ▾** » en haut, un menu déroulant de plage de dates (pas un scroller de jours type « Lun 12 / Mar 13... »). Les quartiers « PEARL DISTRICT », « OLD TOWN », « DOWNTOWN », « UNIVERSITY DISTRICT » affichés en majuscules grises sont des labels de quartiers sur la carte, pas des dates.\n\n## 3) Présentation des cartes d'événements (marqueurs)\n\nLes événements sont représentés par des **clusters de vignettes photo superposées en éventail** (comme un petit paquet de photos empilées avec légère rotation), positionnées aux coordonnées géographiques des lieux :\n\n- **Forme :** vignettes carrées à **coins très arrondis** (squircle), taille ≈ 56–70 px, avec fine bordure blanche et ombre portée douce. Chaque cluster montre 2–4 images qui se chevauchent légèrement avec des angles différents (effet « pile de photos »).\n- **Texte :** sous chaque cluster, un libellé en **texte noir semi-gras sur fond blanc semi-transparent** (ou texte avec halo blanc pour lisibilité), tronqué sur 1–2 lignes avec points de suspension :\n  - « BIG EASY / PLANT SWAP — See 4 more »\n  - « Beginner Salsa + / Social Dance — See 7 more »\n  - « Velcro Sunset w/ / The Good Mori... — See 4 more »\n  - « MOONLIGHT / ROLL — See 4 more »\n  - « Saturday Long / Run (dogs welc... — See 14 more »\n  - « Author Talk + / Signing: The Or... — See 4 more »\n  - « Oxbrand Park / Cleanup Rain... — See 5 more »\n- **Badges :** pas de badge de prix ou de date visible ; le compteur « **See X more** » en petit texte gris sous le titre sert d'indicateur de cluster (nombre d'événements supplémentaires au même lieu).\n- **Disposition :** les clusters sont répartis organiquement sur la carte, un point noir au centre indique approximativement la position de l'utilisateur.\n\n## 4) Palette de couleurs et style\n\n- **Fond de carte :** blanc cassé/crème très clair (#F5F3EE environ), routes en gris clair, espaces verts en vert pâle, eau en **bleu-turquoise clair** à droite — style cartographique « minimal / pastel » façon Luma ou Apple Maps.\n- **Labels de quartiers :** gris moyen, tout en majuscules, espaçées.\n- **Chrome UI :** pilules et boutons **blancs** avec ombres douces et coins très arrondis ; boutons d'action principaux en **noir** avec texte blanc (« Show list », bouton navigation).\n- **Accents :** icône couverts sur fond crème/beige pour le filtre Food & drink, icône bleue pour le filtre partiellement visible, photo de profil en couleur.\n- **Style général :** moderne, épuré, très « iOS 2024 » — coins arrondis généreux, ombres diffuses, typographie sans-serif (SF Pro-like), hiérarchie claire, aucun contour dur. Les piles de photos colorées apportent les seules touches vives sur la carte pastel.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797351437,
+  "id": "20261216001655d6caedf27b384d2d",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216001655d6caedf27b384d2d",
+  "usage": {
+    "completion_tokens": 1311,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 330,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1641
+  }
+}

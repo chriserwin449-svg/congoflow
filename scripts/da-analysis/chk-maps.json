@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "**Vérification de la capture — page carte :**\n\n1. **Carte** : oui, elle occupe la majorité de l'écran (du haut des filtres jusqu'à la barre de navigation, soit ~80 % de la hauteur).\n\n2. **Pins** : oui, on voit des clusters de vignettes photo avec un label de titre en dessous (ex. « Sunset Rooftop », « Kinshasa Tech Meetup », « Live Jazz at the Sous... »). Environ **8 à 10 clusters** visibles, regroupés au centre de la carte.\n\n3. **Quartiers en majuscules** : oui, des zones de texte en majuscules sont visibles sur la droite de la carte (« MI... », « LI », « E », « AL »), mais elles sont **en partie coupées/masquées par les pins** — lisibilité partielle seulement.\n\n4. **Barre flottante en bas** : oui, présente avec deux boutons ronds blancs (flèche ↑ et pin 📍) encadrant un bouton noir central « Show list » (en anglais, pas « Voir la liste » — incohérence de langue à signaler).\n\n5. **Défauts visuels détectés** :\n   - **Chevauchements importants** entre les clusters de pins au centre — labels et vignettes se recouvrent fortement, plusieurs titres masqués.\n   - **Labels tronqués** avec « ... » : « Rooftop... », « Foo... », « Night... », « Unl... », « footb... ».\n   - **Clusters qui débordent** : un pin à droite est coupé par le bord de la carte.\n   - Le texte « Near you » en bas est **coupé** par le bord de l'écran.\n   - Le point rouge de notification sur la cloche est présent, sans anomalie apparente.\n\n**Bilan** : structure conforme, mais la zone centrale des pins est saturée et peu lisible — prévoir du clustering/dégroupage dynamique au zoom.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797352221,
+  "id": "20261216003012dc9b1ea9fdcb4626",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216003012dc9b1ea9fdcb4626",
+  "usage": {
+    "completion_tokens": 450,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 610,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1060
+  }
+}
