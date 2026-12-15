@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Note : 7/10 — interface claire avec zone photo, légende et info de disparition 24h bien visibles. Défauts bloquants : aucun (point mineur : bouton \"Publier\" actif malgré l'absence de photo, et libellé \"sorie\" tronqué).",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797368983,
+  "id": "20261216050941a36ffc3281a6457b",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216050941a36ffc3281a6457b",
+  "usage": {
+    "completion_tokens": 72,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 492,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 564
+  }
+}
