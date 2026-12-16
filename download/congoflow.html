@@ -5639,6 +5639,14 @@ function load() {
         'myComments', 'notifs', 'convs', 'follows', 'blocked', 'reports', 'modQueue', 'appeals',
         'searchHistory', 'viewedTags', 'hypeLog', 'deleteReasons'];
       baseKeys.forEach(k => { if (S[k] === undefined || S[k] === null) S[k] = base[k]; });
+      // compte V1.x : user sans les champs introduits en V2 (username, since,
+      // color) → profil @undefined / avatars sans couleur. On les complète.
+      if (S.user && typeof S.user === 'object') {
+        if (!S.user.username) S.user.username = (S.user.name || 'moi').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '').slice(0, 12) + '.k';
+        if (!S.user.since) S.user.since = Date.now();
+        if (!S.user.color) S.user.color = '#9B1C28';
+        if (!S.user.city) S.user.city = '';
+      }
       S.settings = Object.assign({}, base.settings, S.settings);
       return;
     }
