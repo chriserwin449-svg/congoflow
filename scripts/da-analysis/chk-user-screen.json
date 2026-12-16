@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Le dock contient 5 boutons : Accueil (maison), Localisation (pin), central rouge avec \"+\", Notifications (cloche avec un point rouge), Profil (personne, actif en rouge avec bulle « Profil »). Le point ROUGE est sur la cloche (notifications).\n2) Oui, le contenu principal est vide (fond beige/blanc sans texte).\n3) L'en-tête affiche le logo et le titre « CongoFlow ».\n4) Oui, un cercle rouge foncé avec « GD » en haut à droite (avatar), plus un bouton recherche et « FR ».",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797400456,
+  "id": "20261216135413e7fd5e5de793466d",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261216135413e7fd5e5de793466d",
+  "usage": {
+    "completion_tokens": 133,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2782,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2915
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) 5 icônes (accueil, localisation, plus, cloche, profil).\n2) Icône profil (droite) : rouge, avec label « Profil » visible au-dessus.\n3) Oui, un point rouge sur la cloche (notifications).\n4) Corps complètement vide, couleur crème/blanche, sans texte ni visuel.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797400462,
+  "id": "2026121613542051179f4974094891",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121613542051179f4974094891",
+  "usage": {
+    "completion_tokens": 80,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2798,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2878
+  }
+}
