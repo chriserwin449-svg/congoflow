@@ -125,7 +125,29 @@ export function renderFeed(root, nav) {
   const empty = $('#feedEmpty');
   const glow = $('#ambientGlow');
 
+  const RECENT = [];   // ids des 8 dernières cartes vues (pas de répétition proche)
   function refresh() { queue = feedOrder({ tab, category, city: myCity }); idx = 0; renderStack(); }
+
+  // Le fil est INFINI : quand la file s'épuise, on recrée le classement (les
+  // événements non aimés reviennent mélangés, avec un poids réduit pour les
+  // passés) au lieu d'afficher « tu as tout vu ».
+  function refill() {
+    // Le même événement ne réapparaît jamais dans les 8 cartes précédentes :
+    // les candidats d'abord (jamais vus récemment), puis — si épuisés — les
+    // récents triés par dernière vue LA PLUS ANCIENNE (la fenêtre de 8 est
+    // respectée mathématiquement ; en pool très petit, l'écart est maximal).
+    const seen = RECENT.slice(-8);
+    const all = feedOrder({ tab, category, city: myCity });
+    const seenSet = new Set(seen);
+    const lastSeenAt = {};
+    seen.forEach((id, i) => { lastSeenAt[id] = i; });
+    const fresh = shuffle(all.filter(e => !seenSet.has(e.id)));
+    const olds = all.filter(e => seenSet.has(e.id))
+      .sort((a, b) => (lastSeenAt[a.id] || -1) - (lastSeenAt[b.id] || -1));   // plus ancien d'abord
+    queue = fresh.concat(olds);
+    idx = 0;
+  }
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; }
 
   // Onglets
   root.querySelectorAll('#feedTabs button').forEach(b => b.addEventListener('click', () => {
@@ -167,10 +189,27 @@ export function renderFeed(root, nav) {
     return arr;
   }
 
+  let promoCount = 0;   // cartes depuis la dernière incitation
   function renderStack() {
-    if (idx >= queue.length) { showEmpty(); return; }
+    if (idx >= queue.length) { refill(); if (!queue.length) { showEmpty(); return; } }
     // Précharger les 3 cartes suivantes : la pile montre les 2 derrière
+    // + une carte d'incitation native toutes les FEED_CFG.promo.every cartes
+    promoCount++;
+    const showPromo = (typeof FEED_CFG !== 'undefined') && promoCount >= FEED_CFG.promo.every;
     const next = queue.slice(idx, idx + 3);
+    if (showPromo) {
+      promoCount = 0;
+      stack.innerHTML = next.map((e, i) => `
+        <div class="sw-card ${i === 0 ? 'top' : ''}" data-i="${i}" style="--z:${3 - i}">
+          ${i === 0 ? posterCardHTML(e) : `<div class="sw-preview"><img src="${e.img.startsWith('data:') ? e.img : IMG('w-poster-' + e.img)}" alt="" loading="lazy"></div>`}
+        </div>`).join('') + promoCardHTML();
+      bindSwipe(next[0]);
+      bumpStat(next[0].id, 'views');
+      updateGlow(next[0]);
+      if (next[0]) RECENT.push(next[0].id);
+      if (RECENT.length > 16) RECENT.splice(0, RECENT.length - 16);
+      return;
+    }
     stack.innerHTML = next.map((e, i) => `
       <div class="sw-card ${i === 0 ? 'top' : ''}" data-i="${i}" style="--z:${3 - i}">
         ${i === 0 ? posterCardHTML(e) : `<div class="sw-preview"><img src="${e.img.startsWith('data:') ? e.img : IMG('w-poster-' + e.img)}" alt="" loading="lazy"></div>`}
@@ -178,6 +217,7 @@ export function renderFeed(root, nav) {
     bindSwipe(next[0]);
     bumpStat(next[0].id, 'views');
     updateGlow(next[0]);
+    if (next[0]) RECENT.push(next[0].id);
   }
 
   // Lueur ambiante : version floue de l'affiche en cours, estompée sur les bords
@@ -186,6 +226,22 @@ export function renderFeed(root, nav) {
     glow.style.backgroundImage = `url(${cover})`;
     glow.classList.add('has');
   }
+
+
+// Carte d'incitation intégrée au fil (design natif, swipeable comme les autres)
+function promoCardHTML() {
+  const kind = (Math.random() < 0.5) ? 'organize' : 'invite';
+  const isOrg = kind === 'organize';
+  return `
+  <div class="sw-card promo-card" data-promo="${kind}" style="--z:0">
+    <div class="promo-inner">
+      <div class="state-illu">${icon(isOrg ? 'plus' : 'heart', 30)}</div>
+      <h3 class="t-h3">${isOrg ? t('feed.promoOrganize') : t('feed.promoInvite')}</h3>
+      <p class="t-body">${isOrg ? t('feed.promoOrganizeText') : t('feed.promoInviteText')}</p>
+      <button class="btn btn-primary btn-sm mt-16" data-promo-go="${isOrg ? 'publish' : 'profile'}">${isOrg ? t('feed.promoGo') : t('feed.promoGo')}</button>
+    </div>
+  </div>`;
+}
 
   function showEmpty() {
     stack.innerHTML = '';
@@ -226,6 +282,12 @@ export function renderFeed(root, nav) {
     btn?.classList.add('boost-glow'); setTimeout(() => btn?.classList.remove('boost-glow'), 700);
     toast(t('feed.boosted'), 'ok');
   }
+
+  // carte d'incitation : boutons d'action (délégation)
+  stack.addEventListener('click', e => {
+    const go = e.target.closest('[data-promo-go]');
+    if (go) { location.hash = go.dataset.promoGo === 'publish' ? '#/app/publish' : '#/app/profile'; }
+  });
 
   // ————— Physique du swipe —————
   function bindSwipe(e) {

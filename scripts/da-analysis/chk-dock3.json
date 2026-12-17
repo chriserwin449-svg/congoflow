@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "Note : 0/10 — Aucun dock de navigation n'est visible à l'écran (pas d'icônes rondes, ni de cloche). Seul le texte « CongoFlow » apparaît sur fond vide ; le dock semble manquant.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797529703,
+  "id": "20261218014821cd3932bec6a14cd3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261218014821cd3932bec6a14cd3",
+  "usage": {
+    "completion_tokens": 57,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 500,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 557
+  }
+}

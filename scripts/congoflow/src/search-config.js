@@ -139,15 +139,21 @@ export function applyFilters(events, filters, s, myPos, CITIES) {
   let list = events.filter(e => e.status === 'ok');
   const now = Date.now();
 
-  if (filters.price === 'free') list = list.filter(e => !e.price?.on);
+  if (filters.price === 'free') list = list.filter(e => !e.price?.on || !e.price?.amount);
   if (filters.category) list = list.filter(e => e.category === filters.category);
   if (filters.city) list = list.filter(e => e.city === filters.city);
   if (filters.area) list = list.filter(e => norm(e.commune) === norm(filters.area) || norm(e.area) === norm(filters.area));
-  // public : tags/description indicatives (démo)
-  if (filters.family || filters.friends || filters.couple || filters.solo) {
+  // public (« Pour qui ? ») : champ audience réel de l'événement (multi-choix),
+  // complété par mots-clés pour les événements sans audience renseignée
+  const want = filters.family || filters.friends || filters.couple || filters.solo;
+  if (want) {
     const kw = { family: ['famille', 'family', 'enfant'], friends: ['amis', 'friends', 'groupe'],
-                 couple: ['couple', 'amoureux', 'romantique'], solo: ['solo', 'seul'] }[filters.family || filters.friends || filters.couple || filters.solo] || [];
-    list = list.filter(e => { const txt = norm(tx(e.desc) + ' ' + (e.hashtags || []).join(' ')); return kw.some(k => txt.includes(k)); });
+                 couple: ['couple', 'amoureux', 'romantique'], solo: ['solo', 'seul'] }[want] || [];
+    list = list.filter(e => {
+      if (Array.isArray(e.audience) && e.audience.length) return e.audience.includes(want);
+      const txt = norm(tx(e.desc) + ' ' + (e.hashtags || []).join(' '));
+      return kw.some(k => txt.includes(k));
+    });
   }
   // moment
   const day = (d, k) => { const a = new Date(d), b = new Date(); b.setDate(b.getDate() + k);

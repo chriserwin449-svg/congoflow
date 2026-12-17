@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1. **Chorale (Nuit de Louange)** : foule dense en uniformes foncés/rose, éclairage naturel irrégulier, visages variés et flous — typique d'une photo réelle prise sur place.\n2. **Hangar Afro Vibes** : bâtisse en tôle abîmée, ciel bleu, détails rouillés et textures imparfaites — rendu photographique authentique.\n3. **Rumba Nights** : simple image de partition, pas une photo.\n\n**Verdict : RÉELLES** (confiance ~85 %) — grain, compression et imperfections cohérentes avec des photos d'événements réels.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797533385,
+  "id": "202612180249417134cd5c45d14ce3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612180249417134cd5c45d14ce3",
+  "usage": {
+    "completion_tokens": 153,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 544,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 697
+  }
+}

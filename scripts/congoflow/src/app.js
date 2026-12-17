@@ -19,6 +19,19 @@ function nav(view, arg) {
   else location.hash = map[view] || '#/app/feed';
 }
 
+
+// ——— Barrière d'erreur : une page qui plante n'efface plus l'écran ———
+function errorBoundaryUI(err) {
+  return `
+  <div class="state-box card eb-box" role="alert">
+    <div class="eb-illu">${icon('warn', 34)}</div>
+    <h2 class="t-h3">${t('states.errorTitle')}</h2>
+    <p class="t-body">${t('states.errorText')}</p>
+    <p class="t-small eb-detail" id="ebDetail">${(err && err.message || String(err)).slice(0, 140)}</p>
+    <button class="btn btn-primary mt-16" id="ebRetry">${icon('undo', 16)} ${t('states.errorRetry')}</button>
+  </div>`;
+}
+
 export function router() {
   if (cleanupFn) { try { cleanupFn(); } catch (e) {} cleanupFn = null; }
   const hash = location.hash || '#/';
@@ -84,6 +97,7 @@ export function router() {
 
     switch (view) {
       case 'feed': inner = () => renderExplore(main, nav); title = t('nav.home'); break; // V2 : Explore (ex-Accueil)
+      case 'swipe': inner = () => renderFeed(main, nav); title = t('nav.home'); break; // fil à swiper infini
       case 'mine': inner = () => renderMine(main, nav); title = t('nav.mine'); break;
       case 'map': inner = () => renderNearby(main, nav); title = t('nav.nearby'); break;
       case 'publish': inner = () => renderPublish(main, nav, parts[1]); title = t('nav.publish'); break;
@@ -105,7 +119,17 @@ export function router() {
         afterRender('404');
         return;
     }
-    cleanupFn = inner();
+    // Barrière d'erreur : une exception dans une page n'efface plus tout l'écran
+    try {
+      cleanupFn = inner();
+    } catch (err) {
+      console.error('[CongoFlow] render error:', err);
+      try { console.warn('[CongoFlow] état (résumé) :', { user: !!(state().user), notifs: (state().notifs || []).length, convs: (state().convs || []).length, stories: (state().stories || []).length }); } catch (e2) {}
+      main.innerHTML = errorBoundaryUI(err);
+      main.querySelector('#ebRetry').addEventListener('click', (e) => { e.preventDefault(); router(); });
+      renderShell(title);
+      return;
+    }
     renderShell(title);
     return;
   }
@@ -157,16 +181,31 @@ function renderShell() {
     ['activity', t('nav.activity'), 'bell'],
     ['profile', t('nav.profile'), 'user'],
   ];
-  bar.innerHTML = items.map(([id, label, ic]) => {
+  bar.innerHTML = `<span class="dock-bubble" id="dockBubble" aria-hidden="true"></span>` + items.map(([id, label, ic]) => {
     if (id === '__add') return `<a href="#/app/publish" class="dock-cell dock-add" aria-label="${t('nav.publish')}" data-tip="${label}">${icon(ic, 26)}</a>`;
     const on = cur === id || (id === 'feed' && cur === 'ev');
-    return `<a href="#/app/${id}" class="dock-cell ${on ? 'on' : ''}" aria-current="${on ? 'page' : 'false'}" data-tip="${label}">
-      ${icon(ic, 24)}
+    return `<a href="#/app/${id}" class="dock-cell ${on ? 'on' : ''}" aria-current="${on ? 'page' : 'false'}" data-tip="${label}" data-dock="${id}">
+      ${icon(ic, 24, 'dock-ic')}
       <span class="dock-label" aria-hidden="true">${label}</span>
-      ${id === 'activity' && s.notifs.some(n => !n.read) ? '<span class="notif-dot dock-dot"></span>' : ''}
+      ${id === 'activity' && (s.notifs || []).some(n => !n.read) ? '<span class="notif-dot dock-dot"></span>' : ''}
     </a>`;
   }).join('');
+  // bulle rouge : se place sur la cellule active (glisse au changement de route)
+  const placeBubble = () => {
+    const bub = bar.querySelector('#dockBubble'), cell = bar.querySelector('.dock-cell.on');
+    if (!bub) return;
+    if (!cell) { bub.style.opacity = '0'; return; }
+    const b = bar.getBoundingClientRect(), c = cell.getBoundingClientRect();
+    bub.style.width = c.width + 'px'; bub.style.height = c.height + 'px';
+    bub.style.transform = `translate(${c.left - b.left}px, ${c.top - b.top}px)`;
+    bub.style.opacity = '1';
+  };
+  requestAnimationFrame(placeBubble);
+  bar.__placeBubble = placeBubble;
   document.body.appendChild(bar);
+
+  // la bulle suit la cellule active quand le dock est re-rendu
+  if (bar.__placeBubble) requestAnimationFrame(bar.__placeBubble);
 
   // Pastille notification qui pulse une fois à l'arrivée
   const dot = bar.querySelector('.dock-dot');

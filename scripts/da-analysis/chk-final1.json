@@ -1,0 +1,29 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "C1 : défaut (seul un splash « CongoFlow » vide, aucun onglet/notification/story visible).\nC2 : défaut (aucune capture de recherche — ni onglets ni cellules colorées visibles).\nC3 : défaut (aucun fil swipe ni carte avec photo visible).\nC4 : défaut (aucune page de publication ni champ « Pour qui ? » visible).",
+        "reasoning_content": "Only one image: splash screen. All captures absent → défauts.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797534120,
+  "id": "202612180301575f85d8031671441c",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612180301575f85d8031671441c",
+  "usage": {
+    "completion_tokens": 96,
+    "completion_tokens_details": {
+      "reasoning_tokens": 15
+    },
+    "prompt_tokens": 568,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 664
+  }
+}

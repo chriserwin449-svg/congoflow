@@ -84,3 +84,9 @@
   color: var(--ink); pointer-events: none;
 }
 .pub-minimap:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+
+/* chips « Pour qui ? » : dégagées du dock flottant */
+.aud-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 96px; }
+.aud-chip { border-radius: 999px; border: 1.5px solid rgba(155,28,40,.35); background: rgba(155,28,40,.05); color: var(--ink); padding: 8px 14px; font-weight: 600; cursor: pointer; transition: all 180ms var(--cf-ease); }
+.aud-chip.on { background: var(--red); border-color: var(--red); color: #F7F4EF; }

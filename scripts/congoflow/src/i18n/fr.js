@@ -184,6 +184,8 @@ export default {
     errPasswordRequired: 'Entre ton mot de passe.',
     errPasswordShort: 'Le mot de passe doit faire au moins 8 caractères.',
     errPasswordWeak: 'Ajoute au moins un chiffre à ton mot de passe.',
+    errPasswordMismatch: 'Les deux mots de passe ne correspondent pas.',
+    errPhoneConsent: 'Accepte le consentement par SMS pour continuer.',
     errNameRequired: 'Entre ton nom.',
     errWrongPassword: 'Mot de passe incorrect. Réessaie.',
     errSlowNetwork: 'La connexion est lente… on continue d\u2019essayer.',
@@ -239,6 +241,12 @@ export default {
   },
   // ——— Près de chez toi (carte)
   map: {
+  missingKeyTitle: 'Clé de carte manquante',
+  missingKeyText: 'La vraie carte interactive nécessite une clé de fournisseur (Google Maps ou MapTiler). Renseigne-la dans les réglages Vercel — en attendant, tu peux utiliser la version simplifiée.',
+  useSimple: 'Version simplifiée',
+  loadErrorTitle: 'Carte indisponible',
+  loadErrorText: 'La carte n’a pas pu être chargée (connexion interrompue ?).',
+
   'title': 'Près de chez toi',
   'tonight': 'Ce soir',
   'tomorrow': 'Demain',
@@ -286,6 +294,12 @@ export default {
 
   // ——— Fil à swiper
   feed: {
+    promoOrganize: 'Organise ton événement',
+    promoOrganizeText: 'Ta ville bouge — ajoute ta soirée, ton match, ton culte. C’est gratuit et ça prend 2 minutes.',
+    promoInvite: 'Invite tes amis',
+    promoInviteText: 'Les bons moments se partagent : envoie tes événements aimés à tes proches.',
+    promoGo: 'Go',
+
     titleLead: 'Ce qui bouge à',
     titleAccent: '{city}',
     greetNight: 'Bonne nuit {name} 🌙',
@@ -413,6 +427,8 @@ export default {
 
   // ——— Publier (4 étapes)
   publish: {
+  audience: 'Pour qui ?',
+  audienceHint: 'Plusieurs choix possibles — helps les filtres « En famille », « En amis »…',
     pubMapHint: 'Place l’épingle à l’endroit exact (les adresses ne sont pas toujours fiables sur les cartes en RDC)',
     pubLandmark: 'Repère',
     pubLandmarkHint: 'en face de…, près du rond-point…',
@@ -673,6 +689,7 @@ export default {
 
   // ——— Recherche & hashtags
   search: {
+  audience: { family: 'En famille', friends: 'En amis', couple: 'En amoureux', solo: 'En solo', },
     title: 'Recherche',
     tabEvents: 'Événements',
     tabAccounts: 'Comptes',
@@ -779,6 +796,10 @@ export default {
 
   // ——— États
   states: {
+  errorTitle: 'Aïe, cette page a un souci',
+  errorText: 'Une erreur inattendue est survenue en affichant cette page. Tu peux réessayer — si ça persiste, déconnecte-toi et reconnecte-toi.',
+  errorRetry: 'Réessayer',
+
     offlineTitle: 'Tu es hors connexion',
     offlineText: 'Tes événements aimés restent consultables. Le reste revient avec le réseau.',
     backOnline: 'Connexion rétablie',

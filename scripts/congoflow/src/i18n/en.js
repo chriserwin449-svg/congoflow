@@ -166,6 +166,8 @@ export default {
     errPasswordRequired: 'Enter your password.',
     errPasswordShort: 'The password must be at least 8 characters.',
     errPasswordWeak: 'Add at least one digit to your password.',
+    errPasswordMismatch: 'The two passwords do not match.',
+    errPhoneConsent: 'Accept the SMS consent to continue.',
     errNameRequired: 'Enter your name.',
     errWrongPassword: 'Wrong password. Try again.',
     errSlowNetwork: 'Slow connection… still trying.',
@@ -218,6 +220,12 @@ export default {
   },
   // ——— Près de chez toi (carte)
   map: {
+  missingKeyTitle: 'Missing map key',
+  missingKeyText: 'The real interactive map needs a provider key (Google Maps or MapTiler). Add it in the Vercel settings — meanwhile you can use the simplified version.',
+  useSimple: 'Simplified version',
+  loadErrorTitle: 'Map unavailable',
+  loadErrorText: 'The map could not be loaded (connection lost?).',
+
   'title': 'Near you',
   'tonight': 'Tonight',
   'tomorrow': 'Tomorrow',
@@ -263,6 +271,12 @@ export default {
   },
 
   feed: {
+    promoOrganize: 'Host your event',
+    promoOrganizeText: 'Your city moves — add your party, your match, your service. Free and takes 2 minutes.',
+    promoInvite: 'Invite your friends',
+    promoInviteText: 'Good moments are shared: send the events you loved to your people.',
+    promoGo: 'Go',
+
     titleLead: 'What moves in',
     titleAccent: '{city}',
     greetNight: 'Good night {name} 🌙',
@@ -376,6 +390,8 @@ export default {
   },
 
   publish: {
+  audience: 'Who is it for?',
+  audienceHint: 'Multiple choices — powers the “Family”, “Friends”… filters.',
     pubMapHint: 'Drop the pin at the exact spot (addresses are not always reliable on DRC maps)',
     pubLandmark: 'Landmark',
     pubLandmarkHint: 'across from…, near the roundabout…',
@@ -626,6 +642,7 @@ export default {
   },
 
   search: {
+  audience: { family: 'Family', friends: 'Friends', couple: 'Date night', solo: 'Solo', },
     title: 'Search',
     tabEvents: 'Events',
     tabAccounts: 'Accounts',
@@ -722,6 +739,10 @@ export default {
   },
 
   states: {
+  errorTitle: 'Oops, this page has an issue',
+  errorText: 'An unexpected error occurred while showing this page. You can retry — if it persists, log out and log back in.',
+  errorRetry: 'Retry',
+
     offlineTitle: 'You are offline',
     offlineText: 'Your liked events remain available. The rest comes back with the network.',
     backOnline: 'Back online',

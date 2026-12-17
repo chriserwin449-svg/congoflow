@@ -10,7 +10,7 @@ export function renderPublish(root, nav, editId) {
   const s = state();
   const editing = editId ? ev(editId) : null;
   let data = editing ? JSON.parse(JSON.stringify(editing)) : {
-    id: uid('mev'), img: '', category: 'party', price: { on: false, amount: '', cur: 'USD' },
+    id: uid('mev'), img: '', category: 'party', price: { on: false, amount: '', cur: 'USD' }, audience: [],
     allowComments: true, showLikes: true, allowMessages: true,
     title: '', sub: '', desc: '', program: '', practical: '',
     date: '', time: '', city: s.user.city || 'Kinshasa', commune: (AREAS[s.user.city] || AREAS['Kinshasa'])[0], area: '', addr: '',
@@ -72,6 +72,14 @@ export function renderPublish(root, nav, editId) {
         <input id="p-title" value="${(data.title || '').replace(/"/g, '&quot;')}" placeholder="${t('publish.titlePlaceholder')}" maxlength="80"><p class="field-msg"></p></div>
       <div class="field"><label for="p-cat">${t('publish.category')}</label>
         <select id="p-cat">${CATS().map(c => `<option value="${c}" ${data.category === c ? 'selected' : ''}>${t('feed.categories')[c]}</option>`).join('')}</select></div>
+
+      <div class="field"><label>${t('publish.audience')}</label>
+        <div class="aud-chips" id="audChips" role="group" aria-label="${t('publish.audience')}">
+          ${['family', 'friends', 'couple', 'solo'].map(a => `
+            <button type="button" class="chip aud-chip ${(data.audience || []).includes(a) ? 'on' : ''}" data-aud="${a}"
+              aria-pressed="${(data.audience || []).includes(a)}">${t('search.audience')[a]}</button>`).join('')}
+        </div>
+        <p class="t-small mt-4">${t('publish.audienceHint')}</p></div>
       <div class="two-cols">
         <div class="field"><label for="p-date">${t('publish.date')} *</label><input id="p-date" type="date" value="${data.date}"><p class="field-msg"></p></div>
         <div class="field"><label for="p-time">${t('publish.time')} *</label><input id="p-time" type="time" value="${data.time}"><p class="field-msg"></p></div>
@@ -105,6 +113,14 @@ export function renderPublish(root, nav, editId) {
       </div>`;
 
     bind('#p-title', 'title'); bind('#p-cat', 'category'); bind('#p-date', 'date'); bind('#p-time', 'time');
+    card.querySelectorAll('#audChips .aud-chip').forEach(ch => ch.addEventListener('click', () => {
+      const a = ch.dataset.aud;
+      data.audience = data.audience || [];
+      const i = data.audience.indexOf(a);
+      if (i === -1) data.audience.push(a); else data.audience.splice(i, 1);
+      ch.classList.toggle('on', data.audience.includes(a));
+      ch.setAttribute('aria-pressed', String(data.audience.includes(a)));
+    }));
     bind('#p-city', 'city'); bind('#p-com', 'commune'); bind('#p-addr', 'addr'); bind('#p-land', 'landmark');
 
     // ——— mini-carte : l'organisateur place l'épingle (clic/toucher) ———

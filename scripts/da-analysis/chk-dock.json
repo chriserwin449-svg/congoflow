@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) L'icône active (cloche) est visible mais partiellement recouverte par la pastille « Activité » et un point rouge en haut à droite, ce qui gêne sa lisibilité.\n2) Oui, elle a une teinte rouge sombre translucide avec un anneau/lueur rouge autour, conforme à l'effet attendu.\n3) Les icônes semblent nettes et centrées, mais la cloche est légèrement masquée par l'étiquette superposée.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797529676,
+  "id": "2026121801475451fbe792fda343b8",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "2026121801475451fbe792fda343b8",
+  "usage": {
+    "completion_tokens": 115,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 554,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 669
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "La page est un écran quasi vide sur fond crème affichant uniquement le titre « CongoFlow » en noir au centre. Aucun dock d'icônes n'est visible en bas de l'écran — on ne voit ni les 5 icônes rondes ni la cloche active rouge translucide. Seul le texte centré apparaît, suggérant un écran de chargement ou un rendu incomplet.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797529722,
+  "id": "20261218014840a636c791516e47e3",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261218014840a636c791516e47e3",
+  "usage": {
+    "completion_tokens": 96,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 512,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 608
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "POURQUI: non — Un tutoriel « Bienvenue dans le fil » recouvre le formulaire ; aucun champ « Pour qui ? » ni chips (En famille/amis/amoureux/solo) visibles.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797534154,
+  "id": "202612180302323a4f1e21dcf944df",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612180302323a4f1e21dcf944df",
+  "usage": {
+    "completion_tokens": 46,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 515,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 561
+  }
+}

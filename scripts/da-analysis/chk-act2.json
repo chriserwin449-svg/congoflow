@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "REMPLIE: oui — page complète avec header CongoFlow, titre Activité, story \"Ma storie\", 3 onglets (Notifications actif, Messages, Mes événements), liste de 4+ notifications visibles.\nPHOTOS: non — les avatars des notifications semblent vides/placeholder (symbole \"?\"), pas de vraies photos visibles.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797534152,
+  "id": "202612180302307f015b7be613404a",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612180302307f015b7be613404a",
+  "usage": {
+    "completion_tokens": 79,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 535,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 614
+  }
+}

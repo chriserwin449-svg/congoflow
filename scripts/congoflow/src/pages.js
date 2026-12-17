@@ -193,6 +193,8 @@ export function renderActivity(root, nav, initialTab = 'notif') {
 
   const $ = (q) => root.querySelector(q);
   const body = $('#actBody');
+  // skeleton pendant le premier rendu de l'onglet (pas de page vide)
+  if (window.__CF_SKEL) body.innerHTML = window.__CF_SKEL.lines(3);
 
   const STORIES_MS = 24 * 3600e3;
   const liveStories = () => (s.stories || []).filter(st => Date.now() - st.ts < STORIES_MS);

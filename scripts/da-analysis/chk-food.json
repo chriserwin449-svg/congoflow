@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "PHOTO1 : Pas de filigrane/logo de marque apparent (hors maillot FC Barcelone/Qatar Airways qui fait partie de la scène) ; pas de texte déformé ni signe évident d'IA — rendu photoréaliste cohérent (ombre, textures) ; sujet principal complet, non coupé.\nPHOTO2 : Aucune image de conférence/séminaire fournie — impossible de vérifier filigrane, artefacts IA ou recadrage du sujet.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797532883,
+  "id": "20261218024119fa08c10a592c4d85",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261218024119fa08c10a592c4d85",
+  "usage": {
+    "completion_tokens": 110,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 2778,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2888
+  }
+}

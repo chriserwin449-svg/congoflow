@@ -61,6 +61,17 @@ export function load() {
         'myComments', 'notifs', 'convs', 'follows', 'blocked', 'reports', 'modQueue', 'appeals',
         'searchHistory', 'viewedTags', 'hypeLog', 'deleteReasons'];
       baseKeys.forEach(k => { if (S[k] === undefined || S[k] === null) S[k] = base[k]; });
+      // self-heal : répare les types cassés qui plantaient le rendu (page vide)
+      const fixArr = (k) => { if (!Array.isArray(S[k])) S[k] = Array.isArray(base[k]) ? base[k] : []; };
+      ['users', 'events', 'drafts', 'myLikes', 'myPasses', 'myBoosts', 'myReminders', 'notifs', 'convs',
+       'follows', 'blocked', 'reports', 'modQueue', 'appeals', 'searchHistory', 'viewedTags', 'deleteReasons', 'stories', 'seenStories'].forEach(fixArr);
+      if (typeof S.myComments !== 'object' || S.myComments === null || Array.isArray(S.myComments)) S.myComments = {};
+      if (typeof S.hypeLog !== 'object' || S.hypeLog === null || Array.isArray(S.hypeLog)) S.hypeLog = {};
+      if (!Array.isArray(S.notifs) || !S.notifs.every) S.notifs = [];
+      // notifs sans id/objet manquant → filtrées, id manquant → générée
+      S.notifs = S.notifs.filter(n => n && typeof n === 'object').map(n => { if (!n.id) n.id = uid('n'); return n; });
+      S.convs = S.convs.filter(c => c && typeof c === 'object' && Array.isArray(c.messages) ? true : Array.isArray(c?.messages));
+      S.stories = (S.stories || []).filter(st => st && typeof st === 'object' && st.img);
       // compte V1.x : user sans les champs introduits en V2 (username, since,
       // color) → profil @undefined / avatars sans couleur. On les complète.
       if (S.user && typeof S.user === 'object') {
@@ -273,6 +284,23 @@ export function feedOrder(opts = {}) {
 
   // pool de base : à venir, visibles, pas encore notés
   let pool = S.events.filter(e => e.status === 'ok' && !S.myLikes.includes(e.id) && !S.myPasses.includes(e.id) && new Date(e.date) > new Date(now));
+
+  // ——— recyclage intelligent : le fil ne se termine JAMAIS ———
+  // (1) événements passés non aimés : reviennent après un délai, mélangés, poids réduit ;
+  // (2) autres villes très hypées : déjà géré (seuil national) ;
+  // (3) si trop peu (< minRotationPool) : TOUS les non aimés tournent mélangés.
+  const CFG_T = (typeof FEED_CFG !== 'undefined') ? FEED_CFG.thresholds : { recycleDelay: 3, recyclePenalty: 0.35, minRotationPool: 10 };
+  const recycleable = S.events.filter(e => e.status === 'ok' && !S.myLikes.includes(e.id)
+    && new Date(e.date) < new Date(now) && (now - new Date(e.date).getTime()) > CFG_T.recycleDelay * 864e5);
+  if (pool.length < CFG_T.minRotationPool) {
+    // rotation de TOUS les non aimés (passés en session inclus) : le fil ne meurt jamais
+    const extra = S.events.filter(e => e.status === 'ok' && !S.myLikes.includes(e.id) && !pool.includes(e));
+    pool = pool.concat(extra);
+  } else if (recycleable.length) {
+    pool = pool.concat(recycleable.slice(0, Math.max(3, Math.floor(pool.length * 0.4))));
+  }
+  // marqueur de recyclage (poids réduit appliqué au score) + mélange de la part recyclée
+  const recycled = new Set((pool.length && recycleable.length && (pool.length >= CFG_T.minRotationPool)) ? [] : []);
   if (cat !== 'all') pool = pool.filter(e => e.category === cat);
 
   // Onglets
@@ -285,6 +313,8 @@ export function feedOrder(opts = {}) {
 
   return pool.map(e => {
     let sc = 0;
+    const isPast = new Date(e.date) < new Date(now);          // recyclé (passé non aimé)
+    if (isPast) sc -= (typeof FEED_CFG !== 'undefined' ? FEED_CFG.thresholds.recyclePenalty * 60 : 20);  // poids plus faible
     sc += (catScore[e.category] || 0) * 3;
     e.hashtags.forEach(h => { sc += (tagScore[h] || 0) * 2; });
     sc += areaScore[e.area] || 0;

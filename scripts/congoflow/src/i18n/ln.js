@@ -167,6 +167,8 @@ export default {
     errPasswordRequired: 'Kota mot de passe na yo.',
     errPasswordShort: 'Mot de passe esengeli kozala na mikanda 8.',
     errPasswordWeak: 'Bakisa nimero moko na mot de passe.',
+    errPasswordMismatch: 'Mikanda mibale ya motya sango ekokani te.',
+    errPhoneConsent: 'Yokana na consentement ya SMS mpo na kokende liboso.',
     errNameRequired: 'Kota nkómbó na yo.',
     errWrongPassword: 'Mot de passe mabe. Bandela lisusu.',
     errSlowNetwork: 'Réseau ezali malemba… tozali komeka.',
@@ -219,6 +221,12 @@ export default {
   },
   // ——— Près de chez toi (carte)
   map: {
+  missingKeyTitle: 'Ndelo ya carte ezali te',
+  missingKeyText: 'Carte ya solo esengaka ndelo ya mopetei (Google Maps to MapTiler). Tia yango na ba réglages ya Vercel — kino na wana, salela version ya pete.',
+  useSimple: 'Version ya pete',
+  loadErrorTitle: 'Carte ekoki te',
+  loadErrorText: 'Carte motiambo te (connexion ekangami ?).',
+
   'title': 'Pene na yo',
   'tonight': 'Sokoki',
   'tomorrow': 'Lobi',
@@ -264,6 +272,12 @@ export default {
   },
 
   feed: {
+    promoOrganize: 'Salisa likita na yo',
+    promoOrganizeText: 'Engengumba na yo ezali koya — bakisa soirée na yo, match na yo, culte na yo. Ya boboto mpe minute 2.',
+    promoInvite: 'Benga baninga na yo',
+    promoInviteText: 'Momek ya malamu ekabolama: tinda bisika oyo olingaki epai ya bongo monene.',
+    promoGo: 'Kende',
+
     titleLead: 'Oyo ezali koloba na',
     titleAccent: '{city}',
     greetNight: 'Butu malamu {name} 🌙',
@@ -377,6 +391,8 @@ export default {
   },
 
   publish: {
+  audience: 'Nani ayei?',
+  audienceHint: 'Makoki ebele — esalisa filtre « Na libota », « Na baninga »…',
     pubMapHint: 'Tika epingle na esika ya solo (ba-adresses mbala mingi ezali malamu te na ba-cartes ya RDC)',
     pubLandmark: 'Repère',
     pubLandmarkHint: 'libanda ya…, pembeni ya rond-point…',
@@ -627,6 +643,7 @@ export default {
   },
 
   search: {
+  audience: { family: 'Na libota', friends: 'Na baninga', couple: 'Na molinga', solo: 'Moko', },
     title: 'Luká',
     tabEvents: 'Makambo',
     tabAccounts: 'Ba-compte',
@@ -723,6 +740,10 @@ export default {
   },
 
   states: {
+  errorTitle: 'Oyebi, lokasa oyo ezali na mokuwa',
+  errorText: 'Mabunga makasi emonani na komonisa lokasa oyo. Okoki komeka lisusu — sɛ́ ekoki tulaka, bima mpe kokota lisusu.',
+  errorRetry: 'Meka lisusu',
+
     offlineTitle: 'Ozali hors connexion',
     offlineText: 'Makambo oyo obengi ekoki kotalama. Mosusu ekozonga na réseau.',
     backOnline: 'Connoze ezei',

@@ -1,0 +1,28 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "1) Il y a 5 icônes rondes dans la barre.\n2) C'est la cloche de notifications (4e) qui est active, en rouge sombre translucide avec un anneau lumineux et un point rouge.\n3) Oui, toutes les icônes sont nettes, bien centrées dans leurs cercles et non recouvertes.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1797529760,
+  "id": "20261218014918870465143373423f",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261218014918870465143373423f",
+  "usage": {
+    "completion_tokens": 83,
+    "completion_tokens_details": {
+      "reasoning_tokens": 1
+    },
+    "prompt_tokens": 143,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 226
+  }
+}

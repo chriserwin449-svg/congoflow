@@ -12,7 +12,7 @@ const FONTS = '/home/z/my-project/scripts/congoflow/fonts';
 const OUT = '/home/z/my-project/download/congoflow.html';
 
 // ————— 1. Bundle JS —————
-const files = ['core.js', 'landing.js', 'auth.js', 'feed.js', 'publish.js', 'pages.js', 'nearby.js', 'search-config.js', 'screens.js', 'search.js', 'explore.js', 'app.js'];
+const files = ['feed-config.js', 'core.js', 'landing.js', 'auth.js', 'feed.js', 'publish.js', 'pages.js', 'map-provider.js', 'nearby.js', 'search-config.js', 'screens.js', 'search.js', 'explore.js', 'app.js'];
 // intro : démarre AVANT le reste (léger, inline, aucune dépendance)
 const introCss = fs.readFileSync(path.join(SRC, '..', 'src/css/intro.css'), 'utf8');
 const introJs = fs.readFileSync(path.join(SRC, '..', 'src/intro.js'), 'utf8');

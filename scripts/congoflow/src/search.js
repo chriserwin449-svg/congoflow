@@ -7,6 +7,28 @@ import { openDetail } from './feed.js';
 import { ILLU } from './feed.js';
 import { parseQuery, applyFilters, rankEvents } from './search-config.js';
 
+
+// ————— 5 cellules colorées de l'écran d'arrivée Événements —————
+const CELLS = [
+  { id: 'friends', color: '#F0A12B', text: 'ink', draw: 'glasses' },
+  { id: 'family',  color: '#1F7A52', text: 'cream', draw: 'hands' },
+  { id: 'couple',  color: '#C2255C', text: 'cream', draw: 'heart' },
+  { id: 'free',    color: '#167C7C', text: 'cream', draw: 'ticket' },
+  { id: 'solo',    color: '#4B3AA8', text: 'cream', draw: 'wave' },
+];
+// dessins SVG en traits épais arrondis
+function cellDraw(kind, col2) {
+  const st = 'stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+  const d = {
+    glasses: `<path d="M10 18 h8 l1.5 7 h-11 z" ${st} stroke="COL2"/><path d="M26 18 h8 l1.5 7 h-11 z" ${st} stroke="COL2"/><path d="M19.5 20 c2 2 4 2 6 0" ${st} stroke="COL2"/><path d="M14 13 c1.5-4 4-6 6-6" ${st} stroke="COL2"/>`,
+    hands: `<circle cx="14" cy="12" r="3.6" ${st} stroke="COL2"/><circle cx="27" cy="16" r="2.8" ${st} stroke="COL2"/><path d="M14 17v7 M27 20v5 M14 24 c2 3 5 4 8 4 M14 20 c2 2 4 3 6 3" ${st} stroke="COL2"/>`,
+    heart: `<path d="M22 15 c-3-5-9-4-9 1 0 5 6 8 9 10 3-2 9-5 9-10 0-5-6-6-9-1z" ${st} stroke="COL2"/>`,
+    ticket: `<path d="M8 16 c3 2 3 5 0 7 h24 c-3-2-3-5 0-7 z" ${st} stroke="COL2"/><text x="20" y="24" font-size="10" font-weight="800" fill="COL2" stroke="none" text-anchor="middle" font-family="inherit">0</text>`,
+    wave: `<circle cx="20" cy="13" r="3.4" ${st} stroke="COL2"/><path d="M20 17v8 M20 25 c-3-2-5-4-5-6 M20 25 c3-2 5-4 5-6 M20 19 c-1.5-1.5-3-2-5-2" ${st} stroke="COL2"/><path d="M30 8 l1.5 1.5 M34 13 l2 .5 M29 4 l.5 2" ${st} stroke="COL2"/>`,
+  };
+  return (d[kind] || '').replaceAll('COL2', col2);
+}
+
 export function renderSearch(root, nav) {
   const s = state();
   let q = '';
@@ -26,10 +48,9 @@ export function renderSearch(root, nav) {
 
     <div id="srDetected" class="sr-detected hidden" aria-live="polite"></div>
 
-    <div class="tabs three" id="srTabs">
+    <div class="tabs two" id="srTabs">
       <span class="tab-ink" id="srInk"></span>
       <button class="on" data-tab="events">${t('search.tabEvents')}</button>
-      <button data-tab="accounts">${t('search.tabAccounts')}</button>
       <button data-tab="hashtags">${t('search.tabHashtags')}</button>
     </div>
     <div id="srBody"></div>
@@ -65,49 +86,41 @@ export function renderSearch(root, nav) {
     }));
   }
 
-  // ————— page d'accueil de la Recherche (V2, DA concurrent) —————
-  // Sections : Recommandé pour toi / Populaire dans ta niche / Ce que tu aimes,
-  // + sections thématiques (musique, concerts, shopping, santé…) en carrousels
-  // swipables par pages — fluide, flou en transition, SANS barrettes de progression.
+  // ————— page d'accueil de la Recherche (Événements) : écran d'arrivée —————
+  // 5 cellules colorées (En amis / En famille / En amoureux / Gratuits / En solo)
+  // + 3 sections : Tendances à {city} / Choisis pour toi / Ce week-end près de chez toi.
+  // Ces cellules n'apparaissent QUE sur cet écran d'arrivée (jamais sur l'onglet Hashtags).
   function renderHome() {
     const city = s.user?.city || 'Kinshasa';
     const all = s.events.filter(e => e.status === 'ok' && new Date(e.date) > Date.now());
-    const inCity = all.filter(e => e.city === city);
 
-    // ——— affinités : catégorie préférée (onboarding + likes) ———
-    const ob = s.onboarding;
-    const prefCats = new Set(ob?.cats || []);
-    s.myLikes.forEach(id => { const e2 = s.events.find(x => x.id === id); if (e2) prefCats.add(e2.category); });
-    const niche = [...prefCats][prefCats.size - 1] || (ob?.cats || ['concert'])[0];
-
-    const forYou = feedOrder({ tab: 'foryou', city }).slice(0, 8);
-    const nicheList = inCity.filter(e => e.category === niche).sort((a, b) => hypeScore(b) - hypeScore(a)).slice(0, 8);
-    const likedCats = [...prefCats];
-    const youLike = inCity.filter(e => likedCats.includes(e.category)).sort((a, b) => hypeScore(b) - hypeScore(a)).slice(0, 8);
-
-    // sections thématiques : catégories avec événements dans la ville
-    const cats = t('feed.categories');
-    const catIcons = t('feed.catIcons');
-    const themes = Object.entries(cats).filter(([k]) => k !== 'all').map(([k, v]) => {
-      const list = inCity.filter(e => e.category === k).sort((a, b) => hypeScore(b) - hypeScore(a)).slice(0, 8);
-      return { k, v, list };
-    }).filter(th => th.list.length >= 2);
+    const trendCity = all.filter(e => e.city === city).sort((a, b) => hypeScore(b) - hypeScore(a)).slice(0, 6);
+    const forYou = feedOrder({ tab: 'foryou', city }).slice(0, 6);
+    const weekend = all.filter(e => [6, 0].includes(new Date(e.date).getDay()) && e.city === city).slice(0, 6);
 
     body.innerHTML = `
-      <h2 class="t-h3 mt-16 mb-8">${icon('sparkle', 15)} ${t('search.recForYou')}</h2>
+      <div class="exp-cells" id="expCells">
+        ${CELLS.map((c, i) => `
+        <button class="exp-cell" data-cell="${c.id}" style="--cell:${c.color};--txt:${c.text === 'ink' ? '#0E0E10' : '#F7F4EF'};--i:${i}">
+          <span class="exp-draw" aria-hidden="true"><svg viewBox="0 0 40 32">${cellDraw(c.draw, c.text === 'ink' ? '#0E0E10' : '#F7F4EF')}</svg></span>
+          <strong>${t('search.exp' + c.id[0].toUpperCase() + c.id.slice(1))}</strong>
+        </button>`).join('')}
+      </div>
+
+      <h2 class="t-h3 mt-24">${icon('flame', 15)} ${t('search.sugTrending', { city })}</h2>
+      ${pagesCarouselHTML(trendCity, 'trend')}
+
+      <h2 class="t-h3 mt-24">${icon('sparkle', 15)} ${t('search.sugForYou')}</h2>
       ${pagesCarouselHTML(forYou, 'foryou')}
 
-      <h2 class="t-h3 mt-24 mb-8">${icon('flame', 15)} ${t('search.popInNiche', { niche: cats[niche] || niche })}</h2>
-      ${pagesCarouselHTML(nicheList, 'niche')}
-
-      <h2 class="t-h3 mt-24 mb-8">${icon('heart', 15)} ${t('search.youLike')}</h2>
-      ${pagesCarouselHTML(youLike, 'like')}
-
-      ${themes.map(th => `
-      <h2 class="t-h3 mt-24 mb-8">${icon(catIcons[th.k] || 'sparkle', 15)} ${th.v} ${t('search.themeSuffix')}</h2>
-      ${pagesCarouselHTML(th.list, 'th-' + th.k)}
-      `).join('')}
+      <h2 class="t-h3 mt-24">${icon('calendar', 15)} ${t('search.sugWeekend')}</h2>
+      ${pagesCarouselHTML(weekend, 'weekend')}
     `;
+    // cellules → recherche filtrée d'un clic
+    body.querySelectorAll('[data-cell]').forEach(b => b.addEventListener('click', () => {
+      const map = { friends: 'en amis', family: 'en famille', couple: 'en amoureux', free: 'gratuit', solo: 'en solo' };
+      q = map[b.dataset.cell]; $('#srQ').value = q; analyze(); renderDetected(); renderResults();
+    }));
     body.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openDetail(b.dataset.open, nav)));
     bindPagesCarousels();
   }
@@ -215,7 +228,12 @@ export function renderSearch(root, nav) {
 
   function renderResults() {
     renderDetected();
-    if (!q) { renderHome(); return; }
+    // écran vide : la page d'accueil (cellules + sections) n'est QUE pour
+    // l'onglet Événements ; l'onglet Hashtags a sa propre vue d'accueil.
+    if (!q) {
+      if (tab === 'hashtags') { renderHashtags(); return; }
+      renderHome(); return;
+    }
     // skeleton des résultats (dimensions exactes : cartes 4:5 + lignes)
     if (window.__CF_SKEL) {
       body.innerHTML = window.__CF_SKEL.lines(4);
@@ -247,7 +265,6 @@ export function renderSearch(root, nav) {
       body.querySelector('#sf-sort')?.addEventListener('change', e2 => { sort = e2.target.value; renderResults(); });
     }
 
-    if (tab === 'accounts') renderAccounts();
     if (tab === 'hashtags') renderHashtags();
   }
 
@@ -273,39 +290,6 @@ export function renderSearch(root, nav) {
       <button class="btn btn-ghost btn-sm mt-12" id="srWiden">${t('search.widen')}</button>
     </div>`;
 
-  function matchAccounts() {
-    const pool = [...s.users, ...(s.user ? [s.user] : [])];
-    if (!q) return pool.sort((a, b) => b.followers - a.followers);
-    const ql = q.toLowerCase().replace('@', '');
-    const norm = str => (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    return pool.filter(u => norm(u.name).includes(ql) || norm(u.username).includes(ql) || norm(u.city).includes(ql));
-  }
-
-  function renderAccounts() {
-    const res = matchAccounts();
-    body.innerHTML = `
-    <div class="stack-list">
-      ${res.length ? res.map(u => `
-      <div class="mine-item card">
-        ${avatarHTML(u, 'big')}
-        <div class="mi-body">
-          <strong class="mi-title">${u.name} ${u.verified ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-label="${t('common.verified')}"><circle cx="12" cy="12" r="10" fill="var(--bordeaux)"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>` : ''}</strong>
-          <span class="t-small">@${u.username} · ${u.city || ''}</span>
-          <div class="mi-actions">
-            <button class="btn btn-sm btn-ghost" data-profile="${u.id}">${t('common.see')}</button>
-            ${!(s.follows || []).includes(u.id) && u.id !== s.user?.id ? `<button class="btn btn-sm btn-primary" data-follow="${u.id}">${t('common.follow')}</button>` : ''}
-          </div>
-        </div>
-      </div>`).join('') : `<div class="state-box card"><div class="state-illu">${ILLU.noresults()}</div><p class="t-body">${t('search.noResults')}</p></div>`}
-    </div>`;
-    body.querySelectorAll('[data-profile]').forEach(b => b.addEventListener('click', () => { location.hash = '#/u/' + b.dataset.profile; }));
-    body.querySelectorAll('[data-follow]').forEach(b => b.addEventListener('click', function () {
-      s.follows = [...new Set([...(s.follows || []), this.dataset.follow])];
-      const u = userById(this.dataset.follow); u.followers = (u.followers || 0) + 1;
-      save(); this.textContent = '✓'; this.disabled = true;
-    }));
-  }
-
   function matchHashtags() {
     const all = [...new Set(s.events.filter(e => e.status === 'ok').flatMap(e => e.hashtags || []))];
     if (!q) return trendingHashtags(12);
@@ -319,6 +303,29 @@ export function renderSearch(root, nav) {
 
   function renderHashtags() {
     const res = matchHashtags();
+    // sans requête : historique + tendances classées par usage, SANS compteur
+    if (!q) {
+      const hist = (s.searchHistory || []).slice(0, 8);
+      body.innerHTML = `
+        ${hist.length ? `
+        <div class="flex jc-b ai-c mt-16 mb-8"><span class="t-small"><strong>${t('search.history')}</strong></span>
+        <button class="link-btn" id="clearHist">${t('search.clearHistory')}</button></div>
+        <div class="sr-hist">${hist.map(h => `<button class="tag-chip" data-q="${h}">${h}</button>`).join('')}</div>` : ''}
+        <h2 class="t-h3 mt-24">${icon('flame', 15)} ${t('search.trendingTitle')}</h2>
+        <p class="t-small">${t('search.trendingSubtitle')}</p>
+        <div class="trend-list">
+          ${res.map((h, i) => `
+          <button class="trend-item card" data-tag="${h}">
+            <span class="trend-rank">${i + 1}</span>
+            <div><strong>#${h}</strong></div>
+            <span class="trend-meta badge-hype">${icon('flame', 12)}</span>
+          </button>`).join('')}
+        </div>`;
+      body.querySelectorAll('[data-tag]').forEach(b => b.addEventListener('click', () => { location.hash = '#/tag/' + b.dataset.tag; }));
+      body.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => { q = b.dataset.q; $('#srQ').value = q; renderResults(); }));
+      $('#clearHist')?.addEventListener('click', () => { s.searchHistory = []; save(); renderResults(); });
+      return;
+    }
     body.innerHTML = `
     <div class="stack-list">
       ${res.length ? res.map(h => `
@@ -344,7 +351,7 @@ export function renderSearch(root, nav) {
   function switchTab(which) {
     tab = which;
     root.querySelectorAll('#srTabs button').forEach(x => x.classList.toggle('on', x.dataset.tab === which));
-    const k = which === 'events' ? 0 : which === 'accounts' ? 1 : 2;
+    const k = which === 'events' ? 0 : 1;
     $('#srInk').style.transform = `translateX(${k * 100}%)`;
     renderResults();
   }
